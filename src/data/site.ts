@@ -1,0 +1,31 @@
+export const site = {
+  name: 'Cut My Utility Bills',
+  tagline: 'Your ally in cutting costs and conserving energy',
+  url: 'https://cutmyutilitybills.com',
+  phone: '07341 320 193',
+  phoneHref: 'tel:+447341320193',
+  email: 'hello@cutmyutilitybills.com',
+  address: 'Utilities House, Southport, Merseyside, PR8 4TH',
+};
+
+export const nav = [
+  { href: '/services/', label: 'Services' },
+  { href: '/case-studies/', label: 'Industries' },
+  { href: '/about/', label: 'About' },
+  { href: '/faqs/', label: 'FAQs' },
+  { href: '/blog/', label: 'Insights' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+/** The quote form lives in Martin's Leads and is shown here with its embed script. */
+const formsHost = (import.meta.env.PUBLIC_FORMS_HOST ?? 'https://formsandpages.com').replace(/\/$/, '');
+
+export const quoteForm = { slug: import.meta.env.PUBLIC_QUOTE_FORM_SLUG || 'cut-my-utility-bills-quote', host: formsHost };
+export const brokerForm = { slug: import.meta.env.PUBLIC_BROKER_FORM_SLUG || 'cut-my-utility-bills-brokers', host: formsHost };
+
+// The business behind the site, shown on the terms page when filled in.
+export const legal = {
+  entity: import.meta.env.PUBLIC_LEGAL_ENTITY || "Martin's Little Empire Ltd",
+  companyNumber: import.meta.env.PUBLIC_COMPANY_NUMBER || '11474773',
+  updated: '1 December 2026',
+};

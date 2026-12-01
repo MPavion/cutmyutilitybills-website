@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cutmyutilitybills.com/sitemap-index.xml

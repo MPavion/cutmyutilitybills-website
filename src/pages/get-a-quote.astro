@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+---
+<Base title="Get a free quote" description="Tell us what to compare and we will search the whole UK market for your business. Free and no obligation.">
+  <section class="page-hero"><div class="wrap"><h1>Get your free quote</h1><p>Tell us what you would like us to compare. It takes about two minutes, it is free and there is no obligation.</p></div></section>
+  <section class="section"><div class="wrap narrow"><QuoteForm compact /></div></section>
+</Base>
+<style>.narrow { max-width: 860px; } .section { padding-top: 2.5rem; }</style>

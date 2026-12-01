@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact us" description="Call, email or ask for a free quote. We usually reply within one business day.">
+  <section class="page-hero"><div class="wrap"><span class="eyebrow" style="color:#ffb48f">Contact</span><h1>Talk to us</h1><p>Get in touch for a free introductory call to see how we can help you save money.</p></div></section>
+  <section class="section"><div class="wrap contact">
+    <img src="/img/martin.jpg" alt="Martin from Cut My Utility Bills" width="420" height="420" loading="lazy">
+    <div>
+      <p class="lead">I will be delighted to answer any questions you have and to match you with the most suitable expert for your industry. Send me a message and I will do all I can to reply within one business day.</p>
+      <ul class="ways">
+        <li><span>Phone</span><a href={site.phoneHref}>{site.phone}</a></li>
+        <li><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><span>Post</span>{site.address}</li>
+      </ul>
+      <a class="btn btn-primary" href="/get-a-quote/">Get a free quote</a>
+    </div>
+  </div></section>
+</Base>
+<style>
+  .contact { display: grid; grid-template-columns: 360px 1fr; gap: 3rem; align-items: center; }
+  @media (max-width: 800px) { .contact { grid-template-columns: 1fr; } .contact img { max-width: 280px; } }
+  .contact img { border-radius: 20px; background: var(--soft); }
+  .ways { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; gap: .9rem; }
+  .ways li { display: grid; grid-template-columns: 80px 1fr; gap: 1rem; font-size: 1.1rem; }
+  .ways span { color: var(--muted); font-size: .9rem; padding-top: .15rem; }
+  .ways a { color: var(--navy); font-weight: 700; text-decoration: none; word-break: break-word; }
+</style>

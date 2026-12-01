@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import { brokerForm, site } from '../../data/site';
+const subject = 'Becoming a broker';
+---
+<Base title="Become a broker" description="Energy and utility brokers: tell us about yourself and we will be in touch about working together.">
+  <section class="page-hero"><div class="wrap"><span class="eyebrow" style="color:#ffb48f">Brokers</span><h1>Become a broker</h1><p>Are you an energy or utility broker, or thinking of becoming one? Tell us a little about yourself and we will be in touch.</p></div></section>
+  <section class="section"><div class="wrap broker">
+    <div class="prose">
+      <h2>Work with us</h2>
+      <p>We help UK businesses cut what they spend on energy, water, waste and telecoms. If you work in this market, or want to, we would like to hear from you.</p>
+      <p>Send us your details using the form and say what you are looking for. We read every message and will reply to talk it through.</p>
+      <p>Prefer to talk? Call <a href={site.phoneHref}>{site.phone}</a> or email <a href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`}>{site.email}</a>.</p>
+    </div>
+    <QuoteForm form={brokerForm} compact redirect="/become-a-broker/thanks/" title="Get in touch" subject={subject}>
+      <p>Email <a href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`}>{site.email}</a> with your name, company, phone number and a few words about what you are looking for, or call <a href={site.phoneHref}>{site.phone}</a>.</p>
+    </QuoteForm>
+  </div></section>
+</Base>
+<style>
+  .broker { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; }
+  @media (max-width: 860px) { .broker { grid-template-columns: 1fr; } }
+</style>
