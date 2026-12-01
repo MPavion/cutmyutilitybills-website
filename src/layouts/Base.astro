@@ -89,7 +89,7 @@ const org = {
       </div>
     </div>
     <div class="wrap legal">
-      <span>© {new Date().getFullYear()} {site.name}{legal.entity && <> is a trading name of {legal.entity}, registered in England and Wales{legal.companyNumber && <>, company number {legal.companyNumber}</>}</>}.</span>
+      <span>© {new Date().getFullYear()} {site.name}{legal.entity && <> is a trading name of {legal.entity}, registered in England and Wales{legal.companyNumber && <>, company number {legal.companyNumber}</>}{legal.registeredOffice && <>. Registered office: {legal.registeredOffice}</>}</>}.</span>
       <span class="links"><a href="/how-we-are-paid/">How we are paid</a> <a href="/complaints/">Complaints</a> <a href="/terms-conditions/">Terms and privacy</a></span>
     </div>
   </footer>

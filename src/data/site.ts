@@ -27,5 +27,6 @@ export const brokerForm = { slug: import.meta.env.PUBLIC_BROKER_FORM_SLUG || 'cu
 export const legal = {
   entity: import.meta.env.PUBLIC_LEGAL_ENTITY || "Martin's Little Empire Ltd",
   companyNumber: import.meta.env.PUBLIC_COMPANY_NUMBER || '11474773',
+  registeredOffice: import.meta.env.PUBLIC_REGISTERED_OFFICE || '5 Brayford Square, London, E1 0SG',
   updated: '1 December 2026',
 };

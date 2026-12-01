@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { site, legal } from '../data/site';
 const who = legal.entity
-  ? `${site.name} is a trading name of ${legal.entity}${legal.companyNumber ? `, a company registered in England and Wales (company number ${legal.companyNumber})` : ''}.`
+  ? `${site.name} is a trading name of ${legal.entity}${legal.companyNumber ? `, a company registered in England and Wales (company number ${legal.companyNumber})` : ''}${legal.registeredOffice ? `, with its registered office at ${legal.registeredOffice}` : ''}.`
   : '';
 ---
 <Base title="Terms and privacy" description="The terms for using this website and how we look after the details you give us.">
