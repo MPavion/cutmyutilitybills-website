@@ -25,7 +25,7 @@ export const brokerForm = { slug: import.meta.env.PUBLIC_BROKER_FORM_SLUG ?? '',
 
 // The business behind the site, shown on the terms page when filled in.
 export const legal = {
-  entity: import.meta.env.PUBLIC_LEGAL_ENTITY ?? '',
-  companyNumber: import.meta.env.PUBLIC_COMPANY_NUMBER ?? '',
+  entity: import.meta.env.PUBLIC_LEGAL_ENTITY || "Martin's Little Empire Ltd",
+  companyNumber: import.meta.env.PUBLIC_COMPANY_NUMBER || '11474773',
   updated: '1 December 2026',
 };
