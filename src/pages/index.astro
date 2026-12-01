@@ -1,13 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import Icon from '../components/Icon.astro';
-import PostCard from '../components/PostCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { benefits, services, steps, faqs } from '../data/content';
 
-const latest = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const year = new Date().getFullYear();
 ---
 <Base title="Cut My Utility Bills: business energy, water and telecoms compared" description="An independent consultancy that compares the whole UK market and renegotiates your business electricity, gas, water, phone, internet and waste contracts, free of charge.">
@@ -76,13 +73,6 @@ const year = new Date().getFullYear();
         {faqs.slice(0, 4).map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
       </div>
       <p class="center"><a href="/faqs/">See all questions</a></p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="center"><span class="eyebrow">Insights</span><h2>From the blog</h2></div>
-      <div class="grid grid-3 mt">{latest.map((p) => <PostCard post={p} />)}</div>
     </div>
   </section>
 
