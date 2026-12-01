@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Proof from '../components/Proof.astro';
 import { industries } from '../data/content';
 ---
 <Base title="Industries we help" description="Energy and utility savings for bars and restaurants, care homes, offices, manufacturers, retailers, hotels and printers.">
@@ -8,6 +9,7 @@ import { industries } from '../data/content';
   <section class="section"><div class="wrap grid grid-3">
     {industries.map((i) => <div class="card"><h2 class="h3">{i.title}</h2><p>{i.text}</p>{i.href && <p><a href={i.href}>Read more</a></p>}</div>)}
   </div></section>
+  <Proof title="Case studies" intro="How we have helped businesses like yours." />
   <CtaBand />
 </Base>
 <style>.h3 { font-size: 1.2rem; }</style>

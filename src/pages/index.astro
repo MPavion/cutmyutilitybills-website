@@ -5,6 +5,7 @@ import QuoteForm from '../components/QuoteForm.astro';
 import Icon from '../components/Icon.astro';
 import PostCard from '../components/PostCard.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Proof from '../components/Proof.astro';
 import { benefits, services, steps, faqs } from '../data/content';
 
 const latest = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
@@ -18,7 +19,7 @@ const year = new Date().getFullYear();
         <h1>Cut your business costs: we find the best utility deals for you in {year}</h1>
         <p class="lead">We research and renegotiate your utility contracts to maximise your savings, and make managing your utilities as smooth as possible.</p>
         <ul class="ticks">
-          <li><Icon name="check" /> Free to use: suppliers pay us, not you</li>
+          <li><Icon name="check" /> No fee: suppliers pay us, <a href="/how-we-are-paid/">see how</a></li>
           <li><Icon name="check" /> The whole UK market compared</li>
           <li><Icon name="check" /> We handle the paperwork and the suppliers</li>
           <li><Icon name="check" /> No obligation, ever</li>
@@ -53,7 +54,9 @@ const year = new Date().getFullYear();
     </div>
   </section>
 
-  <section class="section">
+  <Proof />
+
+  <section class="section soft">
     <div class="wrap">
       <div class="split">
         <div>
@@ -69,7 +72,7 @@ const year = new Date().getFullYear();
     </div>
   </section>
 
-  <section class="section soft">
+  <section class="section">
     <div class="wrap narrow">
       <div class="center"><span class="eyebrow">Questions</span><h2>Frequently asked questions</h2></div>
       <div class="faq mt">
@@ -79,7 +82,7 @@ const year = new Date().getFullYear();
     </div>
   </section>
 
-  <section class="section">
+  <section class="section soft">
     <div class="wrap">
       <div class="center"><span class="eyebrow">Insights</span><h2>From the blog</h2></div>
       <div class="grid grid-3 mt">{latest.map((p) => <PostCard post={p} />)}</div>
@@ -97,6 +100,7 @@ const year = new Date().getFullYear();
   .hero .lead { color: #c9d3ea; }
   .ticks { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .6rem; }
   .ticks li { display: flex; gap: .6rem; align-items: center; color: #fff; font-weight: 600; }
+  .ticks a { color: #ffb48f; }
   .ticks :global(svg) { width: 22px; height: 22px; color: var(--orange); flex: none; }
   .mt { margin-top: 2.25rem; }
   .steps { list-style: none; padding: 0; margin-left: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }

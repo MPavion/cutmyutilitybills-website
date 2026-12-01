@@ -1,0 +1,43 @@
+---
+// DRAFT wording for Martin to edit. Anything inside <mark> is a fact only Martin can confirm.
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, legal } from '../data/site';
+---
+<Base title="How we are paid" description="Our service is free to your business. Here is exactly how we are paid, how commission works on business energy contracts, and how to find out the amount.">
+  <section class="page-hero"><div class="wrap"><span class="eyebrow" style="color:#ffb48f">Transparency</span><h1>How we are paid</h1><p>You never pay us a fee. Here is exactly where our money comes from, so you can decide with all the facts.</p></div></section>
+  <section class="section"><div class="wrap prose legal">
+    <p class="updated">Last updated {legal.updated}</p>
+
+    <h2>The short answer</h2>
+    <p>We do not charge your business anything. When you sign a new contract that we helped arrange, we are paid a commission by the supplier, or by the specialist broker we introduced you to. That commission is built into the prices in your contract. It is not an extra bill, but it is part of what you pay, and you have a right to know how much it is.</p>
+
+    <h2>How commission works on business energy</h2>
+    <ul>
+      <li>On electricity and gas, commission is usually added to the unit rate (a small amount per kilowatt hour) or to the daily standing charge, for the length of the contract.</li>
+      <li>The more energy you use and the longer the contract, the more commission is paid in total.</li>
+      <li>On other services, such as phones, broadband, water and waste, the supplier usually pays a one-off or monthly fee for the introduction.</li>
+    </ul>
+
+    <h2>What we will always tell you</h2>
+    <ul>
+      <li>Before you sign, we, or the broker we introduce you to, will tell you the commission in pounds over the whole contract and, for energy, in pence per unit.</li>
+      <li>We will show you each quote with the commission included, so the prices you compare are the prices you will pay.</li>
+      <li>You can ask us about commission at any time, before or after you sign, by emailing <a href={`mailto:${site.email}`}>{site.email}</a>.</li>
+    </ul>
+    <p>For micro and small businesses, the energy regulator Ofgem requires suppliers to make sure the brokers they work with tell you the commission you are paying. We follow that for every business, whatever its size.</p>
+
+    <h2>Who we work with</h2>
+    <p>We are an introducer. We find out what you need, then introduce you to a specialist broker or supplier for each service, only with your agreement. <mark>We work with several brokers and are not tied to any one supplier.</mark> Where both we and the broker are paid, it comes from the same commission; you do not pay twice.</p>
+    <p><mark>We recommend the deal that suits your business best, not the one that pays us most.</mark> If a cheaper option pays us less, we still show it to you.</p>
+
+    <h2>Questions or concerns</h2>
+    <p>If anything about how we are paid is unclear, just ask. If you are unhappy, see our <a href="/complaints/">complaints process</a>.</p>
+  </div></section>
+  <CtaBand />
+</Base>
+<style>
+  .legal h2 { font-size: 1.45rem; margin: 2em 0 .4em; }
+  .updated { color: var(--muted); font-size: .95rem; }
+  mark { background: #fff3c4; padding: 0 .15em; border-radius: 3px; }
+</style>

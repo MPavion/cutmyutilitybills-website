@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
-import { site, nav } from '../data/site';
+import { site, nav, legal } from '../data/site';
 
 interface Props { title: string; description: string; image?: string; type?: 'website' | 'article'; noindex?: boolean; schema?: object }
 const { title, description, image, type = 'website', noindex = false, schema } = Astro.props;
@@ -89,8 +89,8 @@ const org = {
       </div>
     </div>
     <div class="wrap legal">
-      <span>© {new Date().getFullYear()} {site.name}</span>
-      <span><a href="/terms-conditions/">Terms and privacy</a></span>
+      <span>© {new Date().getFullYear()} {site.name}{legal.entity && <> is a trading name of {legal.entity}, registered in England and Wales{legal.companyNumber && <>, company number {legal.companyNumber}</>}</>}.</span>
+      <span class="links"><a href="/how-we-are-paid/">How we are paid</a> <a href="/complaints/">Complaints</a> <a href="/terms-conditions/">Terms and privacy</a></span>
     </div>
   </footer>
 </body>
@@ -125,5 +125,6 @@ const org = {
   .site-footer a { color: #dfe6f5; text-decoration: none; }
   .site-footer a:hover { color: #fff; text-decoration: underline; }
   .tag { margin-top: 1rem; max-width: 36ch; }
+  .legal .links { display: inline-flex; flex-wrap: wrap; gap: 1.1rem; }
   .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(255,255,255,.12); margin-top: 2.5rem; padding-top: 1.25rem; font-size: .85rem; }
 </style>
