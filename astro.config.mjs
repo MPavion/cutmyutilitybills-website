@@ -33,11 +33,25 @@ const redirects = {
   '/service/brand-promotion': '/services/',
   '/category/energy-brokers': '/energy-brokers/',
   '/category/industry-analysis': '/industry-analysis/',
+  '/broker-dashboard': '/become-a-broker/',
+};
+
+// Cloudflare Pages reads dist/_redirects and answers with a real 301 before serving any file.
+// Astro's own redirect pages stay as a fallback for other hosts.
+const cloudflareRedirects = {
+  name: 'cloudflare-redirects',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      const { writeFile } = await import('node:fs/promises');
+      const lines = Object.entries(redirects).flatMap(([from, to]) => [`${from} ${to} 301`, `${from}/ ${to} 301`]);
+      await writeFile(new URL('_redirects', dir), lines.join('\n') + '\n');
+    },
+  },
 };
 
 export default defineConfig({
   site: 'https://cutmyutilitybills.com',
   trailingSlash: 'always',
   redirects,
-  integrations: [sitemap({ filter: (page) => !page.includes('/thank-you/') })],
+  integrations: [cloudflareRedirects, sitemap({ filter: (page) => !page.includes('/thank-you/') && !page.includes('/thanks/') })],
 });

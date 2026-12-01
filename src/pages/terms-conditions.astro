@@ -1,9 +1,72 @@
 ---
 import Base from '../layouts/Base.astro';
-import terms from '../data/terms.html?raw';
+import { site, legal } from '../data/site';
+const who = legal.entity
+  ? `${site.name} is a trading name of ${legal.entity}${legal.companyNumber ? `, a company registered in England and Wales (company number ${legal.companyNumber})` : ''}.`
+  : '';
 ---
-<Base title="Terms and privacy" description="Our privacy notice, cookie policy and terms and conditions.">
-  <section class="page-hero"><div class="wrap"><h1>Terms and conditions</h1><p>Our privacy notice, cookie policy and terms.</p></div></section>
-  <section class="section"><div class="wrap prose legal" set:html={terms}></div></section>
+<Base title="Terms and privacy" description="The terms for using this website and how we look after the details you give us.">
+  <section class="page-hero"><div class="wrap"><h1>Terms and privacy</h1><p>The terms for using this website, and how we look after the details you give us.</p></div></section>
+  <section class="section"><div class="wrap prose legal">
+    <p class="updated">Last updated {legal.updated}</p>
+
+    <h2 id="about">About us</h2>
+    <p>This website is run by {site.name} ("we", "us"). {who} You can reach us at {site.address}, by email at <a href={`mailto:${site.email}`}>{site.email}</a> or by phone on <a href={site.phoneHref}>{site.phone}</a>.</p>
+
+    <h2 id="terms">Using this website</h2>
+    <ul>
+      <li>The information on this website is general guidance about business utilities. It is not financial or legal advice, and prices and rules change. Please check anything important with us before you act on it.</li>
+      <li>We compare prices from suppliers on your behalf. Any contract you sign is between you and the supplier, on that supplier's own terms. We will show you those terms before you agree to anything.</li>
+      <li>Asking for a quote is free and does not commit you to anything.</li>
+      <li>We work hard to keep this website accurate and available, but we cannot promise it will always be error free or online.</li>
+      <li>Links to other websites are there for convenience. We are not responsible for their content.</li>
+      <li>Nothing in these terms limits any rights you have by law that cannot be limited. These terms are governed by the law of England and Wales.</li>
+    </ul>
+
+    <h2 id="privacy">Privacy notice</h2>
+    <p>We are the controller of the personal details you give us through this website, by email or by phone. This notice explains what we collect, why, and the choices you have.</p>
+
+    <h3>What we collect</h3>
+    <ul>
+      <li><strong>Quote requests:</strong> your name, business name, company number, business and site addresses, email address, phone number, the services you are interested in, and any bills or documents you upload.</li>
+      <li><strong>Broker and partner enquiries:</strong> your name, company, contact details and what you tell us in your message.</li>
+      <li><strong>Emails and calls:</strong> what you send or tell us when you contact us.</li>
+      <li><strong>Technical details:</strong> the page you came from and any campaign details in the web address (for example from an advert), so we know how you found us.</li>
+    </ul>
+
+    <h3>Why we use it, and our lawful basis</h3>
+    <ul>
+      <li>To prepare quotes, compare suppliers and arrange the contract you choose. We do this because you asked us to (steps before entering a contract), and to manage that contract afterwards.</li>
+      <li>To reply to your enquiry and follow up on a quote you asked for. This is in our legitimate interests in running our business.</li>
+      <li>To keep records we must keep by law, such as for tax and accounting.</li>
+    </ul>
+    <p>We only send you marketing emails if you have agreed to them or, for a business, where the law allows it. Every marketing email lets you opt out.</p>
+
+    <h3>Who we share it with</h3>
+    <ul>
+      <li><strong>Energy and utility suppliers</strong>, so they can price your quote and set up the contract you choose.</li>
+      <li><strong>Partners or other brokers</strong>, only if you ticked a box on our form agreeing to be introduced to them, and only as that box says.</li>
+      <li><strong>Companies that help us run our business</strong>: our quote forms are hosted on formsandpages.com, which stores what you enter and the files you upload; this website is hosted by Cloudflare; and we use email and IT providers to send and store messages. They only use your details on our instructions.</li>
+      <li>Anyone we must share them with by law.</li>
+    </ul>
+    <p>We never sell your details. If any of our suppliers handle details outside the UK, we make sure the safeguards UK law requires are in place.</p>
+
+    <h3>How long we keep it</h3>
+    <p>We keep your details only as long as we need them for the reasons above, including while any contract we arranged is running and for as long as the law requires us to keep records afterwards. Then we delete them.</p>
+
+    <h3>Your rights</h3>
+    <p>You can ask us for a copy of your details, to correct them, to delete them, to restrict or object to how we use them, or to move them to another provider. Where we rely on your consent, you can withdraw it at any time. Email <a href={`mailto:${site.email}`}>{site.email}</a> and we will reply within one month.</p>
+    <p>If you are unhappy with how we have handled your details, please tell us first. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a> or on 0303 123 1113.</p>
+
+    <h2 id="cookies">Cookies</h2>
+    <p>This website does not use advertising or tracking cookies. Our quote form, which is hosted on formsandpages.com, uses cookies that are strictly necessary to keep your progress while you fill it in. These do not need your consent and are removed when they expire.</p>
+
+    <h2 id="changes">Changes to this page</h2>
+    <p>We may update this page from time to time. The date at the top shows when it last changed.</p>
+  </div></section>
 </Base>
-<style>.legal { white-space: pre-line; } .legal :global(h2) { font-size: 1.35rem; margin: 1.6em 0 .2em; }</style>
+<style>
+  .legal h2 { font-size: 1.45rem; margin: 2em 0 .4em; }
+  .legal h3 { font-size: 1.1rem; margin: 1.4em 0 .3em; }
+  .updated { color: var(--muted); font-size: .95rem; }
+</style>

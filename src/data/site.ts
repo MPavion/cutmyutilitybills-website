@@ -18,7 +18,14 @@ export const nav = [
 ];
 
 /** The quote form lives in Martin's Leads and is shown here with its embed script. */
-export const quoteForm = {
-  slug: import.meta.env.PUBLIC_QUOTE_FORM_SLUG ?? '',
-  host: (import.meta.env.PUBLIC_FORMS_HOST ?? 'https://formsandpages.com').replace(/\/$/, ''),
+const formsHost = (import.meta.env.PUBLIC_FORMS_HOST ?? 'https://formsandpages.com').replace(/\/$/, '');
+
+export const quoteForm = { slug: import.meta.env.PUBLIC_QUOTE_FORM_SLUG ?? '', host: formsHost };
+export const brokerForm = { slug: import.meta.env.PUBLIC_BROKER_FORM_SLUG ?? '', host: formsHost };
+
+// The business behind the site, shown on the terms page when filled in.
+export const legal = {
+  entity: import.meta.env.PUBLIC_LEGAL_ENTITY ?? '',
+  companyNumber: import.meta.env.PUBLIC_COMPANY_NUMBER ?? '',
+  updated: '1 December 2026',
 };
