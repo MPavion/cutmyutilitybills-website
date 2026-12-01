@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { benefits } from '../data/content';
+---
+<Base title="About us" description="An independent energy and utilities consultancy that researches and renegotiates contracts for UK businesses of every size.">
+  <section class="page-hero"><div class="wrap"><span class="eyebrow" style="color:#ffb48f">About us</span><h1>A team of industry experts working tirelessly for you</h1><p>We are an independent energy consultancy. Our mission is to research and renegotiate your utility contracts to maximise your savings, and to make managing your utilities as smooth as possible.</p></div></section>
+  <section class="section"><div class="wrap prose">
+    <p>We specialise in competitive procurement for small, mid-sized and corporate businesses. Recognised in the industry as "Premier Consultants", we offer complete solutions tailored to your energy needs.</p>
+    <p>We connect you with our dedicated teams of specialists and brokers, who have extensive knowledge of the energy and utilities industry.</p>
+    <p>Our service is fully consultative. We make recommendations and you make the final decision.</p>
+    <p>Our main job is to find and negotiate the most suitable and competitive contracts for you, while making sure you get excellent customer service throughout.</p>
+  </div></section>
+  <section class="section soft"><div class="wrap grid grid-3">
+    {benefits.map((b) => <div class="card"><div class="icon"><Icon name={b.icon} /></div><h3>{b.title}</h3><p>{b.text}</p></div>)}
+  </div></section>
+  <CtaBand />
+</Base>

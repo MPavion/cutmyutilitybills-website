@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { industries } from '../data/content';
+---
+<Base title="Industries we help" description="Energy and utility savings for bars and restaurants, care homes, offices, manufacturers, retailers, hotels and printers.">
+  <section class="page-hero"><div class="wrap"><span class="eyebrow" style="color:#ffb48f">Industries</span><h1>Savings for every kind of business</h1><p>Every industry uses energy differently. We match you with specialists who know yours.</p></div></section>
+  <section class="section"><div class="wrap grid grid-3">
+    {industries.map((i) => <div class="card"><h2 class="h3">{i.title}</h2><p>{i.text}</p>{i.href && <p><a href={i.href}>Read more</a></p>}</div>)}
+  </div></section>
+  <CtaBand />
+</Base>
+<style>.h3 { font-size: 1.2rem; }</style>

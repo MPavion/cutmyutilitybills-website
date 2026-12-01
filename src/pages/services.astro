@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/content';
+---
+<Base title="Services" description="Utility audits, electricity, gas and water procurement, contract management, net zero planning, overpayment rebates, business phones, internet and waste management.">
+  <section class="page-hero"><div class="wrap"><span class="eyebrow" style="color:#ffb48f">Services</span><h1>What we help with</h1><p>One independent team for every utility your business pays for, from the first audit to managing your contracts.</p></div></section>
+  <section class="section"><div class="wrap grid grid-3">
+    {services.map((s) => <article class="card" id={s.id}><div class="icon"><Icon name={s.icon} /></div><h2 class="h3">{s.title}</h2><p>{s.text}</p></article>)}
+  </div></section>
+  <CtaBand />
+</Base>
+<style>.h3 { font-size: 1.2rem; } article { scroll-margin-top: 90px; }</style>

@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import terms from '../data/terms.html?raw';
+---
+<Base title="Terms and privacy" description="Our privacy notice, cookie policy and terms and conditions.">
+  <section class="page-hero"><div class="wrap"><h1>Terms and conditions</h1><p>Our privacy notice, cookie policy and terms.</p></div></section>
+  <section class="section"><div class="wrap prose legal" set:html={terms}></div></section>
+</Base>
+<style>.legal { white-space: pre-line; } .legal :global(h2) { font-size: 1.35rem; margin: 1.6em 0 .2em; }</style>

@@ -1,0 +1,22 @@
+---
+import { quoteForm } from '../data/site';
+interface Props { redirect?: string; compact?: boolean }
+const { redirect = '/thank-you/', compact = false } = Astro.props;
+const src = quoteForm.slug ? `${quoteForm.host}/f/${quoteForm.slug}/embed.js` : null;
+---
+<div class:list={['quote-card', { compact }]} id="quote">
+  {src ? (
+    <script is:inline async src={src} data-redirect={redirect}></script>
+  ) : (
+    <div class="fallback">
+      <p><strong>Get your free quote</strong></p>
+      <p>Call <a href="tel:+447341320193">07341 320 193</a> or email <a href="mailto:hello@cutmyutilitybills.com">hello@cutmyutilitybills.com</a> and we will compare the market for you.</p>
+    </div>
+  )}
+  <noscript><p>Please switch on JavaScript to use the quote form, or call 07341 320 193.</p></noscript>
+</div>
+<style>
+  .quote-card { background: #fff; border-radius: 18px; box-shadow: 0 20px 50px rgba(19, 34, 70, .18); padding: 1.25rem; min-height: 420px; color: var(--ink); }
+  .quote-card.compact { box-shadow: 0 6px 24px rgba(19, 34, 70, .1); border: 1px solid var(--line); }
+  .fallback { padding: 1rem; }
+</style>

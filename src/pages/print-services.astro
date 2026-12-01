@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Energy for printing companies" description="We helped a printing company cut its electricity costs by 49%. Let our industry experts do the hard work for you.">
+  <section class="hero"><div class="wrap grid-hero">
+    <div>
+      <span class="eyebrow" style="color:#ffb48f">Printing industry</span>
+      <h1>We helped this printing company cut its electricity costs by 49%</h1>
+      <p class="lead">Let our industry experts do all the hard work.</p>
+      <ul class="ticks">
+        <li><Icon name="check" /> A sincere, personal service</li>
+        <li><Icon name="check" /> We handle all the admin, free</li>
+        <li><Icon name="check" /> Experience in the printing industry</li>
+        <li><Icon name="check" /> No cost or obligation to you</li>
+      </ul>
+    </div>
+    <QuoteForm />
+  </div></section>
+</Base>
+<style>
+  .hero { background: linear-gradient(135deg, var(--navy), var(--navy-2)); padding: clamp(2.5rem, 6vw, 5rem) 0; }
+  .hero h1 { color: #fff; } .hero .lead { color: #c9d3ea; }
+  .grid-hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 3rem; align-items: start; }
+  @media (max-width: 900px) { .grid-hero { grid-template-columns: 1fr; } }
+  .ticks { list-style: none; padding: 0; display: grid; gap: .6rem; }
+  .ticks li { display: flex; gap: .6rem; color: #fff; font-weight: 600; align-items: center; }
+  .ticks :global(svg) { width: 22px; height: 22px; color: var(--orange); }
+</style>

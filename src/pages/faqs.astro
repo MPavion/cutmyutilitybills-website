@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqs } from '../data/content';
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title="FAQs" description="How our energy consultancy works, what it costs (nothing), how long it takes and what you could save." schema={schema}>
+  <section class="page-hero"><div class="wrap"><span class="eyebrow" style="color:#ffb48f">FAQs</span><h1>Frequently asked questions</h1><p>Everything you need to know about working with us.</p></div></section>
+  <section class="section"><div class="wrap faq">
+    {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  </div></section>
+  <CtaBand />
+</Base>
+<style>
+  .faq { max-width: 820px; }
+  details { border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: .75rem; }
+  summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+  details p { margin: .75rem 0 0; color: var(--muted); }
+</style>

@@ -1,0 +1,42 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site } from '../../data/site';
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { category: post.data.category, slug: post.id }, props: { post, posts } }));
+}) satisfies GetStaticPaths;
+
+const { post, posts } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const related = posts.filter((p) => p.data.category === d.category && p.id !== post.id).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, datePublished: d.date.toISOString(),
+  dateModified: (d.updated ?? d.date).toISOString(), image: d.image ? new URL(d.image, site.url).href : undefined,
+  author: { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name } };
+---
+<Base title={d.seoTitle ?? d.title} description={d.description} image={d.image} type="article" schema={schema}>
+  <article>
+    <header class="page-hero"><div class="wrap narrow">
+      <a href={`/${d.category}/`} class="cat">{d.categoryName}</a>
+      <h1>{d.title}</h1>
+      <p><time datetime={d.date.toISOString()}>{fmt(d.date)}</time></p>
+    </div></header>
+    <div class="section"><div class="wrap narrow prose">
+      {d.image && <img class="feature" src={d.image} alt="" width="1200" height="675">}
+      <Content />
+    </div></div>
+  </article>
+  <CtaBand />
+  {related.length > 0 && <section class="section soft"><div class="wrap"><h2>More in {d.categoryName}</h2><div class="grid grid-3">{related.map((p) => <PostCard post={p} />)}</div></div></section>}
+</Base>
+<style>
+  .narrow { max-width: 820px; }
+  .cat { color: #ffb48f; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+  .feature { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-top: 0 !important; }
+</style>
