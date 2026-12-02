@@ -1,0 +1,42 @@
+---
+// DRAFT wording for Martin to edit. Anything inside <mark> is a fact only Martin can confirm.
+import Base from '../layouts/Base.astro';
+import { site, legal } from '../data/site';
+---
+<Base title="Complaints" description="How to complain to Cut My Utility Bills, how long we take to reply, and where to go if we cannot put things right.">
+  <section class="page-hero"><div class="wrap"><h1>Complaints</h1><p>If we have got something wrong, we want to hear about it and put it right quickly.</p></div></section>
+  <section class="section"><div class="wrap prose legal">
+    <p class="updated">Last updated {legal.updated}</p>
+
+    <h2>How to complain</h2>
+    <p>Email <a href={`mailto:${site.email}`}>{site.email}</a>, call <a href={site.phoneHref}>{site.phone}</a> or write to us at {site.address}. Please tell us:</p>
+    <ul>
+      <li>your name and business name</li>
+      <li>what went wrong, and when</li>
+      <li>what you would like us to do to put it right</li>
+    </ul>
+
+    <h2>What happens next</h2>
+    <ol>
+      <li>We will acknowledge your complaint within <mark>2 working days</mark>.</li>
+      <li>We will look into it and keep you updated. If the complaint is about a broker or supplier we introduced you to, we will pass it to them straight away and help you get an answer.</li>
+      <li>We aim to send you our final response within <mark>4 weeks</mark>, and always within 8 weeks.</li>
+    </ol>
+
+    <h2>If you are still unhappy</h2>
+    <p>If we have not resolved your complaint within 8 weeks, or you are unhappy with our final response, you may be able to take it to an independent ombudsman free of charge.</p>
+    <ul>
+      <li><strong>Energy contracts:</strong> micro and small businesses can usually take a complaint about an energy broker to the <a href="https://www.energyombudsman.org/" rel="noopener">Energy Ombudsman</a>. <mark>The brokers we introduce you to are members of the Energy Ombudsman's broker scheme.</mark></li>
+      <li><strong>Phones and broadband:</strong> complaints about your provider can go to the provider's own ombudsman scheme, which is named on your bill.</li>
+      <li><strong>How we handle your personal details:</strong> you can complain to the <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">Information Commissioner's Office</a>.</li>
+    </ul>
+
+    <h2>Who we are</h2>
+    <p>{site.name} is a trading name of {legal.entity}, a company registered in England and Wales (company number {legal.companyNumber}), with its registered office at {legal.registeredOffice}.</p>
+  </div></section>
+</Base>
+<style>
+  .legal h2 { font-size: 1.45rem; margin: 2em 0 .4em; }
+  .updated { color: var(--muted); font-size: .95rem; }
+  mark { background: #fff3c4; padding: 0 .15em; border-radius: 3px; }
+</style>
