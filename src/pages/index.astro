@@ -1,12 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import QuoteForm from '../components/QuoteForm.astro';
-import PostCard from '../components/PostCard.astro';
 import Proof from '../components/Proof.astro';
 import { services, steps, faqs } from '../data/content';
 
-const latest = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 // Short summaries for the numbered service list (full text lives on /services/).
 const short: Record<string, string> = {
   audits: 'We check whether we can beat or renegotiate your current contracts, with no obligation.',
@@ -95,13 +92,6 @@ const short: Record<string, string> = {
       <div class="faq">
         {faqs.slice(0, 5).map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="intro"><h2>Insights</h2><a href="/blog/">All articles →</a></div>
-      <div class="grid grid-3">{latest.map((p) => <PostCard post={p} />)}</div>
     </div>
   </section>
 

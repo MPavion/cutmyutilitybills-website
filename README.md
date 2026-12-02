@@ -25,10 +25,9 @@ The quote form is not part of this site. It is the "Utility bills" landing page 
 
 ## Content
 
-- **Blog posts**: `src/content/blog/*.md` (HTML bodies), imported once from the WordPress backup with `python3 -I scripts/import-wordpress.py /path/to/backup-cutmyutilitybills`. Re-running it overwrites the posts. Images used by posts are in `public/wp-content/uploads/` at their old paths.
-- Posts keep their old addresses: `/{category}/{slug}/`. Category pages are `/{category}/`, and the blog index is `/blog/`.
+- **No blog**: the 125 old WordPress articles were removed on 2026-12-01 (thin, unsourced AI articles with almost no search traffic). Their old addresses (`/industry-analysis/...`, `/energy-brokers/...`) permanently redirect to Services and FAQs; the list is in `retired-blog-posts.mjs`.
 - **Pages**: `src/pages/*.astro`. The copy shared between pages (services, benefits, FAQs, industries) is in `src/data/content.ts`. Contact details are in `src/data/site.ts`.
-- **Old addresses**: `astro.config.mjs` → `redirects` maps retired WordPress pages to their new homes.
+- **Old addresses**: `astro.config.mjs` → `redirects` maps retired WordPress pages (and, via `retired-blog-posts.mjs`, the old articles) to their new homes.
 
 ## Hosting (Cloudflare Pages)
 

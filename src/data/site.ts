@@ -14,7 +14,6 @@ export const nav = [
   { href: '/case-studies/', label: 'Industries' },
   { href: '/about/', label: 'About' },
   { href: '/faqs/', label: 'FAQs' },
-  { href: '/blog/', label: 'Insights' },
   { href: '/contact/', label: 'Contact' },
 ];
 
