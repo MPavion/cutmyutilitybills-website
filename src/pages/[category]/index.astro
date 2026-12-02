@@ -16,6 +16,6 @@ export const getStaticPaths = (async () => {
 const { list, name } = Astro.props;
 ---
 <Base title={name} description={`${name}: articles from Cut My Utility Bills on business energy and utility costs.`}>
-  <section class="page-hero"><div class="wrap"><a href="/blog/" style="color:#ffb48f">Insights</a><h1>{name}</h1><p>{list.length} articles</p></div></section>
+  <section class="page-hero"><div class="wrap"><a href="/blog/" >Insights</a><h1>{name}</h1><p>{list.length} articles</p></div></section>
   <section class="section"><div class="wrap grid grid-3">{list.map((p) => <PostCard post={p} />)}</div></section>
 </Base>

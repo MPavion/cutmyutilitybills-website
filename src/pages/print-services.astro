@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 <Base title="Energy for printing companies" description="We helped a printing company cut its electricity costs by 49%. Let our industry experts do the hard work for you.">
   <section class="hero"><div class="wrap grid-hero">
     <div>
-      <span class="eyebrow" style="color:#ffb48f">Printing industry</span>
+      <span class="eyebrow" >Printing industry</span>
       <h1>We helped this printing company cut its electricity costs by 49%</h1>
       <p class="lead">Let our industry experts do all the hard work.</p>
       <ul class="ticks">
@@ -21,10 +21,11 @@ import Icon from '../components/Icon.astro';
 </Base>
 <style>
   .hero { background: linear-gradient(135deg, var(--navy), var(--navy-2)); padding: clamp(2.5rem, 6vw, 5rem) 0; }
-  .hero h1 { color: #fff; } .hero .lead { color: #c9d3ea; }
+  .hero h1 { color: #fff; } .hero .lead { color: #c3c8bd; }
   .grid-hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 3rem; align-items: start; }
   @media (max-width: 900px) { .grid-hero { grid-template-columns: 1fr; } }
   .ticks { list-style: none; padding: 0; display: grid; gap: .6rem; }
   .ticks li { display: flex; gap: .6rem; color: #fff; font-weight: 600; align-items: center; }
-  .ticks :global(svg) { width: 22px; height: 22px; color: var(--orange); }
+  .ticks :global(svg) { width: 22px; height: 22px; color: var(--lime); }
+  .hero .eyebrow { color: var(--lime); }
 </style>

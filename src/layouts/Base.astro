@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/bricolage-grotesque';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { site, nav, legal } from '../data/site';
@@ -35,7 +37,7 @@ const org = {
   <meta property="og:image" content={ogImage}>
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#132246">
+  <meta name="theme-color" content="#111411">
   <script type="application/ld+json" set:html={JSON.stringify(schema ? [org, schema] : org)} />
 </head>
 <body>
@@ -48,7 +50,7 @@ const org = {
         <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
         <ul>
           {nav.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
-          <li class="cta"><a class="btn btn-primary" href="/get-a-quote/">Get a free quote</a></li>
+          <li class="cta"><a class="btn btn-dark" href="/get-a-quote/">Get a free quote</a></li>
         </ul>
       </nav>
     </div>
@@ -82,7 +84,6 @@ const org = {
       <div>
         <h4>Contact</h4>
         <ul>
-          <li><a href={site.phoneHref}>{site.phone}</a></li>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li>{site.address}</li>
         </ul>
@@ -98,33 +99,33 @@ const org = {
 <style>
   .skip { position: absolute; left: -9999px; }
   .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 100; }
-  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(236,238,232,.94); backdrop-filter: blur(8px); border-bottom: 2px solid var(--ink); }
   .bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
   .home { text-decoration: none; }
   nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 1.4rem; }
   nav a { color: var(--navy); text-decoration: none; font-weight: 600; font-size: .98rem; }
-  nav a[aria-current='page'] { color: var(--orange-dark); }
-  nav .cta a { color: #fff; padding: .6rem 1.1rem; }
+  nav a[aria-current='page'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--olive); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  nav .cta a { color: var(--lime); padding: .65rem 1.15rem; }
   .menu-toggle, .menu-btn { display: none; }
   @media (max-width: 960px) {
     .menu-btn { display: grid; gap: 5px; cursor: pointer; padding: 10px; }
     .menu-btn span { display: block; width: 24px; height: 2.5px; background: var(--navy); border-radius: 2px; }
     .menu-toggle { display: block; position: absolute; opacity: 0; width: 44px; height: 44px; right: 20px; top: 14px; margin: 0; cursor: pointer; z-index: 2; }
-    nav ul { display: none; position: absolute; left: 0; right: 0; top: 72px; background: #fff; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 20px 1.25rem; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0,0,0,.08); }
+    nav ul { display: none; position: absolute; left: 0; right: 0; top: 72px; background: var(--paper); flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 20px 1.25rem; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0,0,0,.08); }
     nav li a { display: block; padding: .8rem 0; border-bottom: 1px solid var(--line); }
     nav .cta { margin-top: 1rem; }
     nav .cta a { border: 0; text-align: center; }
     .menu-toggle:checked ~ ul { display: flex; }
   }
-  .site-footer { background: var(--navy); color: #b9c4dc; padding: 3.5rem 0 1.5rem; margin-top: 0; font-size: .95rem; }
+  .site-footer { background: var(--ink); color: #b5bbb0; border-top: 1px solid #2e332d; padding: 3.5rem 0 1.5rem; margin-top: 0; font-size: .95rem; }
   .cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 2rem; }
   @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
   .site-footer h4 { color: #fff; font-size: 1rem; margin-bottom: .8rem; }
   .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
-  .site-footer a { color: #dfe6f5; text-decoration: none; }
+  .site-footer a { color: #e4e8de; text-decoration: none; }
   .site-footer a:hover { color: #fff; text-decoration: underline; }
   .tag { margin-top: 1rem; max-width: 36ch; }
   .legal .links { display: inline-flex; flex-wrap: wrap; gap: 1.1rem; }
-  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(255,255,255,.12); margin-top: 2.5rem; padding-top: 1.25rem; font-size: .85rem; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid #2e332d; margin-top: 2.5rem; padding-top: 1.25rem; font-size: .85rem; }
 </style>

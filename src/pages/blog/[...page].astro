@@ -13,7 +13,7 @@ const { page } = Astro.props;
 const cats = [...new Map((await getCollection('blog')).map((p) => [p.data.category, p.data.categoryName])).entries()];
 ---
 <Base title={page.currentPage > 1 ? `Insights, page ${page.currentPage}` : 'Insights'} description="Guides on business energy brokers and how much electricity different UK businesses use, with tips to cut your bills.">
-  <section class="page-hero"><div class="wrap"><span class="eyebrow" style="color:#ffb48f">Insights</span><h1>Business energy insights</h1><p>Guides to working with energy brokers, and how much electricity different UK businesses really use.</p>
+  <section class="page-hero"><div class="wrap"><span class="eyebrow" >Insights</span><h1>Business energy insights</h1><p>Guides to working with energy brokers, and how much electricity different UK businesses really use.</p>
     <p class="cats">{cats.map(([slug, name]) => <a href={`/${slug}/`}>{name}</a>)}</p></div></section>
   <section class="section"><div class="wrap">
     <div class="grid grid-3">{page.data.map((p) => <PostCard post={p} />)}</div>
