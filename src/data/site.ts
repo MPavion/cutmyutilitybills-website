@@ -5,7 +5,8 @@ export const site = {
   phone: '07341 320 193',
   phoneHref: 'tel:+447341320193',
   email: 'hello@cutmyutilitybills.com',
-  address: 'Utilities House, Southport, Merseyside, PR8 4TH',
+  // Postal address: the registered office (Martin, 2026-12-02: no Southport address anywhere).
+  address: '5 Brayford Square, London, E1 0SG',
 };
 
 export const nav = [
@@ -26,5 +27,6 @@ export const brokerForm = { slug: import.meta.env.PUBLIC_BROKER_FORM_SLUG || 'cu
 export const legal = {
   entity: import.meta.env.PUBLIC_LEGAL_ENTITY || "Martin's Little Empire Ltd",
   companyNumber: import.meta.env.PUBLIC_COMPANY_NUMBER || '11474773',
+  registeredOffice: import.meta.env.PUBLIC_REGISTERED_OFFICE || '5 Brayford Square, London, E1 0SG',
   updated: '1 December 2026',
 };

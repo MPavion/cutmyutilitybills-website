@@ -5,7 +5,7 @@ import { faqs } from '../data/content';
 const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <Base title="FAQs" description="How our energy consultancy works, what it costs (nothing), how long it takes and what you could save." schema={schema}>
-  <section class="page-hero"><div class="wrap"><span class="eyebrow" style="color:#ffb48f">FAQs</span><h1>Frequently asked questions</h1><p>Everything you need to know about working with us.</p></div></section>
+  <section class="page-hero"><div class="wrap"><span class="eyebrow" >FAQs</span><h1>Frequently asked questions</h1><p>Everything you need to know about working with us.</p></div></section>
   <section class="section"><div class="wrap faq">
     {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
   </div></section>
