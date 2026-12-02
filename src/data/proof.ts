@@ -35,7 +35,7 @@ export const caseStudies: CaseStudy[] = [
     placeholder: true,
     sector: 'Care home',
     business: 'A 40-bed care home',
-    location: 'Merseyside',
+    location: 'Greater Manchester',
     services: 'Electricity and gas',
     before: '£48,000 a year',
     after: '£39,500 a year',
