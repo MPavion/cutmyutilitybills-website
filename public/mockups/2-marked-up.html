@@ -140,6 +140,8 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .codel span{font-weight:400;color:var(--soft)}
 .codein{text-transform:uppercase;letter-spacing:.04em}
 .codein::placeholder{text-transform:none;letter-spacing:0}
+.invite{background:#fff;border-radius:10px;padding:14px 18px 4px;margin:0 0 14px;max-width:560px;box-shadow:inset 0 0 0 1.5px var(--pen)}
+.invite .hand{font-size:22px}.invite p{margin:2px 0 10px;font-size:16px}
 .pricenote{font-size:14.5px;margin:-4px 0 12px;color:#36425e}
 
 .value{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start;margin-left:300px}
@@ -220,9 +222,10 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 
 <section class="hero" style="padding-top:30px">
   <div>
-    <div class="eyebrow">BUSINESS COSTS REPORT · RESEARCHED FOR YOUR BUSINESS · £29.99</div>
+    <div class="eyebrow" id="heroEye">BUSINESS COSTS REPORT · RESEARCHED FOR YOUR BUSINESS · £29.99</div>
     <h1>Before you speak to any expert about your bills, <mark>read this.</mark></h1>
     <p class="lede">A detailed report on your business's running costs, put together from hours of human research into your premises, your company and the rules that apply to you. It shows you what to think about, what to look for on your bills and what to ask, before anyone tries to sell you anything.</p>
+    <div class="invite" id="invNote" hidden><span class="hand" id="invFor">Your invitation</span><p><b>We've covered the £79.97 for you.</b> Your report, the Contract Check and a VIP introduction to an expert are on us. All we ask in return is a recent bill for each utility, so the report can use your real figures instead of estimates.</p></div>
     <form class="checkform heroform" novalidate>
       <div class="hf-row">
         <div><label for="hb">Business name</label><input id="hb" name="business" autocomplete="organization" placeholder="e.g. The Crown, Bright Print Ltd"></div>
@@ -265,7 +268,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 </section>
 
 <section id="value">
-  <div class="sec-h"><div class="num">02 / WHAT YOU GET</div><div><h2>What £29.99 buys you</h2><p>A report you can read in one sitting and keep coming back to before every renewal. This is what went into the bar and restaurant's:</p></div></div>
+  <div class="sec-h"><div class="num">02 / WHAT YOU GET</div><div><h2 id="getH">What £29.99 buys you</h2><p>A report you can read in one sitting and keep coming back to before every renewal. This is what went into the bar and restaurant's:</p></div></div>
   <div class="value">
     <ul class="ticks">
       <li><b>9 pages</b> written for their premises and trade</li>
@@ -358,7 +361,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
     <div>
       <h2>Get your report</h2>
       <p>Written for your business, before you talk to anyone about your bills.</p>
-      <p>The report is £29.99, with a Contract Check (£19.99) and VIP introduction (£29.99) if you want them.</p>
+      <p id="signP">The report is £29.99, with a Contract Check (£19.99) and VIP introduction (£29.99) if you want them.</p>
       <p>There's no obligation to use any broker afterwards.</p>
       <span class="hand">By email. We don't make sales calls.</span>
     </div>
@@ -535,10 +538,23 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
   $('pApply').addEventListener('click',()=>{const c=$('pCode').value.trim().toUpperCase();if(!c){$('pCode').focus();return}setCode(c)});
   $('pShow').addEventListener('click',e=>{e.preventDefault();$('pCodes').classList.add('on');$('pCode').focus()});
   $('pCancel').addEventListener('click',()=>$('pay').classList.remove('on'));
-  // A code in the link (?code=ABC123), e.g. from a cold email, is filled in for them.
-  const urlCode=(new URLSearchParams(location.search).get('code')||'').trim().toUpperCase();
-  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);n.textContent=c?'Your invitation has been applied.':'£29.99, paid by card. Add-ons are optional.'})}
-  document.querySelectorAll('.checkform').forEach(f=>{if(urlCode)f.code.value=urlCode});
+  // Invited version: ?invite=joes-bakery (or the older ?code=ABC123), e.g. from a cold email or LinkedIn.
+  // Test version: any value is accepted. The live version should check invites in Martin's Leads.
+  const qs=new URLSearchParams(location.search),urlCode=(qs.get('invite')||qs.get('code')||'').trim();
+  // If the value reads like a business name (words, no digits), greet them by it.
+  function inviteName(v){if(!v||/\d/.test(v))return '';const w=v.replace(/[-_+.]+/g,' ').replace(/%27|’/g,"'").replace(/\s+/g,' ').trim();
+    if(!/^[a-z' &]+$/i.test(w))return '';if(!/ /.test(w)&&(w.length<4||!/[aeiouy]/i.test(w)))return '';
+    return w.split(' ').map(x=>/^(and|of|the|on|in|at)$/i.test(x)?x.toLowerCase():x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()).join(' ').replace(/^./,c=>c.toUpperCase())}
+  const invName=inviteName(urlCode);
+  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);n.textContent=c?'Covered by your invitation. Nothing to pay.':'£29.99, paid by card. Add-ons are optional.'})}
+  if(urlCode){
+    document.querySelectorAll('.checkform').forEach(f=>{f.code.value=urlCode.toUpperCase();if(invName&&!f.business.value)f.business.value=invName;f.querySelector('button.btn').textContent='Start my report'});
+    $('heroEye').textContent=invName?('AN INVITATION FOR '+invName.toUpperCase()):'BUSINESS COSTS REPORT · BY INVITATION';
+    $('invFor').textContent=invName?('For '+invName):'Your invitation';$('invNote').hidden=false;
+    $('getH').textContent='What your invitation includes';
+    $('signP').textContent='Your invitation covers the report (£29.99), the Contract Check (£19.99) and a VIP introduction (£29.99). There is nothing to pay.';
+    document.title=(invName?invName+': ':'')+'your invitation · Cut My Utility Bills';
+  }
   priceNote();
   $('bAgain').addEventListener('click',()=>{close();setTimeout(()=>{const f=document.querySelector('.heroform');window.scrollTo({top:0,behavior:'smooth'});f.business.focus()},350)});
   $('bSee').addEventListener('click',()=>close());
