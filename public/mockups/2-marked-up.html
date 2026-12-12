@@ -194,6 +194,11 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .drop small{font-weight:400;color:var(--soft)}
 .drop input{display:none}
 .drop.has{border-style:solid;border-color:#1f6b47;color:#1f6b47}
+[hidden]{display:none!important}
+.later{margin:10px 0 0;text-align:center;font-size:15px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.laterok{background:#fff;border-radius:8px;padding:14px 16px;font-size:15px;box-shadow:inset 0 0 0 1.5px #1f6b47}
+.laterok small{color:var(--soft)}.laterok a{color:var(--ink);font-weight:600}
 /* invoices */
 .invoices{display:grid;grid-template-columns:1fr 1fr 220px;gap:40px;align-items:center;max-width:980px;margin-left:300px}
 .inv{position:relative;background:#fff;padding:22px;border-radius:3px;box-shadow:0 2px 0 #dfe4ee,0 24px 48px -32px rgba(20,30,60,.5)}
@@ -297,6 +302,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
     <div class="margin-notes">
       <div class="mn"><span class="hand">Your real figures</span><p>The example report says it plainly: one recent bill for electricity and one for gas would let us replace every estimate with real figures, confirm the contract type, and check VAT and levy line by line.</p></div>
       <div class="mn"><span class="hand">The small print</span><p>With the Contract Check, send up to five contracts or bills and we'll point out the terms worth questioning.</p></div>
+      <div class="mn"><span class="hand">Not to hand?</span><p>Choose "I'll upload these later" and we'll email you a private link to your own upload page. Send them when you find them.</p></div>
       <div class="mn"><span class="hand">An expert who can act</span><p>With the VIP introduction, your bills go with it, so the expert can start on your figures straight away instead of asking for them.</p></div>
     </div>
   </div>
@@ -410,7 +416,9 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
           <p>In the live version, the report for <b id="fBiz"></b> would now go to <b id="fEmail"></b>, with every source listed at the end. Your order includes:</p>
           <ul class="finc" id="fInc"></ul><p class="small"><span id="fHow"></span> Test version: nothing has been sent and no records were searched. The steps and timings are a simulation.</p>
           <div class="upl"><h4>Next: send us a recent bill for each utility</h4><p>Your bills let us replace the estimates with your real figures. They're also what an expert needs before they can help you.</p>
-          <label class="drop" id="bDrop"><input type="file" id="bFiles" multiple accept=".pdf,.jpg,.jpeg,.png,.heic"><span id="bDropT">Choose bills to upload, or drop them here<br><small>PDF or a photo. Electricity, gas, water, waste, phone or card machines.</small></span></label></div>
+          <label class="drop" id="bDrop"><input type="file" id="bFiles" multiple accept=".pdf,.jpg,.jpeg,.png,.heic"><span id="bDropT">Choose bills to upload, or drop them here<br><small>PDF or a photo. Electricity, gas, water, waste, phone or card machines.</small></span></label>
+          <p class="later" id="bLaterP"><button type="button" class="linkbtn" id="bLater">I'll upload these later</button></p>
+          <div class="laterok" id="bLaterOk" hidden><b>No problem.</b> We'll email <b id="bLaterEmail"></b> a private link to your own upload page, so you can send your bills whenever you have them to hand. <a id="bLaterLink" href="upload.html">See the upload page (test)</a><br><small>Test version: no email has been sent.</small></div></div>
           <a class="btn" href="#read" id="bSee">See the example report</a>&nbsp; <button class="btn line" id="bAgain" type="button">Try another business</button>
         </div>
       </div>
@@ -448,7 +456,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
   function stamp(){const s=Math.floor((Date.now()-t0)/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
   function log(txt){const d=document.createElement('div');const st=document.createElement('b');st.textContent=stamp()+'  ';d.appendChild(st);d.appendChild(document.createTextNode(txt));$('bLog').appendChild(d);while($('bLog').children.length>7)$('bLog').firstChild.remove()}
   function typeName(name){const el=$('bName');el.textContent='';el.classList.add('on');el.classList.remove('typed');let i=0;(function k(){if(i<=name.length){el.textContent=name.slice(0,i++);later(k,reduce?0:55)}else el.classList.add('typed')})()}
-  function reset(){timers.forEach(clearTimeout);timers=[];clearInterval(clockT);$('bSteps').innerHTML='';$('bLog').innerHTML='';$('bBar').style.width='0';$('bPct').textContent='0%';$('bStep').textContent='Starting';$('bImg').style.clipPath='inset(0 0 100% 0)';$('bName').className='bname';$('bName').textContent='';$('bNote').textContent='';$('bFinish').classList.remove('on');$('bDrop').classList.remove('has');$('bFiles').value='';$('bDropT').innerHTML='Choose bills to upload, or drop them here<br><small>PDF or a photo. Electricity, gas, water, waste, phone or card machines.</small>'}
+  function reset(){timers.forEach(clearTimeout);timers=[];clearInterval(clockT);$('bSteps').innerHTML='';$('bLog').innerHTML='';$('bBar').style.width='0';$('bPct').textContent='0%';$('bStep').textContent='Starting';$('bImg').style.clipPath='inset(0 0 100% 0)';$('bName').className='bname';$('bName').textContent='';$('bNote').textContent='';$('bFinish').classList.remove('on');$('bDrop').classList.remove('has');$('bFiles').value='';$('bDrop').hidden=false;$('bLaterP').hidden=false;$('bLaterOk').hidden=true;$('bDropT').innerHTML='Choose bills to upload, or drop them here<br><small>PDF or a photo. Electricity, gas, water, waste, phone or card machines.</small>'}
   function close(){reset();const b=$('build');b.classList.remove('show');setTimeout(()=>b.classList.remove('on'),300);document.body.style.overflow=''}
   function start(biz,email,how,inc){
     reset();biz=biz||'your business';email=email||'your email address';
@@ -521,6 +529,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
     };
   }
   ['iCC','iVIP'].forEach(id=>$(id).addEventListener('change',recalc));
+  $('bLater').addEventListener('click',()=>{const em=$('fEmail').textContent,bz=$('fBiz').textContent;$('bLaterEmail').textContent=em||'you';$('bLaterLink').href='upload.html?biz='+encodeURIComponent(bz)+'&email='+encodeURIComponent(em);$('bDrop').hidden=true;$('bLaterP').hidden=true;$('bLaterOk').hidden=false;log('bills  upload later: link emailed (test, nothing sent)')});
   $('bFiles').addEventListener('change',e=>{const n=e.target.files.length;if(!n)return;$('bDrop').classList.add('has');$('bDropT').textContent=n+(n>1?' bills':' bill')+' chosen. Test version: nothing is uploaded.';log('bills  '+n+' chosen (test, not uploaded)')});
   ['dragover','drop'].forEach(ev=>$('bDrop').addEventListener(ev,e=>{e.preventDefault();if(ev==='drop'&&e.dataTransfer.files.length){$('bFiles').files=e.dataTransfer.files;$('bFiles').dispatchEvent(new Event('change'))}}));
   $('pApply').addEventListener('click',()=>{const c=$('pCode').value.trim().toUpperCase();if(!c){$('pCode').focus();return}setCode(c)});

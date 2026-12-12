@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Upload your bills · Cut My Utility Bills (mock-up)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c2740;--soft:#55607a;--pen:#d0392b;--hi:#ffe75a;--ok:#1f6b47;--bg:#fbfcfe}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif;background:var(--bg);background-image:linear-gradient(#e6ebf3 1px,transparent 1px),linear-gradient(90deg,#e6ebf3 1px,transparent 1px);background-size:28px 28px}
+.mock{background:var(--hi);font-family:"IBM Plex Mono",monospace;font-size:13px;padding:8px 16px;text-align:center}
+.addr{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--soft);text-align:center;padding:10px 16px 0}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 80px}
+.brand{font-weight:700;letter-spacing:-.01em;font-size:18px;margin-bottom:26px}
+.card{background:#fff;border-radius:10px;padding:28px;box-shadow:inset 0 0 0 1.5px var(--ink),0 18px 40px -30px rgba(20,30,60,.6)}
+h1{font-size:32px;line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.lead{margin:0 0 20px;color:#36425e}
+.hand{font-family:Kalam,cursive;color:var(--pen);font-size:20px}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid #dde3ee}
+.row:last-of-type{border-bottom:1px solid #dde3ee}
+.row h3{margin:0;font-size:17px}.row small{display:block;color:var(--soft);font-size:14px}
+.row .st{font-size:14px;font-weight:600;color:var(--ok)}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pick{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;padding:8px 14px;font-weight:600;font-size:15px;cursor:pointer}
+.pick input{display:none}
+.none{background:none;border:0;font:inherit;font-size:14px;color:var(--soft);text-decoration:underline;cursor:pointer;padding:0}
+.row.done .pick{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.row.skip h3{color:var(--soft)}
+.btn{display:inline-block;margin-top:22px;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:14px 22px;font:inherit;font-weight:600;cursor:pointer}
+.small{font-size:14px;color:var(--soft);margin:14px 0 0}
+.thanks{text-align:left}
+@media(max-width:560px){.row{grid-template-columns:1fr}.acts{justify-content:flex-start}.card{padding:20px}}
+</style>
+</head>
+<body>
+<div class="mock">MOCK-UP for testing. Nothing is uploaded, stored or sent.</div>
+<div class="addr">In the live version this page lives at formsandpages.com/u/<i>your-private-link</i></div>
+<div class="wrap">
+  <div class="brand">Cut My Utility Bills</div>
+  <div class="card" id="form">
+    <span class="hand">Your upload page</span>
+    <h1>Send your bills for <span id="biz">your business</span></h1>
+    <p class="lead">One recent bill per utility is enough. Add what you have now and come back to this link for the rest. It stays open for you, and you don't need a password.</p>
+    <div id="rows"></div>
+    <button class="btn" id="go" type="button">I've finished for now</button>
+    <p class="small">Your bills are used for your report. They are only passed to an expert if you ask us to introduce you.</p>
+  </div>
+  <div class="card thanks" id="thanks" hidden>
+    <span class="hand">Thank you</span>
+    <h1>We've got <span id="cnt">your bills</span></h1>
+    <p class="lead" id="tmsg"></p>
+    <p class="small">Test version: nothing was uploaded or sent.</p>
+  </div>
+</div>
+<script>
+const q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
+if(q.get('biz'))$('biz').textContent=q.get('biz');
+const items=[['Electricity','The latest bill, or a contract if you have it'],['Gas','The latest bill'],['Water','The latest bill'],['Waste collection','The latest invoice'],['Phone and broadband','The latest bill'],['Card machine','A recent monthly statement'],['Contracts','Up to five, if you chose the Contract Check']];
+items.forEach(([t,d],i)=>{const r=document.createElement('div');r.className='row';r.innerHTML='<div><h3>'+t+'</h3><small>'+d+'</small></div><div class="acts"><span class="st"></span><label class="pick"><input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.heic"><span>Add file</span></label><button type="button" class="none">I don\'t have this</button></div>';
+ const inp=r.querySelector('input'),st=r.querySelector('.st'),nb=r.querySelector('.none');
+ inp.addEventListener('change',()=>{const n=inp.files.length;if(!n)return;r.className='row done';st.textContent=n+(n>1?' files added':' file added');r.querySelector('.pick span').textContent='Add more';nb.hidden=true});
+ nb.addEventListener('click',()=>{r.className='row skip';st.textContent='';nb.textContent=r.classList.contains('skip')?'Not applicable':'';nb.disabled=true});
+ $('rows').appendChild(r)});
+$('go').addEventListener('click',()=>{const done=document.querySelectorAll('.row.done').length,left=document.querySelectorAll('.row:not(.done):not(.skip)').length;
+ $('cnt').textContent=done?(done+(done>1?' of your bills':' bill')):'your answers';
+ $('tmsg').textContent=left?('You can come back to the same link any time to add the other '+left+'. We\'ll send you a gentle reminder in case it slips your mind.'):'That\'s everything. We\'ll use your real figures in your report.';
+ $('form').hidden=true;$('thanks').hidden=false;scrollTo(0,0)});
+</script>
+</body>
+</html>
