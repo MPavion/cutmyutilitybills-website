@@ -141,7 +141,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .codein{text-transform:uppercase;letter-spacing:.04em}
 .codein::placeholder{text-transform:none;letter-spacing:0}
 .pricenote{font-size:14.5px;margin:-4px 0 12px;color:#36425e}
-.pricenote.free b{background:var(--hi);padding:0 4px}
+
 .value{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start;margin-left:300px}
 .ticks{list-style:none;margin:0;padding:0}
 .ticks li{position:relative;padding:11px 0 11px 36px;border-bottom:1px solid #dde3ee;font-size:16.5px}
@@ -159,6 +159,9 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .paybox .line{display:flex;justify-content:space-between;border-top:1.5px solid var(--ink);border-bottom:1px solid #dde3ee;padding:12px 0;font-weight:600;margin-bottom:16px}
 .cardph{border:2px dashed #b7c0d3;border-radius:8px;padding:18px;text-align:center;color:var(--soft);font-size:14.5px;margin-bottom:16px}
 .paybox .cover{margin:0 0 12px;font-weight:600;background:var(--hi);display:inline-block;padding:2px 8px;border-radius:4px}
+.paybox .foot{display:flex;justify-content:space-between;align-items:center;margin:14px 0 0}
+.paybox .foot .cancel{margin-left:0}
+#pAlt a{font-size:12.5px;color:#9aa4b8;text-decoration:none}#pAlt a:hover{text-decoration:underline}
 .paybox .alt{font-size:13.5px;margin:14px 0 0;color:#36425e}
 .paybox .alt a{color:var(--ink)}
 .paybox .codes{display:none;gap:8px;margin-top:10px}.paybox .codes.on{display:flex}
@@ -180,7 +183,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .item small{display:block;color:var(--soft);font-size:13.5px}
 .item em{font-style:normal;font-weight:600}
 .codeline{display:none;justify-content:space-between;padding:10px 0;border-bottom:1px solid #dde3ee;font-size:15px}
-.codeline.on{display:flex}.codeline b{background:var(--hi);padding:0 4px}
+.codeline.on{display:flex}
 .paybox .line{margin-top:0}
 .cardph.off{display:none}
 .finc{margin:0 0 14px;padding-left:20px;color:#36425e}.finc li{margin:3px 0}
@@ -382,14 +385,13 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
       <label class="item"><input type="checkbox" id="iCC"><span><b>Contract Check</b><small>Send up to five contracts or bills; we flag terms worth questioning</small></span><em>£19.99</em></label>
       <label class="item"><input type="checkbox" id="iVIP"><span><b>VIP introduction</b><small>An expert suited to your business, with your bills sent ahead</small></span><em>£29.99</em></label>
     </div>
-    <p class="cover" id="pCover">Your code covers everything.</p>
-    <div class="codeline" id="pCodeLine"><span>Code <b id="pCodeName"></b>, 100% off</span><span id="pDisc"></span></div>
+        <div class="codeline" id="pCodeLine"><span>Invitation applied<b id="pCodeName" hidden></b></span><span id="pDisc"></span></div>
     <div class="line"><span>Total</span><span id="pTotal">£29.99</span></div>
     <div class="cardph" id="pCard">Card payment goes here.<br>Test version: no money is taken.</div>
     <button class="btn" id="payGo" type="button" style="width:100%;justify-content:center">Pay £29.99 and start my report</button>
-    <p class="alt" id="pAlt"><a href="#" id="pShow">Have a code?</a></p>
-    <div class="codes" id="pCodes"><input id="pCode" class="codein" placeholder="Your code" autocomplete="off"><button class="btn" id="pApply" type="button">Apply</button></div>
-    <p style="margin:14px 0 0"><button class="cancel" id="pCancel" type="button">Go back</button></p>
+    
+    <div class="codes" id="pCodes"><input id="pCode" class="codein" placeholder="Invitation reference" autocomplete="off"><button class="btn" id="pApply" type="button">Apply</button></div>
+    <p class="foot"><button class="cancel" id="pCancel" type="button">Go back</button><span id="pAlt"><a href="#" id="pShow">I have an invitation</a></span></p>
   </div>
 </div>
 <div class="build" id="build" role="dialog" aria-modal="true" aria-labelledby="bTitle">
@@ -500,7 +502,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
   const gbp=p=>'£'+(p/100).toFixed(2);
   function recalc(){
     const sub=2999+($('iCC').checked?1999:0)+($('iVIP').checked?2999:0),disc=pCode?sub:0,total=sub-disc;
-    $('pCodeLine').classList.toggle('on',!!pCode);$('pCodeName').textContent=pCode;$('pCover').style.display=pCode?'':'none';$('pDisc').textContent='−'+gbp(disc);
+    $('pCodeLine').classList.toggle('on',!!pCode);$('pCodeName').textContent=pCode;$('pDisc').textContent='−'+gbp(disc);
     $('pTotal').textContent=gbp(total);$('pCard').classList.toggle('off',total===0);$('pAlt').style.display=pCode?'none':'';
     $('payGo').textContent=total?('Pay '+gbp(total)+' and start my report'):'Start my report (nothing to pay)';
     return {sub,total};
@@ -515,7 +517,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
       if($('iCC').checked)inc.push('Contract Check: up to five contracts or bills checked');
       if($('iVIP').checked)inc.push('VIP introduction: an expert, with your bills sent ahead');
       $('pay').classList.remove('on');
-      start(biz,email,pCode?('invitation code '+pCode+', 100% off '+gbp(t.sub)+', nothing to pay'):(gbp(t.total)+' paid (test, no money taken)'),inc);
+      start(biz,email,pCode?'invitation applied, nothing to pay':(gbp(t.total)+' paid (test, no money taken)'),inc);
     };
   }
   ['iCC','iVIP'].forEach(id=>$(id).addEventListener('change',recalc));
@@ -526,13 +528,13 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
   $('pCancel').addEventListener('click',()=>$('pay').classList.remove('on'));
   // A code in the link (?code=ABC123), e.g. from a cold email, is filled in for them.
   const urlCode=(new URLSearchParams(location.search).get('code')||'').trim().toUpperCase();
-  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);n.innerHTML=c?'<b>Your code '+c.replace(/[<>&]/g,'')+' covers everything: the report and both add-ons.</b>':'£29.99, paid by card. Add-ons are optional.'})}
+  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);n.textContent=c?'Your invitation has been applied.':'£29.99, paid by card. Add-ons are optional.'})}
   document.querySelectorAll('.checkform').forEach(f=>{if(urlCode)f.code.value=urlCode});
   priceNote();
   $('bAgain').addEventListener('click',()=>{close();setTimeout(()=>{const f=document.querySelector('.heroform');window.scrollTo({top:0,behavior:'smooth'});f.business.focus()},350)});
   $('bSee').addEventListener('click',()=>close());
   document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('pay').classList.contains('on'))$('pay').classList.remove('on');else if($('build').classList.contains('on'))close()});
-  if(/[?&]demo/.test(location.search))start('The Crown Hotel','owner@thecrownhotel.co.uk','invitation code DEMO, 100% off, nothing to pay',['Business costs report','Contract Check','VIP introduction']);
+  if(/[?&]demo/.test(location.search))start('The Crown Hotel','owner@thecrownhotel.co.uk','invitation applied, nothing to pay',['Business costs report','Contract Check','VIP introduction']);
 })();
 </script>
 </body>
