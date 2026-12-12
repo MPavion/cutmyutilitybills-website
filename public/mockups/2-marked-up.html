@@ -155,6 +155,24 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .faq details{border-top:1.5px solid var(--ink);padding:14px 0}.faq details:last-child{border-bottom:1.5px solid var(--ink)}
 .faq summary{font-weight:600;font-size:19px;cursor:pointer}.faq p{margin:10px 0 0;color:#36425e;max-width:720px}
 @media(max-width:980px){.fit{grid-template-columns:1fr;margin-left:0}.faq{margin-left:0}}
+.examples{margin:70px 0 0;padding-top:34px;border-top:2px solid var(--ink)}
+.exhead{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:baseline}
+.exhead .hand{font-size:24px}.exhead p{margin:0;max-width:640px;color:#36425e}
+.extabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px 300px}
+.extabs button{font:inherit;font-size:15px;background:#fff;border:0;border-radius:999px;padding:8px 14px;box-shadow:inset 0 0 0 1.5px #c7cfdf;cursor:pointer;color:var(--ink)}
+.extabs button b{font-weight:600}.extabs button span{color:var(--soft)}
+.extabs button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:none}.extabs button[aria-selected=true] span{color:#c9d2e6}
+.exview{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;margin-left:300px;align-items:start}
+.exsheet img{aspect-ratio:1312/1856;object-fit:contain;background:#fff}
+.expager{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--soft)}
+.expager button{font:inherit;font-size:18px;background:#fff;border:0;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);cursor:pointer;color:var(--ink)}
+.expager button:disabled{opacity:.3;cursor:default}
+.excard{background:#fff;border-radius:10px;padding:22px;box-shadow:inset 0 0 0 1.5px var(--ink);position:sticky;top:90px}
+.excard .mono{font-size:13px;color:var(--pen)}.excard h3{margin:4px 0 14px;font-size:22px;line-height:1.25}
+.excard dl{margin:0 0 12px}.excard dt{font-size:14px;color:var(--soft);margin-top:12px}.excard dd{margin:2px 0 0;font-weight:600}
+.lab{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;padding:1px 5px;border-radius:3px;margin-right:4px}
+.lab.c{background:#e3f2ea;color:#1f6b47}.lab.e{background:#fdf0d5;color:#9a5b00}
+@media(max-width:980px){.exhead{grid-template-columns:1fr;gap:6px}.extabs,.exview{margin-left:0}.exview{grid-template-columns:1fr}.excard{position:static}}
 .pricenote{font-size:14.5px;margin:-4px 0 12px;color:#36425e}
 
 .value{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start;margin-left:300px}
@@ -231,7 +249,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 <body>
 <div class="wrap">
 <header class="bar"><div class="logo">Cut My Utility Bills <span>read this first</span></div>
-<nav><a href="#read">Inside a report</a><a href="#value">What you get</a><a href="#bills">Your bills</a><a href="#save">Why saving</a><a href="#smallprint">The small print</a><a href="#how">How it works</a></nav>
+<nav><a href="#read">Inside a report</a><a href="#examples">Examples</a><a href="#value">What you get</a><a href="#bills">Your bills</a><a href="#save">Why saving</a><a href="#smallprint">The small print</a><a href="#how">How it works</a></nav>
 <a class="btn" href="#start">Get my report</a></header>
 
 <section class="hero" style="padding-top:30px">
@@ -279,6 +297,24 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
       <div class="mn"><span class="hand">Their building</span><p>Floor area, heating fuel and rating from the energy certificate, and what the assessor said would pay back fastest.</p></div>
       <div class="mn"><span class="hand">Their trade</span><p>Typical use for restaurants and bars of that size, priced at what UK businesses actually paid in the latest quarter, with the sum printed.</p></div>
       <div class="mn"><span class="hand">Their company</span><p>Staff numbers from the latest accounts, which decide when the new recycling rules apply to them.</p></div>
+    </div>
+  </div>
+  <div class="examples" id="examples">
+    <div class="exhead"><span class="hand">Not a bar? Here are six more.</span><p>Real businesses, researched the same way from public records only. Names and addresses are hidden. Pick the one closest to yours.</p></div>
+    <div class="extabs" role="tablist" id="exTabs"></div>
+    <div class="exview">
+      <div class="paper exsheet"><img id="exImg" alt=""><div class="expager"><button type="button" id="exPrev" aria-label="Previous page">&larr;</button><span id="exPg"></span><button type="button" id="exNext" aria-label="Next page">&rarr;</button></div></div>
+      <div class="excard">
+        <span class="mono" id="exKind"></span>
+        <h3 id="exTitle"></h3>
+        <dl>
+          <dt><i class="lab c">CHECKED</i> Energy certificate</dt><dd id="exRate"></dd>
+          <dt><i class="lab e">ESTIMATE</i> Typical energy cost</dt><dd id="exEst"></dd>
+          <dt><i class="lab c">FOUND</i> Worth knowing</dt><dd id="exPoint"></dd>
+        </dl>
+        <p class="small">Estimates are worked out from published benchmarks and average prices. They are not the business's real bills, which we haven't seen.</p>
+        <a class="btn line" id="exPdf" target="_blank" rel="noopener">Read the whole report (PDF)</a>
+      </div>
     </div>
   </div>
 </section>
@@ -591,6 +627,24 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
     document.title=(invName?invName+': ':'')+'your invitation · Cut My Utility Bills';
   }
   priceNote();
+  // Six more example reports (names and addresses removed). ?sector=hotel etc. opens one.
+  const EX=[
+    {k:'restaurant',slug:'1-restaurant-norwich',kind:'Restaurant',town:'Norwich',pages:8,title:'A fine-dining restaurant that opened in December 2025',rate:'B (score 37), better than a typical similar building',est:'About £4,400 a year before VAT',point:'It opened in December 2025, so the supply may have gone onto "deemed" rates, which Ofgem says are usually higher.'},
+    {k:'hotel',slug:'2-hotel-whitby',kind:'Hotel',town:'Whitby',pages:8,title:'A hotel in a Grade II* listed 16th-century house',rate:'C (score 55)',est:'About £31,000 a year before VAT',point:'The energy assessor listed seven changes that may pay for themselves within three years.'},
+    {k:'butcher',slug:'3-shop-ludlow',kind:"Butcher's shop",town:'Ludlow',pages:7,title:"A butcher's shop in a Grade II listed building",rate:'C (score 57)',est:'£6,400 to £12,000 a year before VAT',point:'It is heated by electricity, so all its energy is on the dearer electricity bill. Chillers and display counters push it towards the top of the range.'},
+    {k:'solicitors',slug:'4-office-tunbridge-wells',kind:'Solicitors',town:'Tunbridge Wells',pages:6,title:'A firm of solicitors with offices in two towns',rate:'E (score 116)',est:'About £10,500 a year before VAT',point:'The building has air conditioning, but no inspection shows on the public register.'},
+    {k:'coffee',slug:'5-manufacturer-penryn',kind:'Coffee roaster',town:'Penryn',pages:7,title:'A speciality coffee roaster with its own café',rate:'C (score 66)',est:'£3,800 to £8,500 a year before VAT, for the building',point:"The roaster's own energy use comes on top of the building figure."},
+    {k:'care',slug:'6-care-home-southport',kind:'Nursing home',town:'Southport',pages:7,title:'A 24-bed nursing home',rate:'B (score 50)',est:'About £23,000 a year before VAT',point:'It should pay 5% VAT and no Climate Change Levy on its energy. About £3,450 a year is at stake.'}];
+  let exCur=0,exPage=1;
+  function exShow(i,pg){exCur=i;exPage=pg||1;const e=EX[i];
+    document.querySelectorAll('#exTabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+    $('exImg').src='examples/'+e.slug+'/page-'+exPage+'.webp';$('exImg').alt='Page '+exPage+' of the '+e.kind.toLowerCase()+' report, '+e.town+', with the name hidden';
+    $('exPg').textContent='Page '+exPage+' of '+e.pages;$('exPrev').disabled=exPage<=1;$('exNext').disabled=exPage>=e.pages;
+    $('exKind').textContent=(e.kind+' · '+e.town).toUpperCase();$('exTitle').textContent=e.title;
+    $('exRate').textContent=e.rate;$('exEst').textContent=e.est;$('exPoint').textContent=e.point;$('exPdf').href='examples/'+e.slug+'/report-name-hidden.pdf'}
+  EX.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML='<b>'+e.kind+'</b> <span>'+e.town+'</span>';b.onclick=()=>exShow(i);$('exTabs').appendChild(b)});
+  $('exPrev').onclick=()=>exShow(exCur,exPage-1);$('exNext').onclick=()=>exShow(exCur,exPage+1);
+  const sec=(qs.get('sector')||'').toLowerCase();exShow(Math.max(0,EX.findIndex(e=>sec&&(e.k.startsWith(sec)||e.kind.toLowerCase().includes(sec)))));
   $('bAgain').addEventListener('click',()=>{close();setTimeout(()=>{const f=document.querySelector('.heroform');window.scrollTo({top:0,behavior:'smooth'});f.business.focus()},350)});
   $('bSee').addEventListener('click',()=>close());
   document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('pay').classList.contains('on'))$('pay').classList.remove('on');else if($('build').classList.contains('on'))close()});
