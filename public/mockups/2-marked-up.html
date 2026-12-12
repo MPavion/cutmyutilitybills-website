@@ -132,28 +132,45 @@ footer{font-size:13px;color:var(--soft);padding:20px 0 50px}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(max-width:980px){.bgrid{grid-template-columns:1fr}.sheetwrap{position:relative;top:0;width:58%;max-width:240px;order:-1;margin:0 auto}.log,.testnote,.build .top .logo span{display:none}.pennote{text-align:center;font-size:17px}.hf-row{grid-template-columns:1fr}.seeone{display:block;margin:10px 0 0}}
 @media (prefers-reduced-motion:reduce){.sheet img,.pbar i,.steps li .d{transition:none}.run .ic{animation:none}.log div{animation:none}}
-@media(max-width:980px){.hero,.pair,.signup,.sec-h,.disclose{grid-template-columns:1fr}.annot{width:78%}.flow{grid-template-columns:1fr 1fr}header nav{display:none}}
+.dm{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:500;margin:2px 0 14px;cursor:pointer;line-height:1.4}
+.dm input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
+.ferr{color:var(--pen);font-size:14.5px;font-weight:600;margin:-4px 0 12px;display:none}.ferr.on{display:block}
+input.bad{border-color:var(--pen)!important;background:#fff6f5}
+.testbar{position:fixed;left:12px;bottom:12px;z-index:60;background:var(--hi);color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:12px;padding:6px 10px;border-radius:6px;box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
+/* invoices */
+.invoices{display:grid;grid-template-columns:1fr 1fr 220px;gap:40px;align-items:center;max-width:980px;margin-left:300px}
+.inv{position:relative;background:#fff;padding:22px;border-radius:3px;box-shadow:0 2px 0 #dfe4ee,0 24px 48px -32px rgba(20,30,60,.5)}
+.inv:nth-child(2){transform:rotate(1.5deg)}.inv:first-child{transform:rotate(-1deg)}
+.inv .logo-box{display:inline-block;font-weight:700;border:1.5px solid var(--ink);padding:6px 12px;border-radius:4px;margin-bottom:16px}
+.inv>span{display:block;height:8px;background:#eef1f6;border-radius:3px;margin-bottom:8px}.inv>span.w60{width:60%}
+.inv .row{display:flex;justify-content:space-between;border-bottom:1px solid #e3e8f1;padding:8px 0;font-size:14.5px}
+.inv .row i{font-style:normal}.inv .row i:last-child{color:var(--soft);font-family:"IBM Plex Mono",monospace;font-size:13px}
+.inv .total{text-align:right;font-weight:700;margin-top:12px;font-family:"IBM Plex Mono",monospace}
+.inv-note{font-size:26px;transform:rotate(-3deg)}
+@media(max-width:980px){.invoices{grid-template-columns:1fr;margin-left:0}.hero,.pair,.signup,.sec-h,.disclose{grid-template-columns:1fr}.annot{width:78%}.flow{grid-template-columns:1fr 1fr}header nav{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="bar"><div class="logo">Cut My Utility Bills <span>checked, not guessed</span></div>
-<nav><a href="#read">Read a report</a><a href="#tips">What you can check today</a><a href="#how">How it works</a><a href="#paid">How we're paid</a></nav>
+<header class="bar"><div class="logo">Cut My Utility Bills <span>read this first</span></div>
+<nav><a href="#read">Inside a report</a><a href="#save">Why saving</a><a href="#smallprint">The small print</a><a href="#how">How it works</a></nav>
 <a class="btn" href="#start">Get my free report</a></header>
 
 <section class="hero" style="padding-top:30px">
   <div>
-    <div class="eyebrow">FREE BUSINESS COSTS CHECK · FOR OWNERS AND MANAGERS</div>
-    <h1>A report on your running costs, written from <mark>public records</mark> before you've shown us a single bill.</h1>
-    <p class="lede">Your energy certificate, company accounts, sector benchmarks and current government guidance, read for your premises. Every line is labelled, so you can see what's a fact, what's an estimate and what only you can answer.</p>
+    <div class="eyebrow">FREE BUSINESS COSTS REPORT · NO COMMITMENT, NO OBLIGATION</div>
+    <h1>Before you speak to any expert about your bills, <mark>read this.</mark></h1>
+    <p class="lede">A detailed report on your business's running costs, put together from hours of human research into your premises, your company and the rules that apply to you. It shows you what to think about, what to look for on your bills and what to ask. It's free, and you're under no obligation to do anything with it.</p>
     <form class="checkform heroform" novalidate>
       <div class="hf-row">
         <div><label for="hb">Business name</label><input id="hb" name="business" autocomplete="organization" placeholder="e.g. The Crown, Bright Print Ltd"></div>
         <div><label for="he">Work email</label><input id="he" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div>
       </div>
-      <button class="btn">Build my free report</button> <a class="seeone" href="#read">or see a real one first</a>
+      <label class="dm"><input type="checkbox" name="dm"> I'm the owner, director or manager responsible for this business's utility bills</label>
+      <p class="ferr" role="alert"></p>
+      <button class="btn">Get my free report</button> <a class="seeone" href="#read">or see a real one first</a>
     </form>
-    <div class="scribble hand">This is a real report, for a bar and restaurant. We've hidden their name.
+    <div class="scribble hand">A real report, written for a bar and restaurant. We've hidden their name.
       <svg width="190" height="60" viewBox="0 0 190 60" fill="none" stroke="#d0392b" stroke-width="2.5" stroke-linecap="round"><path d="M5 10 C 60 50, 120 55, 180 30"/><path d="M168 22 L181 30 L167 38"/></svg>
     </div>
   </div>
@@ -162,83 +179,95 @@ footer{font-size:13px;color:var(--soft);padding:20px 0 50px}
     <div class="ring" style="left:9%;top:50.4%;width:13%;height:2.6%"></div>
     <div class="ring" style="left:9%;top:56.3%;width:13%;height:2.6%"></div>
     <div class="ring" style="left:9%;top:85.6%;width:14%;height:2.6%"></div>
-    <div class="tag" style="top:10%">Their name, hidden. Yours would be here.</div>
-    <div class="tag" style="top:31%">We say up front: we haven't seen your bills.</div>
+    <div class="tag" style="top:10%">Written for one business. Yours would have your name.</div>
+    <div class="tag" style="top:31%">No sales pitch. Facts first.</div>
     <div class="tag" style="top:49%">Checked: from a public record</div>
     <div class="tag" style="top:57.5%">Estimate: the sum is shown</div>
-    <div class="tag" style="top:84%">Question: one bill answers it</div>
+    <div class="tag" style="top:84%">Question: what to ask, and who</div>
   </div>
 </section>
 
 <section id="read">
-  <div class="sec-h"><div class="num">01 / READ ONE</div><div><h2>Exact pages, nothing mocked up</h2><p>These are cropped straight from the report we sent. The only change is the black bars over the name, address and certificate numbers.</p></div></div>
+  <div class="sec-h"><div class="num">01 / MADE FOR YOU</div><div><h2>Every report is researched for one business</h2><p>We don't send templates. This one was for a bar and restaurant in a former bank, so it covers the grill, the cellar, the patio heaters and an energy certificate written when the building was still a bank. Yours would cover your premises and your trade.</p></div></div>
   <div class="pair">
-    <div class="paper"><img src="report/crop-benchmark.webp" alt="Benchmark and cost estimate section">
-      <div class="sticky-note" style="right:-30px;bottom:-40px">Estimates always show the working underneath.</div></div>
+    <div class="paper"><img src="report/crop-kitchen.webp" alt="Kitchen, bar and cellar advice written for this venue">
+      <div class="sticky-note" style="right:-30px;bottom:-40px">Advice for their kitchen and cellar. Yours would fit your business.</div></div>
     <div class="margin-notes">
-      <div class="mn"><span class="hand">The yardstick</span><p>There's no public record of what one business uses, so the report uses the CIBSE TM46 benchmark for your floor area and building type.</p></div>
-      <div class="mn"><span class="hand">The price</span><p>Priced at the government's average business rate for the latest quarter (24.51p per kWh electricity, 5.28p gas, April to June 2026).</p></div>
-      <div class="mn"><span class="hand">The caveat</span><p>Then a box headed "Why your real bill could be quite different", because a venue that trades four days a week isn't a typical building.</p></div>
+      <div class="mn"><span class="hand">Their building</span><p>Floor area, heating fuel and rating from the energy certificate, and what the assessor said would pay back fastest.</p></div>
+      <div class="mn"><span class="hand">Their trade</span><p>Typical use for restaurants and bars of that size, priced at what UK businesses actually paid in the latest quarter, with the sum printed.</p></div>
+      <div class="mn"><span class="hand">Their company</span><p>Staff numbers from the latest accounts, which decide when the new recycling rules apply to them.</p></div>
     </div>
   </div>
-  <div class="pair" style="margin-top:70px">
+</section>
+
+<section id="save">
+  <div class="sec-h"><div class="num">02 / WHY SAVING</div><div><h2>The easiest money a business makes is the money it stops overpaying</h2><p>Most businesses put their energy into earning more and leave their bills alone. Yet the electricity, gas and water coming into your premises arrive through the same pipes and cables whoever supplies them. What changes is the logo on the invoice and the price.</p></div></div>
+  <div class="invoices" aria-hidden="true">
+    <div class="inv"><div class="logo-box">Supplier A</div><span></span><span></span><span class="w60"></span><div class="row"><i>Electricity</i><i>Same</i></div><div class="row"><i>Gas</i><i>Same</i></div><div class="row"><i>Water</i><i>Same</i></div><div class="total">Total £ ? ? ?</div><div class="ring" style="left:-4%;top:-6%;width:56%;height:28%"></div><div class="ring" style="left:44%;bottom:-8%;width:62%;height:26%"></div></div>
+    <div class="inv"><div class="logo-box">Supplier B</div><span></span><span></span><span class="w60"></span><div class="row"><i>Electricity</i><i>Same</i></div><div class="row"><i>Gas</i><i>Same</i></div><div class="row"><i>Water</i><i>Same</i></div><div class="total">Total £ ? ? ?</div><div class="ring" style="left:-4%;top:-6%;width:56%;height:28%"></div><div class="ring" style="left:44%;bottom:-8%;width:62%;height:26%"></div></div>
+    <div class="hand inv-note">The only two things that change.</div>
+  </div>
+</section>
+
+<section id="smallprint">
+  <div class="sec-h"><div class="num">03 / THE SMALL PRINT</div><div><h2>We're on a mission to expose unfair practices in the utility industry</h2><p>Business energy contracts are full of small print: automatic rollovers, out-of-contract and "deemed" rates, notice periods. Most businesses don't know the terms are there until one becomes a problem. The report points out the ones that could apply to you, so you know what to ask before you sign anything.</p></div></div>
+  <div class="pair">
+    <div class="paper"><img src="report/crop-deemed.webp" alt="The report's section on deemed and out-of-contract rates"></div>
     <div class="margin-notes">
-      <div class="mn"><span class="hand">The certificate, read for you</span><p>Rated E, one point from an F. And a note that it was assessed when the building was still a bank, so the kitchen and bar weren't part of it.</p></div>
-      <div class="mn"><span class="hand">The questions, in one place</span><p>Nine of them at the end of this report. Answer what you can; one bill answers most.</p></div>
-    </div>
-    <div style="display:grid;gap:30px">
-      <div class="paper"><img src="report/crop-epc.webp" alt="Energy certificate section"></div>
-      <div class="paper"><img src="report/crop-precise.webp" alt="What would make this report precise, and the questions"></div>
+      <div class="mn"><span class="hand">Deemed rates</span><p>Start automatically if you move into premises without arranging a contract. Ofgem says they are "usually higher than negotiated contract rates".</p></div>
+      <div class="mn"><span class="hand">Rollovers</span><p>Renew automatically, usually for 12 months, and Ofgem warns they "may be on a higher rate".</p></div>
+      <div class="mn"><span class="hand">Your own contract</span><p>Send us a bill or contract and we'll go through it for terms worth questioning.</p></div>
     </div>
   </div>
 </section>
 
 <section id="tips">
-  <div class="sec-h"><div class="num">02 / DO IT TODAY</div><div><h2>Practical checks from the same report</h2><p>The advice section is general to the sector and says where it came from. A few you can do before lunch:</p></div></div>
+  <div class="sec-h"><div class="num">04 / START TODAY</div><div><h2>Things the report tells you to check</h2><p>A few from the bar and restaurant's report, each with its source. Some take five minutes.</p></div></div>
   <table class="tips">
     <thead><tr><th>Check</th><th>What the report says</th><th>Source</th></tr></thead>
     <tbody>
-      <tr><td>Fridge and freezer settings</td><td>Raising the set temperature by 1°C, within food safety limits, cuts a unit's energy use by <mark>2 to 4%</mark>.</td><td>Carbon Trust</td></tr>
-      <tr><td>Cellar cooling</td><td>Overcooling a cellar by 1°C adds up to 10% to cellar energy costs. Keep the doors shut and the ice maker out.</td><td>Carbon Trust</td></tr>
-      <tr><td>Gas burners</td><td>A yellow flame means poor combustion and wasted gas. Check weekly for a blue flame.</td><td>Carbon Trust</td></tr>
-      <tr><td>Kitchen extract</td><td>Dirty extract systems can use up to 25% more energy than well-maintained ones.</td><td>Carbon Trust</td></tr>
       <tr><td>Which rate you're on</td><td>Deemed and out-of-contract rates are "usually higher" than negotiated contract rates. Your bill says which applies.</td><td>Ofgem</td></tr>
+      <tr><td>Fridge and freezer settings</td><td>Raising the set temperature by 1°C, within food safety limits, cuts a unit's energy use by <mark>2 to 4%</mark>.</td><td>Carbon Trust</td></tr>
+      <tr><td>Gas burners</td><td>A yellow flame means poor combustion and wasted gas. Check weekly for a blue flame.</td><td>Carbon Trust</td></tr>
+      <tr><td>Your contract end date</td><td>When a new contract starts affects the price as much as the supplier does. Knowing the date lets you choose the moment.</td><td>Wholesale market report</td></tr>
       <tr><td>Card machines and alarms</td><td>Analogue lines are being switched off; most customers are expected to have moved by the end of January 2027.</td><td>DCMS and DSIT</td></tr>
     </tbody>
   </table>
 </section>
 
 <section id="how">
-  <div class="sec-h"><div class="num">03 / HOW IT WORKS</div><div><h2>Four steps, all by email</h2><p>We don't phone. You decide what happens after the report.</p></div></div>
+  <div class="sec-h"><div class="num">05 / HOW IT WORKS</div><div><h2>Free from start to finish</h2><p>No commitment and no obligation. We send everything by email and we don't make sales calls.</p></div></div>
   <div class="flow">
-    <div><span class="mono">STEP 1</span><h3>Tell us the business</h3><p>Business name, premises and your email.</p></div>
-    <div><span class="mono">STEP 2</span><h3>We read the records</h3><p>Certificates, filings, benchmarks and guidance for your type of premises.</p></div>
-    <div><span class="mono">STEP 3</span><h3>You get the PDF</h3><p>Every point labelled Checked, Estimate or Question, with sources.</p></div>
-    <div class="opt"><span class="mono">OPTIONAL</span><h3>Send a bill or contract</h3><p>We swap estimates for your real figures and flag terms worth questioning.</p></div>
+    <div><span class="mono">STEP 1</span><h3>Tell us the business</h3><p>Its name and your email address.</p></div>
+    <div><span class="mono">STEP 2</span><h3>We do the research</h3><p>A person works through the public records for your premises, company and sector.</p></div>
+    <div><span class="mono">STEP 3</span><h3>Your report arrives</h3><p>Written for your business, every point labelled and every source listed.</p></div>
+    <div class="opt"><span class="mono">IF YOU WANT HELP</span><h3>We connect you</h3><p>We work with several brokers, each with their own expertise, and can put you in touch with the right one.</p></div>
   </div>
 </section>
 
 <section id="start" style="padding-top:20px">
   <div class="signup">
     <div>
-      <h2>Get a report for your premises</h2>
-      <p>Free, by email, for the person who signs off the bills.</p>
-      <p>If you'd like, we'll follow up with a short daily email course on cutting running costs. You can stop it any time.</p>
-      <span class="hand">No sales calls. We don't phone.</span>
+      <h2>Get your free report</h2>
+      <p>Written for your business, before you talk to anyone about your bills.</p>
+      <p>Free, with no commitment and no obligation.</p>
+      <span class="hand">By email. We don't make sales calls.</span>
     </div>
     <form class="checkform" novalidate>
       <label for="bb">Business name</label><input id="bb" name="business" autocomplete="organization">
-      <label for="be">Work email</label><input id="be" name="email" type="text" autocomplete="email">
-      <button class="btn" style="width:100%;justify-content:center">Build my free report</button>
-      <p class="small" style="margin:10px 0 0">Test version: any business name and email are accepted, and nothing is sent anywhere yet.</p>
+      <label for="be">Work email</label><input id="be" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk">
+      <label class="dm"><input type="checkbox" name="dm"> I'm the owner, director or manager responsible for this business's utility bills</label>
+      <p class="ferr" role="alert"></p>
+      <button class="btn" style="width:100%;justify-content:center">Get my free report</button>
+      <p class="small" style="margin:10px 0 0">We need a company email address, not Gmail, Hotmail or similar. Nothing is sent anywhere yet: this is a test version.</p>
     </form>
   </div>
 </section>
 
 <div class="disclose" id="paid">
   <h2>How we're paid</h2>
-  <div><p>We are an independent introducer. If you choose to go ahead with Circle17, the energy and utilities broker we introduce businesses to, Circle17 pays us a commission. If you choose to go ahead with Nationwide Waste &amp; Recycling, they pay us a commission too.</p>
-  <p>We only introduce you if you say yes, and you can choose one, both or neither.</p></div>
+  <div><p>The report costs you nothing. We work with a number of brokers, each with their own expertise. If you'd like help moving things forward, we'll connect you with the one that suits your business. If you go ahead with them, they pay us a commission.</p>
+  <p>We only pass your details to a broker if you ask us to.</p></div>
 </div>
 <footer>Cut My Utility Bills is a trading name of Martin's Little Empire Ltd, registered in England and Wales, company number 11474773. Registered office: 5 Brayford Square, London E1 0SG. hello@cutmyutilitybills.com</footer>
 </div>
@@ -312,11 +341,30 @@ footer{font-size:13px;color:var(--soft);padding:20px 0 50px}
     });
     later(()=>{$('bStep').textContent='Done';log('report  ready to send to '+email);clearInterval(clockT);$('bFinish').classList.add('on');$('bFinish').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})},at+300);
   }
-  document.querySelectorAll('.checkform').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();start(f.business.value.trim(),f.email.value.trim())}));
+  const TEST=/[?&]test/.test(location.search);
+  if(TEST){const t=document.createElement('div');t.className='testbar';t.textContent='TEST MODE: email and decision-maker checks are off';document.body.appendChild(t)}
+  // Free and personal email providers we don't accept. Edit this list to add more.
+  const FREE=['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','ymail.com','rocketmail.com','hotmail.com','hotmail.co.uk','outlook.com','outlook.co.uk','live.com','live.co.uk','msn.com','icloud.com','me.com','mac.com','aol.com','aol.co.uk','btinternet.com','btopenworld.com','sky.com','virginmedia.com','blueyonder.co.uk','ntlworld.com','talktalk.net','tiscali.co.uk','plus.com','protonmail.com','proton.me','pm.me','gmx.com','gmx.co.uk','mail.com','yandex.com','tutanota.com','zoho.com','hey.com','example.com'];
+  function check(f){
+    const errs=[],biz=f.business.value.trim(),email=f.email.value.trim().toLowerCase();
+    f.querySelectorAll('input').forEach(i=>i.classList.remove('bad'));
+    if(!biz){errs.push('Please enter the business name.');f.business.classList.add('bad')}
+    const m=email.match(/^[^\s@]+@([a-z0-9-]+(\.[a-z0-9-]+)+)$/);
+    if(!m){errs.push('Please enter your work email address.');f.email.classList.add('bad')}
+    else if(FREE.includes(m[1])||/^(gmail|yahoo|hotmail|outlook|live|aol|icloud)\./.test(m[1])){errs.push('Please use your company email address. We can\'t accept '+m[1]+' or other personal email addresses.');f.email.classList.add('bad')}
+    if(!f.dm.checked)errs.push('Please confirm you\'re responsible for the utility bills.');
+    return errs;
+  }
+  document.querySelectorAll('.checkform').forEach(f=>f.addEventListener('submit',e=>{
+    e.preventDefault();const box=f.querySelector('.ferr');
+    const errs=TEST?[]:check(f);
+    if(errs.length){box.textContent=errs.join(' ');box.classList.add('on');(f.querySelector('.bad')||f.dm).focus();return}
+    box.classList.remove('on');start(f.business.value.trim(),f.email.value.trim());
+  }));
   $('bAgain').addEventListener('click',()=>{close();setTimeout(()=>{const f=document.querySelector('.heroform');window.scrollTo({top:0,behavior:'smooth'});f.business.focus()},350)});
   $('bSee').addEventListener('click',()=>close());
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('build').classList.contains('on'))close()});
-  if(/[?&]demo/.test(location.search))start('The Crown Hotel','owner@example.co.uk');
+  if(/[?&]demo/.test(location.search))start('The Crown Hotel','owner@thecrownhotel.co.uk');
 })();
 </script>
 </body>
