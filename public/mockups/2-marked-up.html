@@ -137,6 +137,34 @@ footer{font-size:13px;color:var(--soft);padding:20px 0 50px}
 .ferr{color:var(--pen);font-size:14.5px;font-weight:600;margin:-4px 0 12px;display:none}.ferr.on{display:block}
 input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .testbar{position:fixed;left:12px;bottom:12px;z-index:60;background:var(--hi);color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:12px;padding:6px 10px;border-radius:6px;box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
+.codel span{font-weight:400;color:var(--soft)}
+.codein{text-transform:uppercase;letter-spacing:.04em}
+.codein::placeholder{text-transform:none;letter-spacing:0}
+.pricenote{font-size:14.5px;margin:-4px 0 12px;color:#36425e}
+.pricenote.free b{background:var(--hi);padding:0 4px}
+.value{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start;margin-left:300px}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{position:relative;padding:11px 0 11px 36px;border-bottom:1px solid #dde3ee;font-size:16.5px}
+.ticks li::before{content:"✓";position:absolute;left:4px;top:7px;font-family:Kalam,cursive;color:var(--pen);font-size:24px;line-height:1}
+.ticks b{font-weight:600}
+.pagegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative}
+.pagegrid img{width:100%;display:block;background:#fff;box-shadow:0 10px 24px -16px rgba(20,30,60,.5);border-radius:2px}
+.pg-note{grid-column:1/-1;font-size:20px;transform:rotate(-2deg);margin-top:6px}
+/* pay placeholder */
+.pay{position:fixed;inset:0;z-index:55;background:rgba(28,39,64,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.pay.on{display:flex}
+.paybox{background:#fff;border-radius:12px;max-width:460px;width:100%;padding:28px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:rise .3s cubic-bezier(.2,.8,.2,1)}
+.paybox h3{margin:0 0 4px;font-size:24px;letter-spacing:-.01em}
+.paybox .for{color:#36425e;margin:0 0 16px;font-size:15px}
+.paybox .line{display:flex;justify-content:space-between;border-top:1.5px solid var(--ink);border-bottom:1px solid #dde3ee;padding:12px 0;font-weight:600;margin-bottom:16px}
+.cardph{border:2px dashed #b7c0d3;border-radius:8px;padding:18px;text-align:center;color:var(--soft);font-size:14.5px;margin-bottom:16px}
+.paybox .alt{font-size:14.5px;margin:14px 0 0;color:#36425e}
+.paybox .alt a{color:var(--ink)}
+.paybox .codes{display:none;gap:8px;margin-top:10px}.paybox .codes.on{display:flex}
+.paybox .codes input{margin:0}
+.paybox .codes button{white-space:nowrap}
+.paybox .cancel{background:none;border:0;font:inherit;color:var(--soft);text-decoration:underline;cursor:pointer;margin-left:8px}
+@media(max-width:980px){.value{grid-template-columns:1fr;margin-left:0}}
 /* invoices */
 .invoices{display:grid;grid-template-columns:1fr 1fr 220px;gap:40px;align-items:center;max-width:980px;margin-left:300px}
 .inv{position:relative;background:#fff;padding:22px;border-radius:3px;box-shadow:0 2px 0 #dfe4ee,0 24px 48px -32px rgba(20,30,60,.5)}
@@ -153,22 +181,24 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 <body>
 <div class="wrap">
 <header class="bar"><div class="logo">Cut My Utility Bills <span>read this first</span></div>
-<nav><a href="#read">Inside a report</a><a href="#save">Why saving</a><a href="#smallprint">The small print</a><a href="#how">How it works</a></nav>
-<a class="btn" href="#start">Get my free report</a></header>
+<nav><a href="#read">Inside a report</a><a href="#value">What you get</a><a href="#save">Why saving</a><a href="#smallprint">The small print</a><a href="#how">How it works</a></nav>
+<a class="btn" href="#start">Get my report</a></header>
 
 <section class="hero" style="padding-top:30px">
   <div>
-    <div class="eyebrow">FREE BUSINESS COSTS REPORT · NO COMMITMENT, NO OBLIGATION</div>
+    <div class="eyebrow">BUSINESS COSTS REPORT · £29.99 · FREE WITH AN INVITATION CODE</div>
     <h1>Before you speak to any expert about your bills, <mark>read this.</mark></h1>
-    <p class="lede">A detailed report on your business's running costs, put together from hours of human research into your premises, your company and the rules that apply to you. It shows you what to think about, what to look for on your bills and what to ask. It's free, and you're under no obligation to do anything with it.</p>
+    <p class="lede">A detailed report on your business's running costs, put together from hours of human research into your premises, your company and the rules that apply to you. It shows you what to think about, what to look for on your bills and what to ask, before anyone tries to sell you anything.</p>
     <form class="checkform heroform" novalidate>
       <div class="hf-row">
         <div><label for="hb">Business name</label><input id="hb" name="business" autocomplete="organization" placeholder="e.g. The Crown, Bright Print Ltd"></div>
         <div><label for="he">Work email</label><input id="he" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div>
       </div>
+      <label class="codel" for="hc">Invitation code <span>(optional)</span></label><input id="hc" name="code" class="codein" autocomplete="off" placeholder="From your email or LinkedIn message">
+      <p class="pricenote">£29.99, paid by card. <b>Free with an invitation code.</b></p>
       <label class="dm"><input type="checkbox" name="dm"> I'm the owner, director or manager responsible for this business's utility bills</label>
       <p class="ferr" role="alert"></p>
-      <button class="btn">Get my free report</button> <a class="seeone" href="#read">or see a real one first</a>
+      <button class="btn">Get my report</button> <a class="seeone" href="#read">or see a real one first</a>
     </form>
     <div class="scribble hand">A real report, written for a bar and restaurant. We've hidden their name.
       <svg width="190" height="60" viewBox="0 0 190 60" fill="none" stroke="#d0392b" stroke-width="2.5" stroke-linecap="round"><path d="M5 10 C 60 50, 120 55, 180 30"/><path d="M168 22 L181 30 L167 38"/></svg>
@@ -200,8 +230,33 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
   </div>
 </section>
 
+<section id="value">
+  <div class="sec-h"><div class="num">02 / WHAT YOU GET</div><div><h2>What £29.99 buys you</h2><p>A report you can read in one sitting and keep coming back to before every renewal. This is what went into the bar and restaurant's:</p></div></div>
+  <div class="value">
+    <ul class="ticks">
+      <li><b>9 pages</b> written for their premises and trade</li>
+      <li><b>21 sources</b>, each one listed with the date it was checked</li>
+      <li>Their <b>energy certificate</b> read for them, with the assessor's eight recommendations and their payback times</li>
+      <li>A <b>yearly cost estimate</b> from published benchmarks, with every sum printed</li>
+      <li>Whether they'd count as a <b>microbusiness</b>, which brings extra protection at renewal</li>
+      <li>The <b>contract questions</b> to settle: fixed, rollover, out-of-contract or deemed rates</li>
+      <li>A check of the <b>VAT and Climate Change Levy</b> rules for a business their size</li>
+      <li><b>Kitchen, bar and cellar savings</b> from the Carbon Trust's hospitality guide</li>
+      <li><b>Market timing</b>: what wholesale prices meant for when to fix a price</li>
+      <li><b>Waste, water and phone lines</b>, with the deadlines that apply to them</li>
+      <li><b>Nine questions</b> to put to their supplier, or to any broker, before agreeing anything</li>
+    </ul>
+    <div class="pagegrid" aria-hidden="true">
+      <img src="report/page-1.webp" alt=""><img src="report/page-2.webp" alt=""><img src="report/page-3.webp" alt="">
+      <img src="report/page-4.webp" alt=""><img src="report/page-5.webp" alt=""><img src="report/page-6.webp" alt="">
+      <img src="report/page-7.webp" alt=""><img src="report/page-8.webp" alt=""><img src="report/page-9.webp" alt="">
+      <div class="hand pg-note">All nine pages of their report.</div>
+    </div>
+  </div>
+</section>
+
 <section id="save">
-  <div class="sec-h"><div class="num">02 / WHY SAVING</div><div><h2>The easiest money a business makes is the money it stops overpaying</h2><p>Most businesses put their energy into earning more and leave their bills alone. Yet the electricity, gas and water coming into your premises arrive through the same pipes and cables whoever supplies them. What changes is the logo on the invoice and the price.</p></div></div>
+  <div class="sec-h"><div class="num">03 / WHY SAVING</div><div><h2>The easiest money a business makes is the money it stops overpaying</h2><p>Most businesses put their energy into earning more and leave their bills alone. Yet the electricity, gas and water coming into your premises arrive through the same pipes and cables whoever supplies them. What changes is the logo on the invoice and the price.</p></div></div>
   <div class="invoices" aria-hidden="true">
     <div class="inv"><div class="logo-box">Supplier A</div><span></span><span></span><span class="w60"></span><div class="row"><i>Electricity</i><i>Same</i></div><div class="row"><i>Gas</i><i>Same</i></div><div class="row"><i>Water</i><i>Same</i></div><div class="total">Total £ ? ? ?</div><div class="ring" style="left:-4%;top:-6%;width:56%;height:28%"></div><div class="ring" style="left:44%;bottom:-8%;width:62%;height:26%"></div></div>
     <div class="inv"><div class="logo-box">Supplier B</div><span></span><span></span><span class="w60"></span><div class="row"><i>Electricity</i><i>Same</i></div><div class="row"><i>Gas</i><i>Same</i></div><div class="row"><i>Water</i><i>Same</i></div><div class="total">Total £ ? ? ?</div><div class="ring" style="left:-4%;top:-6%;width:56%;height:28%"></div><div class="ring" style="left:44%;bottom:-8%;width:62%;height:26%"></div></div>
@@ -210,7 +265,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 </section>
 
 <section id="smallprint">
-  <div class="sec-h"><div class="num">03 / THE SMALL PRINT</div><div><h2>We're on a mission to expose unfair practices in the utility industry</h2><p>Business energy contracts are full of small print: automatic rollovers, out-of-contract and "deemed" rates, notice periods. Most businesses don't know the terms are there until one becomes a problem. The report points out the ones that could apply to you, so you know what to ask before you sign anything.</p></div></div>
+  <div class="sec-h"><div class="num">04 / THE SMALL PRINT</div><div><h2>We're on a mission to expose unfair practices in the utility industry</h2><p>Business energy contracts are full of small print: automatic rollovers, out-of-contract and "deemed" rates, notice periods. Most businesses don't know the terms are there until one becomes a problem. The report points out the ones that could apply to you, so you know what to ask before you sign anything.</p></div></div>
   <div class="pair">
     <div class="paper"><img src="report/crop-deemed.webp" alt="The report's section on deemed and out-of-contract rates"></div>
     <div class="margin-notes">
@@ -222,7 +277,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 </section>
 
 <section id="tips">
-  <div class="sec-h"><div class="num">04 / START TODAY</div><div><h2>Things the report tells you to check</h2><p>A few from the bar and restaurant's report, each with its source. Some take five minutes.</p></div></div>
+  <div class="sec-h"><div class="num">05 / START TODAY</div><div><h2>Things the report tells you to check</h2><p>A few from the bar and restaurant's report, each with its source. Some take five minutes.</p></div></div>
   <table class="tips">
     <thead><tr><th>Check</th><th>What the report says</th><th>Source</th></tr></thead>
     <tbody>
@@ -236,9 +291,9 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 </section>
 
 <section id="how">
-  <div class="sec-h"><div class="num">05 / HOW IT WORKS</div><div><h2>Free from start to finish</h2><p>No commitment and no obligation. We send everything by email and we don't make sales calls.</p></div></div>
+  <div class="sec-h"><div class="num">06 / HOW IT WORKS</div><div><h2>Four steps, all by email</h2><p>We don't make sales calls, and there's no obligation to use any broker.</p></div></div>
   <div class="flow">
-    <div><span class="mono">STEP 1</span><h3>Tell us the business</h3><p>Its name and your email address.</p></div>
+    <div><span class="mono">STEP 1</span><h3>Tell us the business</h3><p>Its name, your email, and your invitation code if you have one. Otherwise £29.99 by card.</p></div>
     <div><span class="mono">STEP 2</span><h3>We do the research</h3><p>A person works through the public records for your premises, company and sector.</p></div>
     <div><span class="mono">STEP 3</span><h3>Your report arrives</h3><p>Written for your business, every point labelled and every source listed.</p></div>
     <div class="opt"><span class="mono">IF YOU WANT HELP</span><h3>We connect you</h3><p>We work with several brokers, each with their own expertise, and can put you in touch with the right one.</p></div>
@@ -248,17 +303,20 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 <section id="start" style="padding-top:20px">
   <div class="signup">
     <div>
-      <h2>Get your free report</h2>
+      <h2>Get your report</h2>
       <p>Written for your business, before you talk to anyone about your bills.</p>
-      <p>Free, with no commitment and no obligation.</p>
+      <p>£29.99. If we've invited you, your code makes it free.</p>
+      <p>There's no obligation to use any broker afterwards.</p>
       <span class="hand">By email. We don't make sales calls.</span>
     </div>
     <form class="checkform" novalidate>
       <label for="bb">Business name</label><input id="bb" name="business" autocomplete="organization">
       <label for="be">Work email</label><input id="be" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk">
+      <label class="codel" for="bc">Invitation code <span>(optional)</span></label><input id="bc" name="code" class="codein" autocomplete="off" placeholder="From your email or LinkedIn message">
+      <p class="pricenote">£29.99, paid by card. <b>Free with an invitation code.</b></p>
       <label class="dm"><input type="checkbox" name="dm"> I'm the owner, director or manager responsible for this business's utility bills</label>
       <p class="ferr" role="alert"></p>
-      <button class="btn" style="width:100%;justify-content:center">Get my free report</button>
+      <button class="btn" style="width:100%;justify-content:center">Get my report</button>
       <p class="small" style="margin:10px 0 0">Please use a company email address. Gmail, Hotmail and similar are fine only if they include your business name. Nothing is sent anywhere yet: this is a test version.</p>
     </form>
   </div>
@@ -266,17 +324,29 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 
 <div class="disclose" id="paid">
   <h2>How we're paid</h2>
-  <div><p>The report costs you nothing. We work with a number of brokers, each with their own expertise. If you'd like help moving things forward, we'll connect you with the one that suits your business. If you go ahead with them, they pay us a commission.</p>
+  <div><p>The report costs £29.99, or nothing if we've sent you an invitation code. We also work with a number of brokers, each with their own expertise. If you'd like help moving things forward, we'll connect you with the one that suits your business. If you go ahead with them, they pay us a commission.</p>
   <p>We only pass your details to a broker if you ask us to.</p></div>
 </div>
 <footer>Cut My Utility Bills is a trading name of Martin's Little Empire Ltd, registered in England and Wales, company number 11474773. Registered office: 5 Brayford Square, London E1 0SG. hello@cutmyutilitybills.com</footer>
+</div>
+<div class="pay" id="pay" role="dialog" aria-modal="true" aria-labelledby="payT">
+  <div class="paybox">
+    <h3 id="payT">Pay for your report</h3>
+    <p class="for">For <b id="pBiz"></b>, sent to <b id="pEmail"></b></p>
+    <div class="line"><span>Business costs report</span><span>£29.99</span></div>
+    <div class="cardph">Card payment goes here.<br>Test version: no money is taken.</div>
+    <button class="btn" id="payGo" type="button" style="width:100%;justify-content:center">Pay £29.99 and start my report</button>
+    <p class="alt">Been sent an invitation code? <a href="#" id="pShow">Enter it here</a> and the report is free.</p>
+    <div class="codes" id="pCodes"><input id="pCode" class="codein" placeholder="Invitation code" autocomplete="off"><button class="btn" id="pApply" type="button">Apply</button></div>
+    <p style="margin:14px 0 0"><button class="cancel" id="pCancel" type="button">Go back</button></p>
+  </div>
 </div>
 <div class="build" id="build" role="dialog" aria-modal="true" aria-labelledby="bTitle">
   <div class="in">
     <div class="top"><div class="logo">Cut My Utility Bills <span>checked, not guessed</span></div><span class="mono" id="bClock">00:00</span></div>
     <div class="bgrid">
       <div>
-        <div class="eyebrow">YOUR FREE BUSINESS COSTS REPORT</div>
+        <div class="eyebrow">YOUR BUSINESS COSTS REPORT</div>
         <h2 id="bTitle">Putting together the report for <span id="bBiz"></span></h2>
         <p class="sub">We're reading the public records for your premises and writing up what they say. Each line gets its label as it's written.</p>
         <div class="pbar"><i id="bBar"></i></div>
@@ -285,7 +355,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
         <div class="finish" id="bFinish">
           <h3>Your report is ready to send</h3>
           <p>In the live version, the report for <b id="fBiz"></b> would now go to <b id="fEmail"></b>, with every source listed at the end.</p>
-          <p class="small">Test version: nothing has been sent and no records were searched. The steps and timings are a simulation.</p>
+          <p class="small"><span id="fHow"></span> Test version: nothing has been sent and no records were searched. The steps and timings are a simulation.</p>
           <a class="btn" href="#read" id="bSee">See the example report</a>&nbsp; <button class="btn line" id="bAgain" type="button">Try another business</button>
         </div>
       </div>
@@ -325,13 +395,13 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
   function typeName(name){const el=$('bName');el.textContent='';el.classList.add('on');el.classList.remove('typed');let i=0;(function k(){if(i<=name.length){el.textContent=name.slice(0,i++);later(k,reduce?0:55)}else el.classList.add('typed')})()}
   function reset(){timers.forEach(clearTimeout);timers=[];clearInterval(clockT);$('bSteps').innerHTML='';$('bLog').innerHTML='';$('bBar').style.width='0';$('bPct').textContent='0%';$('bStep').textContent='Starting';$('bImg').style.clipPath='inset(0 0 100% 0)';$('bName').className='bname';$('bName').textContent='';$('bNote').textContent='';$('bFinish').classList.remove('on')}
   function close(){reset();const b=$('build');b.classList.remove('show');setTimeout(()=>b.classList.remove('on'),300);document.body.style.overflow=''}
-  function start(biz,email){
+  function start(biz,email,how){
     reset();biz=biz||'your business';email=email||'your email address';
     $('bBiz').textContent=biz;$('fBiz').textContent=biz;$('fEmail').textContent=email;
     STEPS.forEach((s,i)=>{const li=document.createElement('li');li.innerHTML='<span class="ic"></span><span><span class="t"></span><span class="d"></span></span><span class="lb '+s.l+'">'+LBL[s.l]+'</span>';li.querySelector('.t').textContent=s.t;li.querySelector('.d').textContent=s.d;$('bSteps').appendChild(li)});
     const b=$('build');b.classList.add('on');requestAnimationFrame(()=>b.classList.add('show'));b.scrollTop=0;document.body.style.overflow='hidden';
     t0=Date.now();$('bClock').textContent='00:00';clockT=setInterval(()=>$('bClock').textContent=stamp(),1000);
-    log('report  started for "'+biz+'"');
+    log('report  started for "'+biz+'"');if(how)log('payment  '+how);$('fHow').textContent=how?('Payment: '+how+'.'):'';
     let at=900;const lis=[...$('bSteps').children];
     STEPS.forEach((s,i)=>{
       const dur=1700+((i*937)%900);
@@ -368,12 +438,29 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
     e.preventDefault();const box=f.querySelector('.ferr');
     const errs=TEST?[]:check(f);
     if(errs.length){box.textContent=errs.join(' ');box.classList.add('on');(f.querySelector('.bad')||f.dm).focus();return}
-    box.classList.remove('on');start(f.business.value.trim(),f.email.value.trim());
+    box.classList.remove('on');
+    const biz=f.business.value.trim(),email=f.email.value.trim(),code=f.code.value.trim().toUpperCase();
+    // Test version: any code is accepted. Real codes will be checked by Martin's Leads.
+    if(code)start(biz,email,'invitation code '+code+' applied, no charge');
+    else openPay(biz,email);
   }));
+  function openPay(biz,email){
+    $('pBiz').textContent=biz||'your business';$('pEmail').textContent=email||'your email address';
+    $('pCodes').classList.remove('on');$('pCode').value='';$('pay').classList.add('on');$('payGo').focus();
+    $('payGo').onclick=()=>{$('pay').classList.remove('on');start(biz,email,'£29.99 paid (test, no money taken)')};
+    $('pApply').onclick=()=>{const c=$('pCode').value.trim().toUpperCase();if(!c){$('pCode').focus();return}$('pay').classList.remove('on');start(biz,email,'invitation code '+c+' applied, no charge')};
+  }
+  $('pShow').addEventListener('click',e=>{e.preventDefault();$('pCodes').classList.add('on');$('pCode').focus()});
+  $('pCancel').addEventListener('click',()=>$('pay').classList.remove('on'));
+  // A code in the link (?code=ABC123), e.g. from a cold email, is filled in for them.
+  const urlCode=(new URLSearchParams(location.search).get('code')||'').trim().toUpperCase();
+  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const has=f.code.value.trim();n.classList.toggle('free',!!has);n.innerHTML=has?'<b>Invitation code entered: your report is free.</b>':'£29.99, paid by card. <b>Free with an invitation code.</b>'})}
+  document.querySelectorAll('.checkform').forEach(f=>{if(urlCode)f.code.value=urlCode;f.code.addEventListener('input',priceNote)});
+  priceNote();
   $('bAgain').addEventListener('click',()=>{close();setTimeout(()=>{const f=document.querySelector('.heroform');window.scrollTo({top:0,behavior:'smooth'});f.business.focus()},350)});
   $('bSee').addEventListener('click',()=>close());
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('build').classList.contains('on'))close()});
-  if(/[?&]demo/.test(location.search))start('The Crown Hotel','owner@thecrownhotel.co.uk');
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('pay').classList.contains('on'))$('pay').classList.remove('on');else if($('build').classList.contains('on'))close()});
+  if(/[?&]demo/.test(location.search))start('The Crown Hotel','owner@thecrownhotel.co.uk','invitation code DEMO applied, no charge');
 })();
 </script>
 </body>
