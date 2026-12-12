@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mock-up 6, Nine questions · Cut My Utility Bills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6ecd0;--bg2:#efe1bb;--plum:#3d1a3b;--soft:#6e5468;--pink:#e8728a;--white:#fffaf0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--plum);font:400 17px/1.6 Onest,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.ys{font-family:"Young Serif",Georgia,serif;font-weight:400}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{font-family:"Young Serif",serif;font-size:22px}
+header nav{display:flex;gap:24px;font-weight:500;font-size:15px}header nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--plum);color:var(--bg);text-decoration:none;font-weight:600;padding:15px 26px;border-radius:14px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:#2a0f28}
+.btn.pk{background:var(--pink);color:var(--plum)}
+/* hero */
+.hero{padding:50px 0 70px;display:grid;grid-template-columns:1.25fr .75fr;gap:50px;align-items:end}
+.hero .q{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+h1{font-family:"Young Serif",serif;font-weight:400;font-size:clamp(46px,6.4vw,92px);line-height:.98;letter-spacing:-.02em;margin:14px 0 0}
+h1 .u{background:linear-gradient(transparent 70%,var(--pink) 70%,var(--pink) 92%,transparent 92%)}
+.hero .side p{font-size:19px;margin:0 0 24px}
+.hero .side small{display:block;margin-top:14px;color:var(--soft);font-size:14px}
+/* answer card */
+.answer{background:var(--plum);color:var(--bg);border-radius:28px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.answer h2{font-family:"Young Serif",serif;font-weight:400;font-size:40px;line-height:1.08;margin:0 0 14px}
+.answer p{margin:0 0 12px;opacity:.9}
+.answer .src{font-size:13px;opacity:.65}
+.answer .img{background:var(--white);border-radius:16px;padding:12px;transform:rotate(1.5deg)}
+.answer .img img{width:100%;display:block}
+/* question list */
+.qs{padding:90px 0 30px}
+.qs .head{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-bottom:30px;align-items:end}
+.qs h2{font-family:"Young Serif",serif;font-weight:400;font-size:52px;line-height:1.02;margin:0}
+.qs .head p{margin:0;color:var(--soft)}
+details{border-top:2px solid var(--plum);padding:0}
+details:last-of-type{border-bottom:2px solid var(--plum)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:70px 1fr 40px;gap:16px;align-items:baseline;padding:24px 0}
+summary::-webkit-details-marker{display:none}
+summary .n{font-family:"Young Serif",serif;font-size:30px;color:var(--pink)}
+summary .t{font-family:"Young Serif",serif;font-size:28px;line-height:1.2}
+summary .pl{font-size:30px;justify-self:end;transition:transform .2s}
+details[open] summary .pl{transform:rotate(45deg)}
+.body{display:grid;grid-template-columns:70px 1fr 1fr;gap:16px 30px;padding:0 0 30px}
+.body p{margin:0 0 10px;grid-column:2}
+.body .c{grid-column:3;grid-row:1/4;background:var(--white);border-radius:14px;padding:10px;align-self:start}
+.body .c img{width:100%;display:block}
+.body .src{grid-column:2;font-size:13px;color:var(--soft)}
+/* report */
+.rep{background:var(--bg2);margin-top:70px;padding:80px 0}
+.rep .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.rep h2{font-family:"Young Serif",serif;font-weight:400;font-size:44px;line-height:1.05;margin:0 0 14px}
+.rep ul{padding:0;margin:20px 0 0;list-style:none}
+.rep li{padding:12px 0;border-top:1px solid rgba(61,26,59,.2)}
+.rep li b{font-weight:600}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:14px;transform:rotate(-1.5deg)}
+.spread img{width:100%;display:block;border-radius:4px;box-shadow:0 26px 50px -26px rgba(61,26,59,.55)}
+/* form */
+.start{padding:90px 0 40px;display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:start}
+.start h2{font-family:"Young Serif",serif;font-weight:400;font-size:52px;line-height:1.02;margin:0 0 16px}
+.start p{margin:0 0 10px}
+.start form{background:var(--white);border-radius:22px;padding:28px;border:2px solid var(--plum)}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+input{width:100%;font:inherit;padding:12px 14px;border:2px solid #d9c9a6;border-radius:12px;margin-bottom:14px;background:#fff}
+.paid{border-top:2px solid var(--plum);padding:30px 0;display:grid;grid-template-columns:1fr 2fr;gap:40px}
+.paid h2{font-family:"Young Serif",serif;font-weight:400;font-size:30px;margin:0}
+.paid p{margin:0 0 10px}
+footer{font-size:13px;color:var(--soft);padding:10px 0 50px}
+@media(max-width:960px){.hero,.answer,.qs .head,.rep .wrap,.start,.paid{grid-template-columns:1fr}.answer{padding:28px}summary{grid-template-columns:44px 1fr 30px}summary .t{font-size:22px}.body{grid-template-columns:1fr}.body>*{grid-column:1!important;grid-row:auto!important}header nav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">Cut My Utility Bills</div><nav><a href="#questions">The questions</a><a href="#report">The report</a><a href="#paid">How we're paid</a></nav><a class="btn" href="#start">Free report</a></header>
+
+<section class="hero">
+  <div><div class="q">Question 1 of 9</div><h1>Do you know if you're on <span class="u">deemed rates?</span></h1></div>
+  <div class="side"><p>It's one of nine questions our free costs report asks about your premises. We answer what the public records can, and show you which ones only your bill can settle.</p><a class="btn" href="#start">Get my free report</a><small>Free, by email. We don't phone.</small></div>
+</section>
+
+<section class="answer">
+  <div>
+    <h2>Why it's the first question</h2>
+    <p>Deemed rates apply automatically if you move into premises without arranging a contract. Out-of-contract rates can apply when a fixed contract ends and nothing new is agreed. Ofgem says both are usually more expensive than a negotiated contract.</p>
+    <p>Your bill says which contract type you're on and when it ends.</p>
+    <span class="src">Source: Ofgem, "Get a business energy contract"</span>
+  </div>
+  <div class="img"><img src="report/crop-deemed.webp" alt="The deemed rates section of a real report"></div>
+</section>
+
+<section class="qs" id="questions">
+  <div class="head"><h2>The other questions in the report</h2><p>Taken from a real report for a bar and restaurant. Yours would be written for your premises and sector.</p></div>
+  <details open><summary><span class="n">2</span><span class="t">Is the lighting still fluorescent tubes, or was it changed in the refit?</span><span class="pl">+</span></summary>
+    <div class="body"><p>The energy certificate's assessor listed replacing T8 fluorescent tubes as the quickest payback, within 3 years.</p><p>The report shows the assessor's full list, so you can see what's already been done.</p><span class="src">Source: the building's energy certificate recommendation report</span><div class="c"><img src="report/crop-recs.webp" alt="The assessor's recommendations table"></div></div></details>
+  <details><summary><span class="n">3</span><span class="t">Is the grill gas, charcoal or electric? Are the patio heaters gas or electric?</span><span class="pl">+</span></summary>
+    <div class="body"><p>Both can be large users, and the answer changes which advice applies.</p><span class="src">Source: the report, section 5</span><div class="c"><img src="report/crop-kitchen.webp" alt="Kitchen advice"></div></div></details>
+  <details><summary><span class="n">4</span><span class="t">Do you have smart or automatic-reading meters for both fuels?</span><span class="pl">+</span></summary>
+    <div class="body"><p>Every electricity meter in Great Britain is moving to settlement on half-hourly readings. If your bills say "estimated", you probably don't have one, and a free upgrade from your supplier would give you accurate bills.</p><span class="src">Source: EDF Energy; Ofgem</span><div class="c"><img src="report/crop-timing.webp" alt="Timing section"></div></div></details>
+  <details><summary><span class="n">5</span><span class="t">Is any part of the building lived in, on the same meter?</span><span class="pl">+</span></summary>
+    <div class="body"><p>Domestic use can qualify for the lower VAT rate and no Climate Change Levy on that share, but it has to be declared to the supplier.</p><span class="src">Source: HMRC VAT Notice 701/19</span><div class="c"><img src="report/crop-vat.webp" alt="VAT and levy section"></div></div></details>
+  <details><summary><span class="n">6</span><span class="t">Is the air conditioning the old system or new, and do you have an inspection report?</span><span class="pl">+</span></summary>
+    <div class="body"><p>Systems over 12 kW must be inspected at least every 5 years in England and Wales. The fixed penalty for not having a report is £300.</p><span class="src">Source: MHCLG, air conditioning inspections</span><div class="c"><img src="report/crop-ac.webp" alt="Air conditioning section"></div></div></details>
+  <details><summary><span class="n">7</span><span class="t">Who collects your waste, how often, and when does that agreement end?</span><span class="pl">+</span></summary>
+    <div class="body"><p>Every workplace in England must now separate dry recycling, food waste and general waste. Firms with fewer than 10 full-time equivalent employees have until 31 March 2027.</p><span class="src">Source: Defra, Simpler recycling</span><div class="c"><img src="report/crop-waste.webp" alt="Waste section"></div></div></details>
+  <details><summary><span class="n">8</span><span class="t">Is your water metered, and are bills based on actual readings?</span><span class="pl">+</span></summary>
+    <div class="body"><p>In England, businesses have been able to choose who bills them for water since April 2017. The water consumer body says billing causes 90% of business complaints escalated to it.</p><span class="src">Source: CCW</span></div></details>
+  <details><summary><span class="n">9</span><span class="t">Are your card machines, alarms or any other devices on an old-style phone line?</span><span class="pl">+</span></summary>
+    <div class="body"><p>Analogue lines are being retired, and most customers are expected to have moved by the end of January 2027. Providers don't know what's plugged in, so the government says to check yourself.</p><span class="src">Source: DCMS and DSIT</span></div></details>
+</section>
+</div>
+
+<section class="rep" id="report">
+  <div class="wrap">
+    <div><h2>Nine pages, with the answers we could find</h2><p>Everything the public record says about the premises, labelled Checked, Estimate or Question, with every source listed at the end.</p>
+      <ul><li><b>Energy first:</b> certificate, benchmarks, contract type, timing, VAT and levy.</li><li><b>Then the rest:</b> waste, water, and phone and card lines.</li><li><b>Name hidden:</b> these are real pages; only the name, address and certificate numbers are blacked out.</li></ul></div>
+    <div class="spread"><img src="report/page-1.webp" alt="Report page 1"><img src="report/page-8.webp" alt="Report page 8"></div>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="start" id="start">
+  <div><h2>Get your premises' questions, and the answers we can find</h2><p>Free, no obligation, for owners and managers who decide on the bills.</p><p>Send one bill later if you'd like the estimates replaced with your real figures.</p></div>
+  <form onsubmit="return false"><label>Business name</label><input><label>Premises postcode</label><input><label>Work email</label><input><button class="btn" style="width:100%">Send me the report</button><p style="font-size:12.5px;color:var(--soft);margin:10px 0 0">Mock-up. The live form comes from Martin's Leads.</p></form>
+</section>
+<section class="paid" id="paid"><h2>How we're paid</h2><div><p>We are an independent introducer. We work with a number of brokers, each with their own expertise, and can connect you if you'd like help moving things forward. If you go ahead with one of them, they pay us a commission.</p><p>We only introduce you if you ask.</p></div></section>
+<footer>Cut My Utility Bills is a trading name of Martin's Little Empire Ltd, registered in England and Wales, company number 11474773. Registered office: 5 Brayford Square, London E1 0SG. hello@cutmyutilitybills.com</footer>
+</div>
+</body>
+</html>
