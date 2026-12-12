@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mock-up 2, Marked up · Cut My Utility Bills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c2740;--soft:#55607a;--pen:#d0392b;--hi:#ffe75a;--grid:#e6ebf3;--bg:#fbfcfe}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif;background:var(--bg);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.hand{font-family:Kalam,cursive;color:var(--pen);line-height:1.2}
+.mono{font-family:"IBM Plex Mono",monospace}
+mark{background:linear-gradient(transparent 38%,var(--hi) 38%,var(--hi) 88%,transparent 88%);color:inherit;padding:0 2px}
+header.bar{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.01em}
+.logo span{font-family:Kalam,cursive;color:var(--pen);font-weight:400;margin-left:6px;font-size:16px}
+header nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+header nav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:6px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:#0f1830}
+.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 560px;gap:40px;align-items:start;padding:30px 0 80px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.04em;color:var(--soft)}
+h1{font-size:clamp(38px,4.6vw,60px);line-height:1.05;letter-spacing:-.025em;margin:14px 0 22px;font-weight:700}
+.hero p.lede{font-size:20px;color:#36425e;max-width:540px;margin:0 0 28px}
+.scribble{margin-top:36px;font-size:24px;transform:rotate(-2deg);max-width:420px}
+.scribble svg{display:block;margin:6px 0 0 120px}
+/* annotated page */
+.annot{position:relative;width:440px}
+.annot img{width:100%;display:block;background:#fff;box-shadow:0 2px 0 #dfe4ee,0 30px 60px -30px rgba(20,30,60,.45);border-radius:2px}
+.ring{position:absolute;border:2.5px solid var(--pen);border-radius:50%;transform:rotate(-4deg)}
+.tag{position:absolute;left:calc(100% + 14px);width:150px;font-family:Kalam,cursive;color:var(--pen);font-size:17px;line-height:1.15}
+.tag::before{content:"";position:absolute;right:calc(100% + 4px);top:10px;width:60px;border-top:2px solid var(--pen);transform:rotate(-8deg);transform-origin:right}
+/* sections */
+section{padding:70px 0}
+.sec-h{display:grid;grid-template-columns:260px 1fr;gap:40px;margin-bottom:34px}
+.sec-h .num{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--soft);padding-top:12px;border-top:2px solid var(--ink)}
+.sec-h h2{font-size:38px;line-height:1.1;letter-spacing:-.02em;margin:0 0 10px}
+.sec-h p{margin:0;color:#36425e;max-width:640px}
+.paper{background:#fff;border-radius:4px;box-shadow:0 1px 0 #dfe4ee,0 24px 48px -32px rgba(20,30,60,.5);padding:14px;position:relative}
+.paper img{width:100%;display:block}
+.pair{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+.margin-notes{display:grid;gap:26px;padding-top:8px}
+.mn{border-left:3px solid var(--pen);padding:2px 0 2px 16px}
+.mn .hand{font-size:22px;display:block;margin-bottom:4px}
+.mn p{margin:0;font-size:16px;color:#36425e}
+.sticky-note{position:absolute;background:var(--hi);padding:12px 14px;width:200px;font-family:Kalam,cursive;font-size:17px;line-height:1.2;box-shadow:0 10px 20px -12px rgba(0,0,0,.4);transform:rotate(3deg)}
+/* tips table */
+.tips{width:100%;border-collapse:collapse;background:#fff;box-shadow:0 1px 0 #dfe4ee,0 24px 48px -32px rgba(20,30,60,.5)}
+.tips th,.tips td{text-align:left;padding:16px 18px;border-bottom:1px solid #e3e8f1;vertical-align:top}
+.tips th{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;background:#f4f6fa}
+.tips td:first-child{font-weight:600;width:28%}
+.tips td:last-child{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--soft);width:20%}
+/* steps */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.flow div{background:#fff;padding:22px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--ink);position:relative}
+.flow .mono{font-size:13px;color:var(--pen)}
+.flow h3{margin:6px 0 6px;font-size:19px}
+.flow p{margin:0;font-size:15.5px;color:#36425e}
+.flow div.opt{box-shadow:inset 0 0 0 1.5px var(--soft);background:transparent;border:0;outline:2px dashed #b7c0d3;outline-offset:-2px}
+/* form */
+.signup{background:var(--ink);color:#fff;border-radius:10px;padding:48px;display:grid;grid-template-columns:1fr 420px;gap:48px;position:relative}
+.signup h2{font-size:40px;line-height:1.08;letter-spacing:-.02em;margin:0 0 14px}
+.signup p{color:#c8d0e2;margin:0 0 10px}
+.signup .hand{color:var(--hi);font-size:22px;transform:rotate(-2deg);display:inline-block;margin-top:16px}
+.signup form{background:#fff;color:var(--ink);border-radius:8px;padding:24px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+input{width:100%;font:inherit;padding:11px 12px;border:1.5px solid #c7cfdf;border-radius:6px;margin-bottom:14px}
+.small{font-size:12.5px;color:var(--soft)}
+.disclose{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:56px 0 30px;border-top:2px solid var(--ink);margin-top:70px}
+.disclose h2{font-size:24px;margin:0}
+.disclose p{margin:0 0 10px;max-width:720px;color:#36425e}
+footer{font-size:13px;color:var(--soft);padding:20px 0 50px}
+@media(max-width:980px){.hero,.pair,.signup,.sec-h,.disclose{grid-template-columns:1fr}.annot{width:78%}.flow{grid-template-columns:1fr 1fr}header nav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="bar"><div class="logo">Cut My Utility Bills <span>checked, not guessed</span></div>
+<nav><a href="#read">Read a report</a><a href="#tips">What you can check today</a><a href="#how">How it works</a><a href="#paid">How we're paid</a></nav>
+<a class="btn" href="#start">Get my free report</a></header>
+
+<section class="hero" style="padding-top:30px">
+  <div>
+    <div class="eyebrow">FREE BUSINESS COSTS CHECK · FOR OWNERS AND MANAGERS</div>
+    <h1>A report on your running costs, written from <mark>public records</mark> before you've shown us a single bill.</h1>
+    <p class="lede">Your energy certificate, company accounts, sector benchmarks and current government guidance, read for your premises. Every line is labelled, so you can see what's a fact, what's an estimate and what only you can answer.</p>
+    <a class="btn" href="#start">Get my free report</a>&nbsp; <a class="btn line" href="#read">See a real one</a>
+    <div class="scribble hand">This is a real report, for a bar and restaurant. We've hidden their name.
+      <svg width="190" height="60" viewBox="0 0 190 60" fill="none" stroke="#d0392b" stroke-width="2.5" stroke-linecap="round"><path d="M5 10 C 60 50, 120 55, 180 30"/><path d="M168 22 L181 30 L167 38"/></svg>
+    </div>
+  </div>
+  <div class="annot">
+    <img src="report/page-1.webp" alt="Page 1 of a real report, with the business name hidden">
+    <div class="ring" style="left:9%;top:50.4%;width:13%;height:2.6%"></div>
+    <div class="ring" style="left:9%;top:56.3%;width:13%;height:2.6%"></div>
+    <div class="ring" style="left:9%;top:85.6%;width:14%;height:2.6%"></div>
+    <div class="tag" style="top:10%">Their name, hidden. Yours would be here.</div>
+    <div class="tag" style="top:31%">We say up front: we haven't seen your bills.</div>
+    <div class="tag" style="top:49%">Checked: from a public record</div>
+    <div class="tag" style="top:57.5%">Estimate: the sum is shown</div>
+    <div class="tag" style="top:84%">Question: one bill answers it</div>
+  </div>
+</section>
+
+<section id="read">
+  <div class="sec-h"><div class="num">01 / READ ONE</div><div><h2>Exact pages, nothing mocked up</h2><p>These are cropped straight from the report we sent. The only change is the black bars over the name, address and certificate numbers.</p></div></div>
+  <div class="pair">
+    <div class="paper"><img src="report/crop-benchmark.webp" alt="Benchmark and cost estimate section">
+      <div class="sticky-note" style="right:-30px;bottom:-40px">Estimates always show the working underneath.</div></div>
+    <div class="margin-notes">
+      <div class="mn"><span class="hand">The yardstick</span><p>There's no public record of what one business uses, so the report uses the CIBSE TM46 benchmark for your floor area and building type.</p></div>
+      <div class="mn"><span class="hand">The price</span><p>Priced at the government's average business rate for the latest quarter (24.51p per kWh electricity, 5.28p gas, April to June 2026).</p></div>
+      <div class="mn"><span class="hand">The caveat</span><p>Then a box headed "Why your real bill could be quite different", because a venue that trades four days a week isn't a typical building.</p></div>
+    </div>
+  </div>
+  <div class="pair" style="margin-top:70px">
+    <div class="margin-notes">
+      <div class="mn"><span class="hand">The certificate, read for you</span><p>Rated E, one point from an F. And a note that it was assessed when the building was still a bank, so the kitchen and bar weren't part of it.</p></div>
+      <div class="mn"><span class="hand">The questions, in one place</span><p>Nine of them at the end of this report. Answer what you can; one bill answers most.</p></div>
+    </div>
+    <div style="display:grid;gap:30px">
+      <div class="paper"><img src="report/crop-epc.webp" alt="Energy certificate section"></div>
+      <div class="paper"><img src="report/crop-precise.webp" alt="What would make this report precise, and the questions"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tips">
+  <div class="sec-h"><div class="num">02 / DO IT TODAY</div><div><h2>Practical checks from the same report</h2><p>The advice section is general to the sector and says where it came from. A few you can do before lunch:</p></div></div>
+  <table class="tips">
+    <thead><tr><th>Check</th><th>What the report says</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Fridge and freezer settings</td><td>Raising the set temperature by 1°C, within food safety limits, cuts a unit's energy use by <mark>2 to 4%</mark>.</td><td>Carbon Trust</td></tr>
+      <tr><td>Cellar cooling</td><td>Overcooling a cellar by 1°C adds up to 10% to cellar energy costs. Keep the doors shut and the ice maker out.</td><td>Carbon Trust</td></tr>
+      <tr><td>Gas burners</td><td>A yellow flame means poor combustion and wasted gas. Check weekly for a blue flame.</td><td>Carbon Trust</td></tr>
+      <tr><td>Kitchen extract</td><td>Dirty extract systems can use up to 25% more energy than well-maintained ones.</td><td>Carbon Trust</td></tr>
+      <tr><td>Which rate you're on</td><td>Deemed and out-of-contract rates are "usually higher" than negotiated contract rates. Your bill says which applies.</td><td>Ofgem</td></tr>
+      <tr><td>Card machines and alarms</td><td>Analogue lines are being switched off; most customers are expected to have moved by the end of January 2027.</td><td>DCMS and DSIT</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="how">
+  <div class="sec-h"><div class="num">03 / HOW IT WORKS</div><div><h2>Four steps, all by email</h2><p>We don't phone. You decide what happens after the report.</p></div></div>
+  <div class="flow">
+    <div><span class="mono">STEP 1</span><h3>Tell us the business</h3><p>Business name, premises and your email.</p></div>
+    <div><span class="mono">STEP 2</span><h3>We read the records</h3><p>Certificates, filings, benchmarks and guidance for your type of premises.</p></div>
+    <div><span class="mono">STEP 3</span><h3>You get the PDF</h3><p>Every point labelled Checked, Estimate or Question, with sources.</p></div>
+    <div class="opt"><span class="mono">OPTIONAL</span><h3>Send a bill or contract</h3><p>We swap estimates for your real figures and flag terms worth questioning.</p></div>
+  </div>
+</section>
+
+<section id="start" style="padding-top:20px">
+  <div class="signup">
+    <div>
+      <h2>Get a report for your premises</h2>
+      <p>Free, by email, for the person who signs off the bills.</p>
+      <p>If you'd like, we'll follow up with a short daily email course on cutting running costs. You can stop it any time.</p>
+      <span class="hand">No sales calls. We don't phone.</span>
+    </div>
+    <form onsubmit="return false">
+      <label>Business name</label><input>
+      <label>Premises postcode</label><input>
+      <label>Work email</label><input>
+      <button class="btn" style="width:100%;justify-content:center">Send my report</button>
+      <p class="small" style="margin:10px 0 0">Mock-up only. The live form comes from Martin's Leads.</p>
+    </form>
+  </div>
+</section>
+
+<div class="disclose" id="paid">
+  <h2>How we're paid</h2>
+  <div><p>We are an independent introducer. If you choose to go ahead with Circle17, the energy and utilities broker we introduce businesses to, Circle17 pays us a commission. If you choose to go ahead with Nationwide Waste &amp; Recycling, they pay us a commission too.</p>
+  <p>We only introduce you if you say yes, and you can choose one, both or neither.</p></div>
+</div>
+<footer>Cut My Utility Bills is a trading name of Martin's Little Empire Ltd, registered in England and Wales, company number 11474773. Registered office: 5 Brayford Square, London E1 0SG. hello@cutmyutilitybills.com</footer>
+</div>
+</body>
+</html>
