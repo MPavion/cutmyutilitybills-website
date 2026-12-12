@@ -158,7 +158,8 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .paybox .for{color:#36425e;margin:0 0 16px;font-size:15px}
 .paybox .line{display:flex;justify-content:space-between;border-top:1.5px solid var(--ink);border-bottom:1px solid #dde3ee;padding:12px 0;font-weight:600;margin-bottom:16px}
 .cardph{border:2px dashed #b7c0d3;border-radius:8px;padding:18px;text-align:center;color:var(--soft);font-size:14.5px;margin-bottom:16px}
-.paybox .alt{font-size:14.5px;margin:14px 0 0;color:#36425e}
+.paybox .cover{margin:0 0 12px;font-weight:600;background:var(--hi);display:inline-block;padding:2px 8px;border-radius:4px}
+.paybox .alt{font-size:13.5px;margin:14px 0 0;color:#36425e}
 .paybox .alt a{color:var(--ink)}
 .paybox .codes{display:none;gap:8px;margin-top:10px}.paybox .codes.on{display:flex}
 .paybox .codes input{margin:0}
@@ -211,7 +212,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 
 <section class="hero" style="padding-top:30px">
   <div>
-    <div class="eyebrow">BUSINESS COSTS REPORT · £29.99 · FREE WITH AN INVITATION CODE</div>
+    <div class="eyebrow">BUSINESS COSTS REPORT · RESEARCHED FOR YOUR BUSINESS · £29.99</div>
     <h1>Before you speak to any expert about your bills, <mark>read this.</mark></h1>
     <p class="lede">A detailed report on your business's running costs, put together from hours of human research into your premises, your company and the rules that apply to you. It shows you what to think about, what to look for on your bills and what to ask, before anyone tries to sell you anything.</p>
     <form class="checkform heroform" novalidate>
@@ -219,8 +220,8 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
         <div><label for="hb">Business name</label><input id="hb" name="business" autocomplete="organization" placeholder="e.g. The Crown, Bright Print Ltd"></div>
         <div><label for="he">Work email</label><input id="he" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div>
       </div>
-      <label class="codel" for="hc">Invitation code <span>(optional)</span></label><input id="hc" name="code" class="codein" autocomplete="off" placeholder="From your email or LinkedIn message">
-      <p class="pricenote">£29.99, paid by card. <b>Free with an invitation code.</b></p>
+      <input type="hidden" name="code" id="hc">
+      <p class="pricenote">£29.99, paid by card. Add-ons are optional.</p>
       <label class="dm"><input type="checkbox" name="dm"> I'm the owner, director or manager responsible for this business's utility bills</label>
       <p class="ferr" role="alert"></p>
       <button class="btn">Get my report</button> <a class="seeone" href="#read">or see a real one first</a>
@@ -282,7 +283,6 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
     <div class="tier main"><span class="mono">THE REPORT</span><h3>Business costs report</h3><p class="price">£29.99</p><p>Researched by a person for your premises and trade. Every point labelled and sourced, with the questions to ask before you agree anything.</p></div>
     <div class="tier"><span class="mono">ADD-ON</span><h3>Contract Check</h3><p class="price">£19.99</p><p>Send us up to five of your contracts or bills (energy, water, waste, phone or card machines). We'll point out the terms worth questioning, such as rollovers, notice periods and exit fees, and use your real figures in the report.</p></div>
     <div class="tier"><span class="mono">ADD-ON</span><h3>VIP introduction</h3><p class="price">£29.99</p><p>We connect you with an expert from the brokers we work with, chosen for the kind of help your business needs, and send your bills with the introduction so they can start on your figures.</p></div>
-    <div class="hand tiers-note">Been invited by us? Your code covers all three.</div>
   </div>
 </section>
 
@@ -337,7 +337,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 <section id="how">
   <div class="sec-h"><div class="num">07 / HOW IT WORKS</div><div><h2>Four steps, all by email</h2><p>We don't make sales calls, and there's no obligation to use any broker.</p></div></div>
   <div class="flow">
-    <div><span class="mono">STEP 1</span><h3>Tell us the business</h3><p>Its name, your email, and your invitation code if you have one. Otherwise £29.99 by card, plus any add-ons you choose.</p></div>
+    <div><span class="mono">STEP 1</span><h3>Tell us the business</h3><p>Its name and your email. Then £29.99 by card, plus any add-ons you choose.</p></div>
     <div><span class="mono">STEP 2</span><h3>We do the research</h3><p>A person works through the public records for your premises, company and sector.</p></div>
     <div><span class="mono">STEP 3</span><h3>Your report arrives</h3><p>Written for your business, every point labelled and every source listed.</p></div>
     <div class="opt"><span class="mono">THEN</span><h3>Send your bills</h3><p>We use your real figures, check the small print and, if you want help, pass them to the right expert.</p></div>
@@ -349,15 +349,15 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
     <div>
       <h2>Get your report</h2>
       <p>Written for your business, before you talk to anyone about your bills.</p>
-      <p>The report is £29.99, with a Contract Check (£19.99) and VIP introduction (£29.99) if you want them. If we've invited you, your code makes all three free.</p>
+      <p>The report is £29.99, with a Contract Check (£19.99) and VIP introduction (£29.99) if you want them.</p>
       <p>There's no obligation to use any broker afterwards.</p>
       <span class="hand">By email. We don't make sales calls.</span>
     </div>
     <form class="checkform" novalidate>
       <label for="bb">Business name</label><input id="bb" name="business" autocomplete="organization">
       <label for="be">Work email</label><input id="be" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk">
-      <label class="codel" for="bc">Invitation code <span>(optional)</span></label><input id="bc" name="code" class="codein" autocomplete="off" placeholder="From your email or LinkedIn message">
-      <p class="pricenote">£29.99, paid by card. <b>Free with an invitation code.</b></p>
+      <input type="hidden" name="code" id="bc">
+      <p class="pricenote">£29.99, paid by card. Add-ons are optional.</p>
       <label class="dm"><input type="checkbox" name="dm"> I'm the owner, director or manager responsible for this business's utility bills</label>
       <p class="ferr" role="alert"></p>
       <button class="btn" style="width:100%;justify-content:center">Get my report</button>
@@ -368,7 +368,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 
 <div class="disclose" id="paid">
   <h2>How we're paid</h2>
-  <div><p>The report costs £29.99. The Contract Check is £19.99 and the VIP introduction is £29.99. All three are free if we've sent you an invitation code. We also work with a number of brokers, each with their own expertise. If you'd like help moving things forward, we'll connect you with the one that suits your business. If you go ahead with a broker, they pay us a commission, whether or not you paid for the VIP introduction.</p>
+  <div><p>The report costs £29.99. The Contract Check is £19.99 and the VIP introduction is £29.99. We also work with a number of brokers, each with their own expertise. If you'd like help moving things forward, we'll connect you with the one that suits your business. If you go ahead with a broker, they pay us a commission, whether or not you paid for the VIP introduction.</p>
   <p>We only pass your details to a broker if you ask us to.</p></div>
 </div>
 <footer>Cut My Utility Bills is a trading name of Martin's Little Empire Ltd, registered in England and Wales, company number 11474773. Registered office: 5 Brayford Square, London E1 0SG. hello@cutmyutilitybills.com</footer>
@@ -382,12 +382,13 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
       <label class="item"><input type="checkbox" id="iCC"><span><b>Contract Check</b><small>Send up to five contracts or bills; we flag terms worth questioning</small></span><em>£19.99</em></label>
       <label class="item"><input type="checkbox" id="iVIP"><span><b>VIP introduction</b><small>An expert suited to your business, with your bills sent ahead</small></span><em>£29.99</em></label>
     </div>
-    <div class="codeline" id="pCodeLine"><span>Invitation code <b id="pCodeName"></b>, 100% off</span><span id="pDisc"></span></div>
+    <p class="cover" id="pCover">Your code covers everything.</p>
+    <div class="codeline" id="pCodeLine"><span>Code <b id="pCodeName"></b>, 100% off</span><span id="pDisc"></span></div>
     <div class="line"><span>Total</span><span id="pTotal">£29.99</span></div>
     <div class="cardph" id="pCard">Card payment goes here.<br>Test version: no money is taken.</div>
     <button class="btn" id="payGo" type="button" style="width:100%;justify-content:center">Pay £29.99 and start my report</button>
-    <p class="alt" id="pAlt">Been sent an invitation code? <a href="#" id="pShow">Enter it here</a> and everything is free.</p>
-    <div class="codes" id="pCodes"><input id="pCode" class="codein" placeholder="Invitation code" autocomplete="off"><button class="btn" id="pApply" type="button">Apply</button></div>
+    <p class="alt" id="pAlt"><a href="#" id="pShow">Have a code?</a></p>
+    <div class="codes" id="pCodes"><input id="pCode" class="codein" placeholder="Your code" autocomplete="off"><button class="btn" id="pApply" type="button">Apply</button></div>
     <p style="margin:14px 0 0"><button class="cancel" id="pCancel" type="button">Go back</button></p>
   </div>
 </div>
@@ -499,7 +500,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
   const gbp=p=>'£'+(p/100).toFixed(2);
   function recalc(){
     const sub=2999+($('iCC').checked?1999:0)+($('iVIP').checked?2999:0),disc=pCode?sub:0,total=sub-disc;
-    $('pCodeLine').classList.toggle('on',!!pCode);$('pCodeName').textContent=pCode;$('pDisc').textContent='−'+gbp(disc);
+    $('pCodeLine').classList.toggle('on',!!pCode);$('pCodeName').textContent=pCode;$('pCover').style.display=pCode?'':'none';$('pDisc').textContent='−'+gbp(disc);
     $('pTotal').textContent=gbp(total);$('pCard').classList.toggle('off',total===0);$('pAlt').style.display=pCode?'none':'';
     $('payGo').textContent=total?('Pay '+gbp(total)+' and start my report'):'Start my report (nothing to pay)';
     return {sub,total};
@@ -525,8 +526,8 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
   $('pCancel').addEventListener('click',()=>$('pay').classList.remove('on'));
   // A code in the link (?code=ABC123), e.g. from a cold email, is filled in for them.
   const urlCode=(new URLSearchParams(location.search).get('code')||'').trim().toUpperCase();
-  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const has=f.code.value.trim();n.classList.toggle('free',!!has);n.innerHTML=has?'<b>Invitation code entered: the report and both add-ons are free.</b>':'£29.99, paid by card. <b>Free with an invitation code.</b>'})}
-  document.querySelectorAll('.checkform').forEach(f=>{if(urlCode)f.code.value=urlCode;f.code.addEventListener('input',priceNote)});
+  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);n.innerHTML=c?'<b>Your code '+c.replace(/[<>&]/g,'')+' covers everything: the report and both add-ons.</b>':'£29.99, paid by card. Add-ons are optional.'})}
+  document.querySelectorAll('.checkform').forEach(f=>{if(urlCode)f.code.value=urlCode});
   priceNote();
   $('bAgain').addEventListener('click',()=>{close();setTimeout(()=>{const f=document.querySelector('.heroform');window.scrollTo({top:0,behavior:'smooth'});f.business.focus()},350)});
   $('bSee').addEventListener('click',()=>close());
