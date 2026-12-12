@@ -259,7 +259,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
       <label class="dm"><input type="checkbox" name="dm"> I'm the owner, director or manager responsible for this business's utility bills</label>
       <p class="ferr" role="alert"></p>
       <button class="btn" style="width:100%;justify-content:center">Get my free report</button>
-      <p class="small" style="margin:10px 0 0">We need a company email address, not Gmail, Hotmail or similar. Nothing is sent anywhere yet: this is a test version.</p>
+      <p class="small" style="margin:10px 0 0">Please use a company email address. Gmail, Hotmail and similar are fine only if they include your business name. Nothing is sent anywhere yet: this is a test version.</p>
     </form>
   </div>
 </section>
@@ -345,13 +345,22 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
   if(TEST){const t=document.createElement('div');t.className='testbar';t.textContent='TEST MODE: email and decision-maker checks are off';document.body.appendChild(t)}
   // Free and personal email providers we don't accept. Edit this list to add more.
   const FREE=['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','ymail.com','rocketmail.com','hotmail.com','hotmail.co.uk','outlook.com','outlook.co.uk','live.com','live.co.uk','msn.com','icloud.com','me.com','mac.com','aol.com','aol.co.uk','btinternet.com','btopenworld.com','sky.com','virginmedia.com','blueyonder.co.uk','ntlworld.com','talktalk.net','tiscali.co.uk','plus.com','protonmail.com','proton.me','pm.me','gmx.com','gmx.co.uk','mail.com','yandex.com','tutanota.com','zoho.com','hey.com','example.com'];
+  // A free email is allowed when its name part refers to the business, e.g. joesbakery@gmail.com for "Joe's Bakery".
+  const STOP=['the','ltd','limited','plc','llp','and','company','group','services','uk','co','of'];
+  function namesBusiness(local,biz){
+    const l=local.toLowerCase().replace(/[^a-z0-9]/g,'');
+    const words=biz.toLowerCase().replace(/['’]/g,'').split(/[^a-z0-9]+/).filter(w=>w&&!STOP.includes(w));
+    if(!l||!words.length)return false;
+    if(l.includes(words.join('')))return true;
+    return words.some(w=>w.length>=4&&l.includes(w));
+  }
   function check(f){
     const errs=[],biz=f.business.value.trim(),email=f.email.value.trim().toLowerCase();
     f.querySelectorAll('input').forEach(i=>i.classList.remove('bad'));
     if(!biz){errs.push('Please enter the business name.');f.business.classList.add('bad')}
     const m=email.match(/^[^\s@]+@([a-z0-9-]+(\.[a-z0-9-]+)+)$/);
     if(!m){errs.push('Please enter your work email address.');f.email.classList.add('bad')}
-    else if(FREE.includes(m[1])||/^(gmail|yahoo|hotmail|outlook|live|aol|icloud)\./.test(m[1])){errs.push('Please use your company email address. We can\'t accept '+m[1]+' or other personal email addresses.');f.email.classList.add('bad')}
+    else if((FREE.includes(m[1])||/^(gmail|yahoo|hotmail|outlook|live|aol|icloud)\./.test(m[1]))&&!namesBusiness(email.split('@')[0],biz)){errs.push('Please use your company email address. A Gmail, Hotmail or similar address is only accepted if it includes your business name.');f.email.classList.add('bad')}
     if(!f.dm.checked)errs.push('Please confirm you\'re responsible for the utility bills.');
     return errs;
   }
