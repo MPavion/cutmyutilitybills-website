@@ -619,7 +619,9 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 .hr-fan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:#fff;border-radius:2px;box-shadow:0 8px 16px -10px rgba(31,45,36,.6)}
 .hr-fan img:first-child{transform:rotate(7deg) translate(10px,2px)}.hr-fan img:last-child{transform:rotate(-3deg)}
 .hr-txt{display:flex;flex-direction:column;font-size:15px;color:var(--soft);line-height:1.4}
-.hr-txt b{color:var(--g);font-size:17px}.hr-txt em{font-style:normal;font-weight:600;color:var(--g);margin-top:4px;text-decoration:underline}
+.hr-txt b{color:var(--g);font-size:17px}.hr-txt small{font-size:13px;margin-top:2px}
+.lb-note{margin:10px 0 0;font-size:13.5px;color:var(--soft);text-align:center}
+.hr-txt em{font-style:normal;font-weight:600;color:var(--g);margin-top:4px;text-decoration:underline}
 @media(max-width:980px){.tool{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
@@ -631,7 +633,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 
 <section class="tool band">
   <div class="tool-l">
-    <p class="kicker">Before you speak to any expert about your bills, read this.</p>
+    <p class="kicker">Read this before you agree your next energy contract.</p>
     <h1>Paying too much to run your business? Find out for £29.99.</h1>
     <p class="lede8">One report on your energy, water, waste and phone lines, built from public records for your premises. You get:</p>
     <ul class="getlist">
@@ -640,10 +642,10 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
         <li>Short checks on waste, water, and phone lines and card machines</li>
         <li>Every question to ask, in one place, with every source listed</li>
       </ul>
-    <div class="invite after" id="invNote" hidden><span class="hand" id="invFor">Your invitation</span><p class="invh"><b>Here's the deal, plainly.</b></p><ul class="deal"><li>Your report is free and comes by email. No card details.</li><li>No sales calls, and no obligation.</li><li>We only pass your details to a broker if you ask us to.</li><li>If you then take out a contract through that broker, the supplier pays them a commission, usually built into your price, and part of it comes to us.</li></ul><p>Your invitation also covers the Contract Check (£19.99) and an expert introduction (£29.99), £79.97 in all. If you'd like to return the favour, send us a recent bill for each utility, so your report can use your real figures.</p></div>
+    <div class="invite after" id="invNote" hidden><span class="hand" id="invFor">Your invitation</span><p class="invh"><b>Here's the deal, plainly.</b></p><ul class="deal"><li>Your report is free and comes by email. No card details.</li><li>No sales calls, and no obligation to buy anything.</li><li>We only pass your details to a broker if you ask us to.</li><li>If you then take out a contract through that broker, the supplier pays them a commission, usually built into your price, and part of it comes to us.</li></ul><p>Your invitation also covers the Contract Check (£19.99) and an expert introduction (£29.99), £79.97 in all. If you'd like to return the favour, send us a recent bill for each utility, so your report can use your real figures.</p></div>
     <a class="hr-mini" href="report/page-1.webp" data-lb="lastbank">
       <span class="hr-fan"><img src="report/page-2.webp" alt=""><img src="report/page-1.webp" alt=""></span>
-      <span class="hr-txt"><b>See a real report</b>A bar and restaurant: 9 pages, 21 sources, name hidden.<em>Open it</em></span>
+      <span class="hr-txt"><b>See a real report</b>A bar and restaurant: 9 pages, 21 sources, name hidden.<small>We're always improving our reports, so yours may look a little different.</small><em>Open it</em></span>
     </a>
   </div>
   <div class="tool-r hero-form">
@@ -668,12 +670,12 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 <section id="checked" class="band">
   <div class="sec-h"><div class="num">What you'll find out</div><div><h2>Six questions every owner has, answered for your building</h2><p>Each answer below is a real line from one of our example reports.</p></div></div>
   <div class="qgrid">
-    <article class="qcard"><h3>Is my bill about right for a business like mine?</h3><p>You get a typical yearly cost for your type and size of building, with the sums shown, to hold your bill against.</p><p class="proof"><i class="lab e">ESTIMATE</i> A 16th-century hotel in Whitby: about £31,000 a year before VAT.</p><a class="seeit" href="#examples" data-ex="hotel">See the hotel report</a></article>
-    <article class="qcard hl"><h3>Am I paying more than I should?</h3><p>We look for the costs that slip through: default prices nobody chose, and the wrong VAT rate.</p><p class="proof"><i class="lab c">CHECKED</i> Nursing homes can qualify for 5% VAT instead of 20%, and no extra energy tax.<br><i class="lab e">ESTIMATE</i> For a nursing home in Southport, about £3,450 a year is at stake.</p><a class="seeit" href="#examples" data-ex="care">See the nursing home report</a></article>
-    <article class="qcard"><h3>Is anything about to catch me out?</h3><p>Rule changes and deadlines that apply to your business, and the date each one starts.</p><p class="proof"><i class="lab c">CHECKED</i> A butcher's in Ludlow has 19 staff on its accounts, so the new recycling rules may already apply.</p><a class="seeit" href="#examples" data-ex="butcher">See the butcher's report</a></article>
-    <article class="qcard"><h3>When should I renew?</h3><p>When you agree a price can matter as much as who you agree it with.</p><p class="proof"><i class="lab c">CHECKED</i> Prices for this winter are trading well above prices for later in 2027. Some suppliers let small businesses renew up to 18 months ahead.</p><a class="seeit" href="#examples" data-ex="restaurant">See the restaurant report</a></article>
-    <article class="qcard"><h3>Is there anything cheap I can fix?</h3><p>The changes the official survey of your building recommends, and how quickly each pays back.</p><p class="proof"><i class="lab c">CHECKED</i> The Whitby hotel's survey lists seven changes that may pay for themselves within three years.</p><a class="seeit" href="#examples" data-ex="hotel">See the hotel report</a></article>
-    <article class="qcard ask"><h3>What should I ask before I sign anything?</h3><p>Every report ends with your questions in one place. Take them to any supplier or broker, so you can compare offers on your terms.</p><ul class="asklist"><li>Am I on a fixed contract, a rolling one, or a default price? When does it end?</li><li>What VAT rate do my bills show?</li><li>Are my card machines or alarms still on an old phone line?</li></ul></article>
+    <article class="qcard"><h3>Is my energy bill about right for a building like mine?</h3><p>You get a typical yearly cost for your type and size of building, with the sums shown, to hold your bill against.</p><p class="proof"><i class="lab e">ESTIMATE</i> A 16th-century hotel in Whitby: about £31,000 a year before VAT.</p><a class="seeit" href="#examples" data-ex="hotel">See the hotel report</a></article>
+    <article class="qcard hl"><h3>Am I on the wrong price or the wrong VAT rate?</h3><p>We check two common overcharges: a default price you never agreed to, and 20% VAT where 5% may apply.</p><p class="proof"><i class="lab c">CHECKED</i> Nursing homes can qualify for 5% VAT instead of 20%, and no extra energy tax.<br><i class="lab e">ESTIMATE</i> For a nursing home in Southport, about £3,450 a year is at stake.</p><a class="seeit" href="#examples" data-ex="care">See the nursing home report</a></article>
+    <article class="qcard"><h3>Which new rules and deadlines apply to my business?</h3><p>Recycling rules, the phone line switch-off and new electricity meters, with the date each one starts.</p><p class="proof"><i class="lab c">CHECKED</i> A butcher's in Ludlow has 19 staff on its accounts, so the new recycling rules may already apply.</p><a class="seeit" href="#examples" data-ex="butcher">See the butcher's report</a></article>
+    <article class="qcard"><h3>When should I agree my next energy contract?</h3><p>The date you fix your price can matter as much as which supplier you choose.</p><p class="proof"><i class="lab c">CHECKED</i> Prices for this winter are trading well above prices for later in 2027. Some suppliers let small businesses renew up to 18 months ahead.</p><a class="seeit" href="#examples" data-ex="restaurant">See the restaurant report</a></article>
+    <article class="qcard"><h3>Which improvements to my building pay for themselves fastest?</h3><p>Your building's energy certificate lists improvements, such as heating controls, insulation and LED lighting, and how long each takes to pay back.</p><p class="proof"><i class="lab c">CHECKED</i> The Whitby hotel's certificate lists seven changes, mostly heating controls and insulation, that may pay for themselves within three years.</p><a class="seeit" href="#examples" data-ex="hotel">See the hotel report</a></article>
+    <article class="qcard ask"><h3>What should I ask before I agree a new contract?</h3><p>Every report ends with your questions in one place. Take them to any supplier or broker before you agree a new energy contract, so you can compare offers on your terms.</p><ul class="asklist"><li>Am I on a fixed contract, a rolling one, or a default price? When does it end?</li><li>What VAT rate do my bills show?</li><li>Are my card machines or alarms still on an old phone line?</li></ul></article>
   </div>
 </section>
 
@@ -681,7 +683,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
   <ol class="stepcards">
     <li><b>1</b><h3>Tell us about you and the business</h3><p>Your name, the business name and postcode, and your work email. That's all we need to start.</p></li>
     <li><b>2</b><h3>We build your report</h3><p>We look up the public records for your building and business, and the rules that apply to a business like yours. Then we email you the points that matter most, written for you.</p></li>
-    <li><b>3</b><h3>We connect you with an expert</h3><p>If you'd like, a broker or adviser can explain everything in more detail. If you can't change anything yet, we'll keep in touch until your contract ends.</p></li>
+    <li><b>3</b><h3>We connect you with an expert</h3><p>If you'd like, a broker or adviser can explain everything in more detail. If your current contract doesn't let you change yet, we'll keep in touch until it ends.</p></li>
     <li class="pricecard"><span class="pc-tag" id="getH">The report</span><p class="pc-price">£29.99</p><p>Only the report is paid for. You don't pay a broker directly. If you take out a contract through one, the supplier pays them a commission, which is usually built into your price and must be shown in your contract.</p><a class="btn" href="#top">Get my report</a></li>
   </ol>
 </section>
@@ -699,16 +701,16 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 </section>
 
 <section id="read" class="band">
-  <div class="sec-h"><div class="num">Inside a report</div><div><h2>Written for one business, not a template</h2><p>This one was for a bar and restaurant: 9 pages, 21 sources.</p></div></div>
+  <div class="sec-h"><div class="num">Inside a report</div><div><h2>Written for one business, not a template</h2><p>This one was for a bar and restaurant: 9 pages, 21 sources. We're always improving our reports, so yours may look a little different.</p></div></div>
   <div class="cards4">
     <figure class="rc"><figcaption><i class="lab c">CHECKED</i> Their building's energy rating, explained</figcaption><a class="rc-img" href="report/crop-epc.webp" data-lbcrop><img src="report/crop-epc.webp" alt="The report's section on the building's energy rating" loading="lazy"><span class="zoom">Open full size</span></a></figure>
     <figure class="rc"><figcaption><i class="lab e">ESTIMATE</i> A yearly cost, with the sums shown</figcaption><a class="rc-img" href="report/crop-benchmark.webp" data-lbcrop><img src="report/crop-benchmark.webp" alt="The report's working for the yearly cost estimate" loading="lazy"><span class="zoom">Open full size</span></a></figure>
-    <figure class="rc"><figcaption><i class="lab q">QUESTION</i> The questions to ask about your deal</figcaption><a class="rc-img" href="report/crop-deemed.webp" data-lbcrop><img src="report/crop-deemed.webp" alt="The report's section on what happens without a contract" loading="lazy"><span class="zoom">Open full size</span></a></figure>
+    <figure class="rc"><figcaption><i class="lab q">QUESTION</i> The questions to ask about your energy contract</figcaption><a class="rc-img" href="report/crop-deemed.webp" data-lbcrop><img src="report/crop-deemed.webp" alt="The report's section on what happens without a contract" loading="lazy"><span class="zoom">Open full size</span></a></figure>
     <figure class="rc"><figcaption><i class="lab c">CHECKED</i> Waste, water and phone lines too</figcaption><a class="rc-img" href="report/crop-waste.webp" data-lbcrop><img src="report/crop-waste.webp" alt="The report's section on waste and recycling rules" loading="lazy"><span class="zoom">Open full size</span></a></figure>
   </div>
 
   <div class="examples" id="examples">
-    <div class="exhead"><span class="hand">Not a bar? Here are six more.</span><p>Real businesses, names hidden. Pick the one closest to yours.</p></div>
+    <div class="exhead"><span class="hand">Not a bar? Here are six more.</span><p>Real businesses, names hidden. Pick the one closest to yours. We're always improving our reports, so yours may look a little different.</p></div>
     <div class="excards" id="exCards"></div>
   </div>
 </section>
@@ -716,9 +718,9 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 <section id="smallprint" class="band">
   <div class="sec-h"><div class="num">The small print</div><div><h2>We're on a mission to expose unfair practices in the utility industry</h2><p>Your energy arrives through the same cables whoever supplies it. What changes is the price and the small print. The report shows the terms to watch for.</p></div></div>
   <div class="sp3">
-    <div><h3>Default prices</h3><p>If you never signed a contract, you're probably on one. The energy regulator says they're usually higher.</p></div>
-    <div><h3>Automatic renewals</h3><p>Many deals renew themselves for another year if you don't act, sometimes at a higher price.</p></div>
-    <div><h3>Your own contract</h3><p>Send it to us and we'll flag terms worth questioning.</p></div>
+    <div><h3>Default prices</h3><p>If your business never agreed an energy contract, you're probably on one. The energy regulator says they're usually higher.</p></div>
+    <div><h3>Automatic renewals</h3><p>Many energy contracts renew automatically for another year if you don't give notice in time, sometimes at a higher price.</p></div>
+    <div><h3>Your own contract</h3><p>With the Contract Check (£19.99), we read up to five of your contracts or bills and point out the terms worth questioning.</p></div>
   </div>
 </section>
 
@@ -726,7 +728,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
   <h2>How we're paid</h2>
   <div>
     <p><b>The report:</b> £29.99. Optional extras: the Contract Check (£19.99) reads up to five of your contracts or bills, and the expert introduction (£29.99) connects you with a broker and sends your bills ahead.</p>
-    <p><b>Brokers:</b> we work with three brokers, each with its own staff and areas of expertise, and we'll suggest the one that suits your business. You don't pay a broker directly. If you take out a contract through one, the supplier pays them a commission, which is usually built into the price you pay, and part of it comes to us. The amount varies by supplier and contract, and the broker must tell you what it is before you sign.</p>
+    <p><b>Brokers:</b> we work with three brokers, each with its own staff and areas of expertise, and we'll suggest the one that suits your business. You don't pay a broker directly. If you take out a contract through one, the supplier pays them a commission, which is usually built into the price you pay, and part of it comes to us. The amount varies by supplier and contract, and the broker must tell you what it is before you agree the contract.</p>
     <p>We only pass your details to a broker if you ask us to.</p>
   </div>
   <div class="who"><span class="avatar" aria-hidden="true">MP</span><p><b>Martin Pavion</b> runs Cut My Utility Bills. Email <a href="mailto:hello@cutmyutilitybills.com">hello@cutmyutilitybills.com</a> with any question before you order.</p></div>
@@ -745,14 +747,14 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     <details><summary>What if I'm not happy with it?</summary><p>Reply to your report email within 30 days and we'll refund you in full, no questions asked. We'd appreciate a line on what we could do better, but it's up to you.</p></details>
     <details><summary>What if you can't find my premises?</summary><p>We check the public records while you enter your details, before you pay. If we can't find enough about your premises to make the report worthwhile, we'll tell you, and you won't be charged. Anything the records don't cover is marked clearly in the report.</p></details>
     <details><summary>Is this advice?</summary><p>No. It's general information from public records, not financial, legal or tax advice. Check anything important with your supplier or an adviser before you act on it.</p></details>
-    <details><summary>Why don't you name the brokers?</summary><p>Because the right one depends on your business. We work with several, each with their own expertise, and we'll suggest the one that suits you when you ask. If you go ahead with them, they pay us a commission.</p></details>
+    <details><summary>Why don't you name the brokers?</summary><p>Because the right one depends on your business. We work with several, each with their own expertise, and we'll suggest the one that suits you when you ask. If you take out a contract through them, part of their commission comes to us.</p></details>
   </div>
 </section>
 
 <section id="start" class="again">
   <div class="again-in">
     <div>
-      <h2>Read it before you renew</h2>
+      <h2>Read it before you renew your energy contract</h2>
       <p id="signP">£29.99. Order before noon, read it by 3pm.</p>
       <p class="small">No obligation to use any broker afterwards.</p>
     </div>
@@ -826,7 +828,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
         </div>
         <div class="pennote" id="bNote"></div>
         <div class="log" id="bLog" aria-live="polite"></div>
-        <p class="testnote">The page shown is from a real report for another business. Yours would be written for your premises.</p>
+        <p class="testnote">The page shown is from a real report for another business. Yours would be written for your premises, and we're always improving our reports, so it may look a little different.</p>
       </div>
     </div>
   </div>
@@ -836,6 +838,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     <div class="lb-top"><div><p class="lb-t" id="lbT"></p><p class="lb-sub" id="lbSub"></p></div><button type="button" class="lb-x" id="lbClose" aria-label="Close">&times;</button></div>
     <img id="lbImg" alt="">
     <div class="lb-bar"><button type="button" id="lbPrev" aria-label="Previous page">&larr; Back</button><span id="lbPg"></span><button type="button" id="lbNext" aria-label="Next page">Next &rarr;</button></div>
+    <p class="lb-note">We're always improving our reports, so yours may look a little different.</p>
     <p class="lb-pdf"><a id="lbPdf" target="_blank" rel="noopener" hidden>Download the whole report (PDF)</a></p>
   </div>
 </div>
