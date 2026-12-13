@@ -145,7 +145,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .kicker{font-family:Kalam,cursive;color:var(--pen);font-size:22px;margin:14px 0 -6px}
 .ph{background:#fff3b0;box-shadow:inset 0 -2px 0 #e0b400;font-family:"IBM Plex Mono",monospace;font-size:.85em;padding:0 4px;border-radius:3px}
 .nocall{margin:10px 0 0;font-size:14.5px;color:var(--soft)}
-.invh{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+.invh{font-size:26px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
 .promise{margin-top:18px;padding:12px 14px;border-radius:8px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:980px;margin-left:300px}
 .fit>div{background:#fff;border-radius:8px;padding:22px;box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -159,13 +159,13 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .exhead{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:baseline}
 .exhead .hand{font-size:24px}.exhead p{margin:0;max-width:640px;color:#36425e}
 .extabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px 300px}
-.extabs button{font:inherit;font-size:15px;background:#fff;border:0;border-radius:999px;padding:8px 14px;box-shadow:inset 0 0 0 1.5px #c7cfdf;cursor:pointer;color:var(--ink)}
+.extabs button{font:inherit;font-size:15px;background:#fff;border:0;border-radius:999px;min-height:44px;padding:8px 16px;box-shadow:inset 0 0 0 1.5px #c7cfdf;cursor:pointer;color:var(--ink)}
 .extabs button b{font-weight:600}.extabs button span{color:var(--soft)}
 .extabs button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:none}.extabs button[aria-selected=true] span{color:#c9d2e6}
 .exview{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;margin-left:300px;align-items:start}
 .exsheet img{aspect-ratio:1312/1856;object-fit:contain;background:#fff}
 .expager{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--soft)}
-.expager button{font:inherit;font-size:18px;background:#fff;border:0;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);cursor:pointer;color:var(--ink)}
+.expager button{font:inherit;font-size:18px;background:#fff;border:0;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);cursor:pointer;color:var(--ink)}
 .expager button:disabled{opacity:.3;cursor:default}
 .excard{background:#fff;border-radius:10px;padding:22px;box-shadow:inset 0 0 0 1.5px var(--ink);position:sticky;top:90px}
 .excard .mono{font-size:13px;color:var(--pen)}.excard h3{margin:4px 0 14px;font-size:22px;line-height:1.25}
@@ -226,7 +226,10 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .upl h4{margin:0 0 4px;font-size:18px}.upl p{margin:0 0 10px;font-size:15px}
 .drop{display:block;border:2px dashed #b7a94a;border-radius:8px;padding:16px;text-align:center;cursor:pointer;background:#fff;font-weight:600;font-size:15px}
 .drop small{font-weight:400;color:var(--soft)}
-.drop input{display:none}
+.drop{position:relative}.drop input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.drop:focus-within{outline:3px solid var(--pen);outline-offset:3px}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px;border-radius:4px}
+
 .drop.has{border-style:solid;border-color:#1f6b47;color:#1f6b47}
 [hidden]{display:none!important}
 .later{margin:10px 0 0;text-align:center;font-size:15px}
@@ -243,6 +246,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .inv .row i{font-style:normal}.inv .row i:last-child{color:var(--soft);font-family:"IBM Plex Mono",monospace;font-size:13px}
 .inv .total{text-align:right;font-weight:700;margin-top:12px;font-family:"IBM Plex Mono",monospace}
 .inv-note{font-size:26px;transform:rotate(-3deg)}
+@media(max-width:600px){.hero>div{min-width:0}.scribble{max-width:100%;overflow:hidden}.scribble svg{max-width:100%;height:auto}h1{overflow-wrap:break-word}.annot{width:100%}.annot .tag{position:static;display:block;width:auto;margin:8px 0 0;font-size:16px}.annot .tag::before{display:none}.sticky-note{right:8px!important;max-width:calc(100% - 16px)}.tips{font-size:14px}.tips th,.tips td{padding:10px 8px!important}}
 @media(max-width:980px){.invoices{grid-template-columns:1fr;margin-left:0}.hero,.pair,.signup,.sec-h,.disclose{grid-template-columns:1fr}.annot{width:78%}.flow{grid-template-columns:1fr 1fr}header nav{display:none}}
 </style>
 </head>
@@ -255,7 +259,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 <section class="hero" style="padding-top:30px">
   <div>
     <div class="eyebrow" id="heroEye">BUSINESS COSTS REPORT · RESEARCHED FOR YOUR BUSINESS · £29.99</div>
-    <div class="invite" id="invNote" hidden><span class="hand" id="invFor">Your invitation</span><h2 class="invh">We've covered it for you.</h2><p>As we said in our message, we're testing this with a small number of businesses. Your report, the Contract Check and an expert introduction (£79.97 in all) are a gift from us, with nothing to pay.</p><p>If you'd like to return the favour, send us a recent bill for each utility. It lets your report use your real figures instead of estimates.</p></div>
+    <div class="invite" id="invNote" hidden><span class="hand" id="invFor">Your invitation</span><p class="invh"><b>We've covered it for you.</b></p><p>As we said in our message, we're testing this with a small number of businesses. Your report, the Contract Check and an expert introduction (£79.97 in all) are a gift from us, with nothing to pay.</p><p>If you'd like to return the favour, send us a recent bill for each utility. It lets your report use your real figures instead of estimates.</p></div>
     <p class="kicker">Before you speak to any expert about your bills, read this.</p>
     <h1>Know what your business should be paying, <mark>before anyone tries to sell you a contract.</mark></h1>
     <p class="lede">A detailed report on your running costs, from hours of human research into your premises, your company and the rules that apply to you. It shows you what to check on your bills and what to ask, so you go into any conversation about them sure of your ground, and you stop losing evenings to comparison sites. Order before noon on a business day and it arrives at 3pm that afternoon.</p>
