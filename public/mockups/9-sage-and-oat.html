@@ -479,20 +479,54 @@ header.bar .btn:hover{background:#d4962a}
 .pbar i{background:var(--g)}
 @media(max-width:1100px){.stepcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:980px){.tool{grid-template-columns:minmax(0,1fr)}.scene{max-width:560px}.gb-in{grid-template-columns:minmax(0,1fr);gap:30px}}
-@media(max-width:600px){.stepcards{grid-template-columns:minmax(0,1fr)}.stack-cap{position:static;margin-top:28px}.go .btn.big{width:100%;justify-content:center}}
+@media(max-width:600px){.stepcards{grid-template-columns:minmax(0,1fr)}.stack-cap{position:static;margin-top:56px}.go .btn.big{width:100%;justify-content:center}}
+
+@media(max-width:980px){.tool-r .stack-cap{position:static!important;margin-top:20px!important}.tool-r .stack{bottom:52px}}
+/* ---- value changes 13 Dec ---- */
+.trust::before{background:#fff}
+.trust{padding-top:22px!important;padding-bottom:22px!important}
+.trustlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.trustlist li{font-size:14px;color:var(--soft);line-height:1.4;padding-left:28px;position:relative}
+.trustlist li::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%232f4a35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.trustlist b{display:block;color:var(--ink);font-size:15px}
+.trustlist a{color:var(--g)}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.qcard{background:#fff;border-radius:12px;padding:22px;box-shadow:0 1px 0 var(--sage2);display:flex;flex-direction:column}
+.qcard h3{margin:0 0 8px;font-size:20px;line-height:1.25}
+.qcard>p{margin:0 0 12px;color:var(--soft);font-size:15.5px}
+.qcard .proof{background:var(--oat);border-radius:8px;padding:12px 14px;color:var(--ink);font-size:15px;margin-top:auto}
+.qcard .proof .lab{margin-right:6px}
+.qcard.hl{outline:3px solid var(--gold);outline-offset:-3px}
+.qcard.ask{background:var(--g);color:#fff}.qcard.ask h3{color:#fff}.qcard.ask>p{color:#dfe7d6}
+.asklist{margin:0;padding:0;list-style:none;counter-reset:q}
+.asklist li{counter-increment:q;position:relative;padding:8px 0 8px 30px;border-top:1px solid rgba(255,255,255,.18);font-size:15px}
+.asklist li::before{content:counter(q);position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#2a1d00;font-size:12px;font-weight:700;text-align:center;line-height:20px}
+.seeit{margin-top:10px;font-size:14px;color:var(--g);font-weight:600}
+#checked .tiles-foot{margin-left:0}
+#checked::before{background:var(--oat)}
+.deadlines::before{background:var(--sage)}
+.dl-in h2{margin:0 0 18px}
+.dl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--g)}
+.dl li{padding:16px 22px 0 0;font-size:15px;color:var(--soft);line-height:1.45}
+.dl li+li{padding-left:22px;border-left:1px solid var(--sage2)}
+.dl time{display:inline-block;background:var(--g);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.dl b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.dl-foot{margin:18px 0 0;font-weight:600;color:var(--g)}
+@media(max-width:980px){.trustlist{grid-template-columns:repeat(2,minmax(0,1fr))}.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.trustlist,.qgrid,.dl{grid-template-columns:minmax(0,1fr)}.dl li+li{padding-left:0;border-left:0;border-top:1px solid var(--sage2);margin-top:14px}}
 </style>
 </head>
 <body id="top">
 <div class="wrap">
 <header class="bar"><div class="logo">Cut My Utility Bills</div>
-<nav><a href="#read">Inside a report</a><a href="#examples">Examples</a><a href="#checked">What's checked</a><a href="#smallprint">The small print</a><a href="#fit">Questions</a></nav>
+<nav><a href="#read">Inside a report</a><a href="#examples">Examples</a><a href="#checked">What you'll find out</a><a href="#smallprint">The small print</a><a href="#fit">Questions</a></nav>
 <a class="btn" href="#start">Get my report</a></header>
 
 <section class="tool band">
   <div class="tool-l">
     <p class="kicker">Before you speak to any expert about your bills, read this.</p>
-    <h1>Find out if your business is paying too much for energy</h1>
-    <p class="lede8">A report on your premises, your likely costs and your contract terms, built from public records. Read it before you renew.</p>
+    <h1>Paying too much for business energy? We'll check, and sort it for you.</h1>
+    <p class="lede8">Tell us your business. By 3pm you'll have a report on what a business like yours usually pays and what to check. If you want help switching, the brokers we work with do it at no cost to you.</p>
     <form class="checkform heroform simple" novalidate>
       <div class="hf-row">
         <div><label for="hb">Business name</label><input id="hb" name="business" autocomplete="organization" placeholder="e.g. The Crown"></div>
@@ -546,13 +580,48 @@ header.bar .btn:hover{background:#d4962a}
   </div>
 </section>
 
+<section class="trust band" aria-label="Why you can trust us">
+  <ul class="trustlist">
+    <li><b>Full refund</b>if you're not happy, no questions asked</li>
+    <li><b>No sales calls</b>everything comes by email</li>
+    <li><b>Every fact sourced</b>and labelled checked, estimate or question</li>
+    <li><b>We tell you how we're paid</b><a href="#paid">see how</a></li>
+    <li><b>A real UK company</b>Martin's Little Empire Ltd, no. 11474773</li>
+  </ul>
+</section>
+
 <section class="stepsband band" id="how">
   <ol class="stepcards">
     <li><b>1</b><h3>Tell us the business</h3><p>Its name and your work email. That's all we need to start.</p></li>
     <li><b>2</b><h3>We build your report</h3><p>From public records for your premises, company and trade.</p></li>
-    <li><b>3</b><h3>Read it by 3pm</h3><p>Order before noon on a business day. It comes by email.</p></li>
-    <li class="pricecard"><span class="pc-tag">The report</span><p class="pc-price">£29.99</p><p>Add a Contract Check or an expert introduction if you want them. Full refund if you're not happy.</p><a class="btn" href="#top">Get my report</a></li>
+    <li><b>3</b><h3>Read it, then decide</h3><p>It arrives by 3pm if you order before noon. Want it sorted? We pass it to a broker who does the switching.</p></li>
+    <li class="pricecard"><span class="pc-tag" id="getH">The report</span><p class="pc-price">£29.99</p><p>Only the report is paid for. The brokers charge you nothing to switch: the supplier pays them, and we show you how much.</p><a class="btn" href="#top">Get my report</a></li>
   </ol>
+</section>
+
+<section id="checked" class="band">
+  <div class="sec-h"><div class="num">What you'll find out</div><div><h2>Six questions every owner has, answered for your building</h2><p>Each answer below is a real line from one of our example reports.</p></div></div>
+  <div class="qgrid">
+    <article class="qcard"><h3>Is my bill about right for a business like mine?</h3><p>You get a typical yearly cost for your size and trade, with the sums shown, to hold your bill against.</p><p class="proof"><i class="lab e">ESTIMATE</i> A 16th-century hotel in Whitby: about £31,000 a year before VAT.</p><a class="seeit" href="#examples" data-ex="hotel">See the hotel report</a></article>
+    <article class="qcard hl"><h3>Am I paying more than I should?</h3><p>We look for the costs that slip through: default prices nobody chose, and the wrong VAT rate.</p><p class="proof"><i class="lab c">CHECKED</i> A nursing home in Southport should pay 5% VAT, not 20%, and no extra energy tax. About £3,450 a year is at stake.</p><a class="seeit" href="#examples" data-ex="care">See the nursing home report</a></article>
+    <article class="qcard"><h3>Is anything about to catch me out?</h3><p>Rule changes and deadlines that apply to your business, and the date each one starts.</p><p class="proof"><i class="lab c">CHECKED</i> A butcher's in Ludlow has 19 staff on its accounts, so the new recycling rules may already apply.</p><a class="seeit" href="#examples" data-ex="butcher">See the butcher's report</a></article>
+    <article class="qcard"><h3>When should I renew?</h3><p>When you agree a price can matter as much as who you agree it with.</p><p class="proof"><i class="lab c">CHECKED</i> Prices for this winter are trading well above prices for later in 2027. Some suppliers let you renew up to 18 months early.</p><a class="seeit" href="#examples" data-ex="restaurant">See the restaurant report</a></article>
+    <article class="qcard"><h3>Is there anything cheap I can fix?</h3><p>The changes the official survey of your building recommends, and how quickly each pays back.</p><p class="proof"><i class="lab c">CHECKED</i> The Whitby hotel's survey lists seven changes that may pay for themselves within three years.</p><a class="seeit" href="#examples" data-ex="hotel">See the hotel report</a></article>
+    <article class="qcard ask"><h3>What should I ask before I sign anything?</h3><p>Every report ends with your questions in one place. Take them to any supplier or broker, and nobody can talk you into the wrong deal.</p><ul class="asklist"><li>Am I on a fixed contract, a rolling one, or a default price? When does it end?</li><li>What VAT rate do my bills show?</li><li>Are my card machines or alarms still on an old phone line?</li></ul></article>
+  </div>
+  <p class="tiles-foot">Add a Contract Check or an expert introduction when you order, if you want them.</p>
+</section>
+
+<section class="deadlines band" aria-labelledby="dlH">
+  <div class="dl-in">
+    <h2 id="dlH">Dates that affect most businesses</h2>
+    <ol class="dl">
+      <li><time>End of January 2027</time><b>Old phone lines switched off</b>Card machines, alarms and lift phones on an old line may stop working. Most customers are expected to have moved by then.</li>
+      <li><time>31 March 2027</time><b>Recycling rules for every workplace</b>Waste must be sorted into dry recycling, food waste and general waste. Firms with 10 or more full-time staff should already be doing it.</li>
+      <li><time>During 2027</time><b>Older electricity meters replaced</b>All meters are moving to readings every half hour. Meters that can't send them will need replacing.</li>
+    </ol>
+    <p class="dl-foot">Your report says which of these apply to you.</p>
+  </div>
 </section>
 
 <section class="band glanceband">
@@ -610,21 +679,6 @@ header.bar .btn:hover{background:#d4962a}
       </div>
     </div>
   </div>
-</section>
-
-<section id="checked" class="band">
-  <div class="sec-h"><div class="num">What's checked</div><div><h2 id="getH">What £29.99 buys you</h2><p>Read it in one sitting. Keep it for every renewal.</p></div></div>
-  <ul class="tiles">
-    <li><b>Your building's energy rating</b>Explained simply</li>
-    <li><b>A yearly cost estimate</b>With the sums shown</li>
-    <li><b>Extra protection?</b>Smaller businesses often get more help when a deal ends</li>
-    <li><b>What kind of deal you're on</b>And what to ask</li>
-    <li><b>The tax on your bills</b>Are you paying the right rate?</li>
-    <li><b>Savings for your trade</b>From published guides</li>
-    <li><b>When to agree a new price</b>What prices are doing</li>
-    <li><b>Waste, water and phone lines</b>Deadlines that apply to you</li>
-  </ul>
-  <p class="tiles-foot">Add a Contract Check or an expert introduction when you order, if you want them.</p>
 </section>
 
 <section id="smallprint" class="band">
@@ -870,6 +924,7 @@ header.bar .btn:hover{background:#d4962a}
   EX.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML='<b>'+e.kind+'</b> <span>'+e.town+'</span>';b.onclick=()=>exShow(i);$('exTabs').appendChild(b)});
   $('exPrev').onclick=()=>exShow(exCur,exPage-1);$('exNext').onclick=()=>exShow(exCur,exPage+1);
   const sec=(qs.get('sector')||'').toLowerCase();exShow(Math.max(0,EX.findIndex(e=>sec&&(e.k.startsWith(sec)||e.kind.toLowerCase().includes(sec)))));
+  document.querySelectorAll('[data-ex]').forEach(a=>a.addEventListener('click',()=>exShow(Math.max(0,EX.findIndex(e=>e.k===a.dataset.ex)))));
   $('bAgain').addEventListener('click',()=>{close();setTimeout(()=>{const f=document.querySelector('.heroform');window.scrollTo({top:0,behavior:'smooth'});f.business.focus()},350)});
   $('bSee').addEventListener('click',()=>close());
   document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('pay').classList.contains('on'))$('pay').classList.remove('on');else if($('build').classList.contains('on'))close()});
