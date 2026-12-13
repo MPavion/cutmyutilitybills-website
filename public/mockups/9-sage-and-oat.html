@@ -653,7 +653,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
   </div>
   <div class="tool-r hero-form">
     <form class="checkform heroform simple" id="order" novalidate>
-      <div class="formh"><b>Find out what your business could save</b><span>4 details, about 1 minute. Report by 3pm.</span></div>
+      <div class="formh"><b>Find out what your business could save</b><span>4 details, about 1 minute. <span class="dlv-short">Report by 3pm.</span></span></div>
       <div class="hf-row">
         <div><label for="hb">Business name</label><input id="hb" name="business" autocomplete="organization" placeholder="e.g. The Crown"></div>
         <div><label for="hp">Postcode of your premises</label><input id="hp" name="postcode" autocomplete="postal-code" placeholder="e.g. WF8 1LQ"></div>
@@ -663,7 +663,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
       <label class="dm"><input type="checkbox" name="dm"> I'm responsible for this business's utility bills</label>
       <p class="ferr" role="alert"></p>
       <div class="go"><button class="btn big">Show me where I can save</button><span class="pricenote">£29.99 including VAT. Full refund within 30 days.</span></div>
-      <p class="cv-sub" id="heroEye">Order before 12 noon on a working day, and you get your report at 3pm. We do not make sales calls.</p>
+      <p class="cv-sub" id="heroEye"><span class="dlv-long">Order before 12 noon on a working day, and you get your report at 3pm.</span> We do not make sales calls.</p>
     </form>
   </div>
 </section>
@@ -746,7 +746,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     <details><summary>Will a broker contact me?</summary><p>Only if you ask for an introduction. We never pass your details on otherwise, and we don't make sales calls ourselves.</p></details>
     <details><summary>Are there any extras?</summary><p>When you order you can add a Contract Check (£19.99), where we read up to five of your contracts or bills for terms you should question, and an Expert introduction (£29.99), where we connect you with a suitable broker and send them your bills first. Both are optional.</p></details>
     <details><summary>What happens to my bills?</summary><p>We use them for your report and, if you chose it, the Contract Check. If a broker or adviser could help your business, we'll ask you first and only share them if you agree. We keep your bills for one month and then destroy them.</p></details>
-    <details><summary>How long does it take?</summary><p>Order before noon on a business day and your report arrives at 3pm that day. Order later and it arrives at 3pm the next business day.</p></details>
+    <details><summary>How long does it take?</summary><p>Order before noon on a business day and your report arrives at 3pm that day. Order later and it arrives at 3pm the next business day. We send reports on working days only, not at weekends or on bank holidays. <span class="dlv-long"></span></p></details>
     <details><summary>What if I'm not happy with it?</summary><p>Reply to your report email within 30 days and we'll refund you in full, no questions asked. You can tell us how to improve, but you do not have to.</p></details>
     <details><summary>What if you can't find my premises?</summary><p>We check the public records while you enter your details, before you pay. If we cannot find enough information about your premises, we will tell you, and you will not pay. Anything the records don't cover is marked clearly in the report.</p></details>
     <details><summary>Is this advice?</summary><p>No. It's general information from public records, not financial, legal or tax advice. Check anything important with your supplier or an adviser before you act on it.</p></details>
@@ -759,7 +759,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
   <div class="again-in">
     <div>
       <h2>Find out where your business is paying too much</h2>
-      <p id="signP">£29.99, with a full refund if you are not happy. Order before 12 noon on a working day, and you get your report at 3pm.</p>
+      <p id="signP">£29.99, with a full refund if you are not happy. <span class="dlv-long">Order before 12 noon on a working day, and you get your report at 3pm.</span></p>
       <p class="small">You do not have to use a broker after you read it.</p>
     </div>
     <form class="checkform" novalidate>
@@ -816,7 +816,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
         <div class="finish" id="bFinish">
           <h3>Your report is ready to send</h3>
           <p>In the live version, the report for <b id="fBiz"></b> would now go to <b id="fEmail"></b>, with every source listed at the end. Your order includes:</p>
-          <ul class="finc" id="fInc"></ul><p class="small"><span id="fHow"></span> Test version: nothing has been sent and no records were searched. The steps and timings are a simulation.</p>
+          <p><b class="dlv-long"></b></p><ul class="finc" id="fInc"></ul><p class="small"><span id="fHow"></span> Test version: nothing has been sent and no records were searched. The steps and timings are a simulation.</p>
           <div class="upl"><h4>Next: send us a recent bill for each utility</h4><p>Your bills let us replace the estimates with your real figures. They're also what an expert needs before they can help you.</p>
           <label class="drop" id="bDrop"><input type="file" id="bFiles" multiple accept=".pdf,.jpg,.jpeg,.png,.heic"><span id="bDropT">Choose bills to upload, or drop them here<br><small>PDF or a photo. Electricity, gas, water, waste, phone or card machines.</small></span></label>
           <p class="later" id="bLaterP"><button type="button" class="linkbtn" id="bLater">I'll upload these later</button></p>
@@ -981,7 +981,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     document.querySelectorAll('.checkform').forEach(f=>{f.code.value=urlCode.toUpperCase();if(invName&&!f.business.value)f.business.value=invName;f.querySelector('button.btn').textContent='Get my free report'});
     $('heroEye').textContent='Your invitation is already applied. We check we can find your premises before your report starts.';
     document.querySelector('h1').innerHTML='Your <s>£29.99</s> report, free with your invitation.';
-    $('faqInv').hidden=false;document.querySelector('.kicker').hidden=true;$('invFor').textContent=invName?('For '+invName):'Your invitation';$('invNote').hidden=false;
+    $('faqInv').hidden=false;var kk=document.querySelector('.tool-l .kicker');if(kk)kk.hidden=true;$('invFor').textContent=invName?('For '+invName):'Your invitation';$('invNote').hidden=false;
     $('getH').textContent='Your invitation';{const pc=document.querySelector('.pricecard');pc.querySelector('.pc-price').innerHTML='<s>£29.99</s> £0';pc.querySelector('p:not(.pc-price)').textContent='Your report, the Contract Check and an expert introduction are on us.';}
     $('signP').textContent='Your invitation covers the report (£29.99), the Contract Check (£19.99) and an expert introduction (£29.99). There is nothing to pay.';
     document.title=(invName?invName+': ':'')+'your invitation · Cut My Utility Bills';
@@ -1021,5 +1021,25 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 })();
 </script>
 <script>{const d=new Date();const el=document.getElementById("cvDate");if(el)el.textContent="Prepared "+d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}</script>
+
+<script>
+/* Delivery promise: UK time. Before 12 noon on a working day -> 3pm today; otherwise 3pm on the next working day. Test with ?now=2026-12-18T13:00 */
+(function(){
+  var BH=['2026-12-25','2026-12-28','2027-01-01','2027-03-26','2027-03-29','2027-05-03','2027-05-31','2027-08-30','2027-12-27','2027-12-28'];
+  var q=new URLSearchParams(location.search).get('now');
+  var base=q?new Date(q+'Z'):new Date();
+  function uk(d){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:q?'UTC':'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hour12:false,weekday:'long'}).formatToParts(d).forEach(function(x){p[x.type]=x.value});return p}
+  function work(p){return !/Saturday|Sunday/.test(p.weekday)&&BH.indexOf(p.year+'-'+p.month+'-'+p.day)<0}
+  var now=uk(base),when;
+  if(work(now)&&+now.hour<12){when='today'}else{
+    for(var i=1;i<10;i++){var p=uk(new Date(base.getTime()+i*864e5));if(work(p)){when=i==1?'tomorrow':'on '+p.weekday;break}}
+  }
+  var dayTxt=when;
+  document.querySelectorAll('.dlv-short').forEach(function(e){e.textContent='Report by 3pm '+dayTxt+'.'});
+  document.querySelectorAll('.dlv-long').forEach(function(e){e.textContent='Order now and you get your report by 3pm '+dayTxt+'.'});
+  var h=document.getElementById('heroEye');if(h&&!h.querySelector('.dlv-long'))h.append(' Order now and you get your report by 3pm '+dayTxt+'.');
+  window.dlvWhen=dayTxt;
+})();
+</script>
 </body>
 </html>
