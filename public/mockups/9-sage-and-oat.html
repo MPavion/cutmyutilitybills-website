@@ -532,6 +532,12 @@ header.bar .btn:hover{background:#d4962a}
 footer a{color:inherit}
 .stickybar{display:none}
 @media(max-width:600px){.stickybar:not([hidden]){display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;box-shadow:0 -6px 20px rgba(31,45,36,.15);padding:10px 14px;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}.stickybar .btn{padding:10px 16px;white-space:nowrap}body{padding-bottom:64px}}
+
+.pcheck{margin:6px 0 0;font-size:13.5px;min-height:0}
+.pcheck.on{padding:6px 10px;border-radius:6px}
+.pcheck.wait{background:#f1efe6;color:var(--soft)}
+.pcheck.ok{background:var(--sage);color:var(--g);font-weight:600}
+.avatar{flex:none;width:48px;height:48px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center}
 </style>
 </head>
 <body id="top">
@@ -562,11 +568,10 @@ footer a{color:inherit}
       <input type="hidden" name="code" id="hc">
       <label class="dm"><input type="checkbox" name="dm"> I'm responsible for this business's utility bills</label>
       <p class="ferr" role="alert"></p>
-      <div class="go"><button class="btn big">Get my report</button><span class="pricenote">£29.99 [VAT to confirm]. Full refund if you're not happy.</span></div>
-      <p class="cv-sub" id="heroEye">Optional extras at checkout: Contract Check £19.99, expert introduction £29.99. Order before noon on a business day for 3pm that day. If we can't find your premises in the public records, we'll tell you before you're charged.</p>
-      <p class="phnote">Martin to confirm: does £29.99 include VAT? And are you happy to promise "we'll tell you before you're charged"?</p>
+      <div class="go"><button class="btn big">Get my report</button><span class="pricenote">£29.99 including VAT. Full refund within 30 days.</span></div>
+      <p class="cv-sub" id="heroEye">Optional extras at checkout: Contract Check £19.99, expert introduction £29.99. Order before noon on a business day for 3pm that day. We check we can find your premises in the public records before you pay.</p>
     </form>
-    <div class="invite after" id="invNote" hidden><span class="hand" id="invFor">Your invitation</span><p class="invh"><b>We've covered it for you.</b></p><p>As we said in our message, we're testing this with a small number of businesses. Your report, the Contract Check and an expert introduction (£79.97 in all) are a gift from us, with nothing to pay.</p><p>If you'd like to return the favour, send us a recent bill for each utility. It lets your report use your real figures instead of estimates.</p></div>
+    <div class="invite after" id="invNote" hidden><span class="hand" id="invFor">Your invitation</span><p class="invh"><b>We've covered it for you.</b></p><p>As we said in our message, we're testing this with a small number of businesses. Your report, the Contract Check and an expert introduction are a gift from us, with nothing to pay.</p><p>If you'd like to return the favour, send us a recent bill for each utility. It lets your report use your real figures instead of estimates.</p></div>
   </div>
   <div class="tool-r scene" aria-hidden="true">
     <svg class="street" viewBox="0 0 520 360" fill="none" stroke="#2f4a35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -723,10 +728,10 @@ footer a{color:inherit}
   <h2>How we're paid</h2>
   <div>
     <p><b>The report:</b> £29.99. Optional extras: the Contract Check (£19.99) reads up to five of your contracts or bills, and the expert introduction (£29.99) connects you with a broker and sends your bills ahead.</p>
-    <p><b>Brokers:</b> we work with <span class="ph">[number]</span> brokers, chosen for <span class="ph">[how they are chosen]</span>. You don't pay a broker directly. If you switch through one, the supplier pays them a commission, which is usually built into the price you pay, and part of it comes to us. A typical commission is <span class="ph">[for example, Xp per kWh or £X a year]</span>. It varies by supplier and contract, and it must be shown in your contract before you sign.</p>
+    <p><b>Brokers:</b> we work with three brokers, each with its own staff and areas of expertise, and we'll suggest the one that suits your business. You don't pay a broker directly. If you switch through one, the supplier pays them a commission, which is usually built into the price you pay, and part of it comes to us. The amount varies by supplier and contract, and the broker must tell you what it is before you sign.</p>
     <p>We only pass your details to a broker if you ask us to.</p>
   </div>
-  <div class="who"><span class="ph">[Photo]</span><p><b><span class="ph">[Name]</span></b> runs Cut My Utility Bills. <span class="ph">[One line about them]</span> Email <a href="mailto:hello@cutmyutilitybills.com">hello@cutmyutilitybills.com</a> with any question before you order.</p></div>
+  <div class="who"><span class="avatar" aria-hidden="true">MP</span><p><b>Martin Pavion</b> runs Cut My Utility Bills. Email <a href="mailto:hello@cutmyutilitybills.com">hello@cutmyutilitybills.com</a> with any question before you order.</p></div>
 </div>
 
 <section id="fit" class="band">
@@ -738,8 +743,8 @@ footer a{color:inherit}
     <details><summary>What are the add-ons?</summary><p>When you order you can add a Contract Check (£19.99), where we read up to five of your contracts or bills for terms worth questioning, and an Expert introduction (£29.99), where we connect you with a broker suited to your business and send your bills ahead. Both are optional.</p></details>
     <details><summary>What happens to my bills?</summary><p>We use them for your report and, if you chose it, the Contract Check. If a broker or adviser could help your business, we'll ask you first and only share them if you agree. We keep your bills for one month and then destroy them.</p></details>
     <details><summary>How long does it take?</summary><p>Order before noon on a business day and your report arrives at 3pm that day. Order later and it arrives at 3pm the next business day.</p></details>
-    <details><summary>What if I'm not happy with it?</summary><p>Reply to your report email within <span class="ph">[number]</span> days and we'll refund you in full, no questions asked. We'd appreciate a line on what we could do better, but it's up to you.</p></details>
-    <details><summary>What if the records are wrong or missing, or I have more than one site?</summary><p>The report says clearly what it couldn't find, and works from what is there. <span class="ph">[Martin to confirm: what happens if there's no energy certificate, and whether each site gets its own report]</span></p></details>
+    <details><summary>What if I'm not happy with it?</summary><p>Reply to your report email within 30 days and we'll refund you in full, no questions asked. We'd appreciate a line on what we could do better, but it's up to you.</p></details>
+    <details><summary>What if you can't find my premises?</summary><p>We check the public records while you enter your details, before you pay. If we can't find enough about your premises to make the report worthwhile, we'll tell you, and you won't be charged. Anything the records don't cover is marked clearly in the report.</p></details>
     <details><summary>Is this advice?</summary><p>No. It's general information from public records, not financial, legal or tax advice. Check anything important with your supplier or an adviser before you act on it.</p></details>
     <details><summary>Why don't you name the brokers?</summary><p>Because the right one depends on your business. We work with several, each with their own expertise, and we'll suggest the one that suits you when you ask. If you go ahead with them, they pay us a commission.</p></details>
   </div>
@@ -767,7 +772,7 @@ footer a{color:inherit}
   </div>
 </section>
 
-<footer>Cut My Utility Bills is a trading name of Martin's Little Empire Ltd, registered in England and Wales, company number 11474773. Registered office: 5 Brayford Square, London E1 0SG. hello@cutmyutilitybills.com<br>The report is general information from public records, not financial, legal or tax advice. <a href="#" class="ph">Terms</a> · <a href="#" class="ph">Privacy</a></footer>
+<footer>Cut My Utility Bills is a trading name of Martin's Little Empire Ltd, registered in England and Wales, company number 11474773. Registered office: 5 Brayford Square, London E1 0SG. hello@cutmyutilitybills.com<br>The report is general information from public records, not financial, legal or tax advice. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></footer>
 <div class="stickybar" id="sticky" hidden><span id="stickyT">£29.99 · full refund if you're not happy</span><a class="btn" href="#order">Get my report</a></div>
 </div>
 
@@ -878,6 +883,15 @@ footer a{color:inherit}
     if(l.includes(words.join('')))return true;
     return words.some(w=>w.length>=4&&l.includes(w));
   }
+  const PC=/^[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][A-Z]{2}$/i;
+  // Premises check while they type. Test version: any full postcode is "found". The real one will look up the public records.
+  document.querySelectorAll('.checkform').forEach(f=>{if(!f.postcode)return;
+    const out=document.createElement('p');out.className='pcheck';out.setAttribute('aria-live','polite');f.postcode.closest('.hf-row').after(out);let t;
+    let last='';const run=()=>{const pc=f.postcode.value.trim(),biz=f.business.value.trim();if(pc+'|'+biz===last)return;last=pc+'|'+biz;clearTimeout(t);f.dataset.found='';
+      if(!PC.test(pc)||!biz){out.className='pcheck';out.textContent='';return}
+      out.className='pcheck on wait';out.textContent='Checking the public records for '+biz+' at '+pc.toUpperCase()+'…';
+      t=setTimeout(()=>{f.dataset.found='1';out.className='pcheck on ok';out.textContent='Found: we have enough public records for your report. (Test version: every full postcode is accepted.)'},TEST?50:900)};
+    f.postcode.addEventListener('input',run);f.business.addEventListener('input',run);f.postcode.addEventListener('blur',run);});
   function check(f){
     const errs=[],biz=f.business.value.trim(),email=f.email.value.trim().toLowerCase();
     f.querySelectorAll('input').forEach(i=>i.classList.remove('bad'));
@@ -885,7 +899,8 @@ footer a{color:inherit}
     const m=email.match(/^[^\s@]+@([a-z0-9-]+(\.[a-z0-9-]+)+)$/);
     if(!m){errs.push('Please enter your work email address.');f.email.classList.add('bad')}
     else if((FREE.includes(m[1])||/^(gmail|yahoo|hotmail|outlook|live|aol|icloud)\./.test(m[1]))&&!namesBusiness(email.split('@')[0],biz)){errs.push('Please use your company email address. A Gmail, Hotmail or similar address is only accepted if it includes your business name.');f.email.classList.add('bad')}
-    if(f.postcode&&!f.postcode.value.trim()){errs.push('Please enter the postcode of your premises.');f.postcode.classList.add('bad')}
+    if(f.postcode&&!PC.test(f.postcode.value.trim())){errs.push('Please enter the full postcode of your premises.');f.postcode.classList.add('bad')}
+    else if(f.postcode&&f.dataset.found!=='1'){errs.push('Please wait a moment while we check the public records for your premises.')}
     if(!f.dm.checked)errs.push('Please confirm you\'re responsible for the utility bills.');
     return errs;
   }
@@ -939,13 +954,13 @@ footer a{color:inherit}
     if(!/^[a-z' &]+$/i.test(w))return '';if(!/ /.test(w)&&(w.length<4||!/[aeiouy]/i.test(w)))return '';
     return w.split(' ').map(x=>/^(and|of|the|on|in|at)$/i.test(x)?x.toLowerCase():x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()).join(' ').replace(/^./,c=>c.toUpperCase())}
   const invName=inviteName(urlCode);
-  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);n.textContent=c?'Covered by your invitation. Nothing to pay.':'£29.99 [VAT to confirm]. Full refund if you\'re not happy.'})}
+  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);n.textContent=c?'Covered by your invitation. Nothing to pay.':'£29.99 including VAT. Full refund within 30 days.'})}
   if(urlCode){
     document.querySelectorAll('.checkform').forEach(f=>{f.code.value=urlCode.toUpperCase();if(invName&&!f.business.value)f.business.value=invName;f.querySelector('button.btn').textContent='Start my report'});
     $('heroEye').textContent='A business costs report, by invitation.';
     $('faqInv').hidden=false;document.querySelector('.kicker').hidden=true;$('invFor').textContent=invName?('For '+invName):'Your invitation';$('invNote').hidden=false;
     $('getH').textContent='Your invitation';{const pc=document.querySelector('.pricecard');pc.querySelector('.pc-price').textContent='Covered';pc.querySelector('p:not(.pc-price)').textContent='Your report, the Contract Check and an expert introduction are on us.';}
-    $('signP').textContent='Your invitation covers the report (£29.99), the Contract Check (£19.99) and an expert introduction (£29.99). There is nothing to pay.';
+    $('signP').textContent='Your invitation covers the report, the Contract Check and an expert introduction. There is nothing to pay.';
     document.title=(invName?invName+': ':'')+'your invitation · Cut My Utility Bills';
   }
   priceNote();
