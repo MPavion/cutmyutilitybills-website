@@ -645,7 +645,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
         <li><b>Your deadlines.</b> Changes to recycling, phone lines and meters, and which ones apply to you.</li>
         <li><b>Your questions.</b> What to ask your supplier or broker, so you can compare offers fairly.</li>
       </ul>
-    <div class="invite after" id="invNote" hidden><span class="hand" id="invFor">Your invitation</span><p class="invh"><b>What you get, and what we get.</b></p><ul class="deal"><li>Your report is free and comes by email. No card details.</li><li>No sales calls, and no obligation to buy anything.</li><li>We only pass your details to a broker if you ask us to.</li><li>If you then take out a contract through that broker, the supplier pays the broker a commission. Our share comes out of the broker's commission. You do not pay a penny more because we introduced you. The broker must tell you their commission before you agree the contract.</li></ul><p>Your invitation also covers the Contract Check (£19.99) and a broker introduction (£29.99), £79.97 in all. Please send us a recent bill for each utility. Then your report can use your real costs.</p></div>
+    
     <a class="hr-mini" href="report/page-1.webp" data-lb="lastbank">
       <span class="hr-fan"><img src="report/page-2.webp" alt=""><img src="report/page-1.webp" alt=""></span>
       <span class="hr-txt"><b>Read a sample report before you pay</b>A bar and restaurant: 9 pages, 21 sources, name hidden.<em>Open it</em></span>
@@ -740,7 +740,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 <section id="fit" class="band">
   <div class="sec-h"><div><h2>Your questions, answered before you pay</h2></div></div>
   <div class="faq">
-    <details id="faqInv" hidden><summary>Is it really free with my invitation?</summary><p>Yes. If you came from the link in our message, the report, the Contract Check and the broker introduction are all covered. We don't ask for card details, and nothing is charged later.</p></details>
+    
     <details><summary>What can't the report tell me?</summary><p>Without your bill it can't confirm your contract, your prices or your exact saving. If you send us a bill later, we will replace the estimates with your real costs.</p></details>
     <details><summary>Who is it for?</summary><p>Owners and managers of UK businesses that pay their own utility bills, whether they own or rent their premises. It is not for homes.</p></details>
     <details><summary>Will a broker contact me?</summary><p>Only if you ask for an introduction. We never pass your details on otherwise, and we don't make sales calls ourselves.</p></details>
@@ -792,14 +792,14 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
       <label class="item"><input type="checkbox" id="iCC"><span><b>Contract Check</b><small>Up to five contracts or bills read for automatic renewals, price rises, exit terms and new charges</small></span><em>£19.99</em></label>
       <label class="item"><input type="checkbox" id="iVIP"><span><b>Broker introduction</b><small>One of our brokers, matched to your type of business, gets your bills first</small></span><em>£29.99</em></label>
     </div>
-        <div class="codeline" id="pCodeLine"><span>Invitation applied<b id="pCodeName" hidden></b></span><span id="pDisc"></span></div>
+        <div class="codeline" id="pCodeLine"><span>Coupon code applied<b id="pCodeName" hidden></b></span><span id="pDisc"></span></div>
     <div class="line"><span>Total</span><span id="pTotal">£29.99</span></div>
     <p class="small" style="margin:0 0 12px">Not happy with your report? Full refund, no questions asked.</p>
     <div class="cardph" id="pCard">Card payment goes here.<br>Test version: no money is taken.</div>
     <button class="btn" id="payGo" type="button" style="width:100%;justify-content:center">Pay £29.99 and get my report</button>
     
-    <div class="codes" id="pCodes"><input id="pCode" class="codein" placeholder="Invitation reference" autocomplete="off"><button class="btn" id="pApply" type="button">Apply</button></div>
-    <p class="foot"><button class="cancel" id="pCancel" type="button">Go back</button><span id="pAlt"><a href="#" id="pShow">I have an invitation</a></span></p>
+    <div class="codes" id="pCodes"><input id="pCode" class="codein" placeholder="Coupon code" autocomplete="off"><button class="btn" id="pApply" type="button">Apply</button></div>
+    <p class="foot"><button class="cancel" id="pCancel" type="button">Go back</button><span id="pAlt"><a href="#" id="pShow">Have a coupon code?</a></span></p>
   </div>
 </div>
 <div class="build" id="build" role="dialog" aria-modal="true" aria-labelledby="bTitle">
@@ -941,7 +941,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     const sub=2999+($('iCC').checked?1999:0)+($('iVIP').checked?2999:0),disc=pCode?sub:0,total=sub-disc;
     $('pCodeLine').classList.toggle('on',!!pCode);$('pCodeName').textContent=pCode;$('pDisc').textContent='−'+gbp(disc);
     $('pTotal').textContent=gbp(total);$('pCard').classList.toggle('off',total===0);$('pAlt').style.display=pCode?'none':'';
-    $('payGo').textContent=total?('Pay '+gbp(total)+' and get my report'):'Claim my free report';
+    $('payGo').textContent=total?('Pay '+gbp(total)+' and get my report'):'Order my report (nothing to pay)';
     return {sub,total};
   }
   function setCode(c){pCode=c;if(c){$('iCC').checked=true;$('iVIP').checked=true}$('pCodes').classList.remove('on');recalc()}
@@ -954,7 +954,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
       if($('iCC').checked)inc.push('Contract Check: up to five contracts or bills checked');
       if($('iVIP').checked)inc.push('Broker introduction, with your bills sent ahead');
       $('pay').classList.remove('on');
-      start(biz,email,pCode?'invitation applied, nothing to pay':(gbp(t.total)+' paid (test, no money taken)'),inc);
+      start(biz,email,pCode?'coupon code applied, nothing to pay':(gbp(t.total)+' paid (test, no money taken)'),inc);
     };
   }
   ['iCC','iVIP'].forEach(id=>$(id).addEventListener('change',recalc));
@@ -970,21 +970,15 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 
   // Mobile price bar: shows once the top form is off screen.
   {const st=$('sticky'),fm=$('order');const fin=document.getElementById('start');const upd=()=>{st.hidden=fm.getBoundingClientRect().bottom>0||fin.getBoundingClientRect().top<innerHeight};addEventListener('scroll',upd,{passive:true});upd();
-   if(urlCode)$('stickyT').innerHTML='<s>£29.99</s> £0 with your invitation';}
+   }
   // If the value reads like a business name (words, no digits), greet them by it.
   function inviteName(v){if(!v||/\d/.test(v))return '';const w=v.replace(/[-_+.]+/g,' ').replace(/%27|’/g,"'").replace(/\s+/g,' ').trim();
     if(!/^[a-z' &]+$/i.test(w))return '';if(!/ /.test(w)&&(w.length<4||!/[aeiouy]/i.test(w)))return '';
     return w.split(' ').map(x=>/^(and|of|the|on|in|at)$/i.test(x)?x.toLowerCase():x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()).join(' ').replace(/^./,c=>c.toUpperCase())}
   const invName=inviteName(urlCode);
-  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);if(c){n.innerHTML='<s>£29.99</s> <b>£0</b> with your invitation · No card details · No sales calls'}else{n.textContent='£29.99 including VAT · Full refund within 30 days · No sales calls · No broker unless you ask'}})}
+  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);if(c){n.innerHTML='<s>£29.99</s> <b>£0</b> with your coupon code · No card details · No sales calls'}else{n.textContent='£29.99 including VAT · Full refund within 30 days · No sales calls · No broker unless you ask'}})}
   if(urlCode){
-    document.querySelectorAll('.checkform').forEach(f=>{f.code.value=urlCode.toUpperCase();if(invName&&!f.business.value)f.business.value=invName;f.querySelector('button.btn').textContent='Claim my free report'});
-    $('heroEye').textContent='Your invitation is already applied. We check we can find your premises before your report starts.';
-    document.querySelector('h1').innerHTML='Are you paying a utility price you never agreed to?';document.querySelector('.lede8').innerHTML='Your <s>£29.99</s> report is free with your invitation. We check the public records for your premises: what similar businesses spend, whether the wrong VAT rate or a default price could apply to you, and the deadlines coming your way. No card. No sales calls. No broker unless you ask.';{const fq=document.querySelector('#fit h2');if(fq)fq.textContent='Your questions, answered before you claim';}document.querySelectorAll('a.btn[href="#order"],a.btn[href="#top"]').forEach(a=>a.textContent='Claim my free report');
-    $('faqInv').hidden=false;var kk=document.querySelector('.tool-l .kicker');if(kk)kk.hidden=true;$('invFor').textContent=invName?('For '+invName):'Your invitation';$('invNote').hidden=false;
-    $('getH').textContent='Your invitation';{const pc=document.querySelector('.pricecard');pc.querySelector('.pc-price').innerHTML='<s>£29.99</s> £0';pc.querySelector('p:not(.pc-price)').textContent='Your report, the Contract Check and a broker introduction are on us.';}
-    $('signP').textContent='Your invitation covers the report (£29.99), the Contract Check (£19.99) and a broker introduction (£29.99). There is nothing to pay.';
-    document.title=(invName?invName+': ':'')+'your invitation · Cut My Utility Bills';
+    document.querySelectorAll('.checkform').forEach(f=>{f.code.value=urlCode.toUpperCase();if(invName&&!f.business.value)f.business.value=invName});
   }
   priceNote();
   // Six more example reports (names and addresses removed). ?sector=hotel etc. opens one.
@@ -1017,7 +1011,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
   $('bAgain').addEventListener('click',()=>{close();setTimeout(()=>{const f=document.querySelector('.heroform');window.scrollTo({top:0,behavior:'smooth'});f.business.focus()},350)});
   $('bSee').addEventListener('click',()=>close());
   document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('pay').classList.contains('on'))$('pay').classList.remove('on');else if($('build').classList.contains('on'))close()});
-  if(/[?&]demo/.test(location.search))start('The Crown Hotel','owner@thecrownhotel.co.uk','invitation applied, nothing to pay',['Business costs report','Contract Check','Broker introduction']);
+  if(/[?&]demo/.test(location.search))start('The Crown Hotel','owner@thecrownhotel.co.uk','coupon code applied, nothing to pay',['Business costs report','Contract Check','Broker introduction']);
 })();
 </script>
 <script>{const d=new Date();const el=document.getElementById("cvDate");if(el)el.textContent="Prepared "+d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}</script>
