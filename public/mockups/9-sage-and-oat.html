@@ -514,29 +514,57 @@ header.bar .btn:hover{background:#d4962a}
 .dl-foot{margin:18px 0 0;font-weight:600;color:var(--g)}
 @media(max-width:980px){.trustlist{grid-template-columns:repeat(2,minmax(0,1fr))}.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.trustlist,.qgrid,.dl{grid-template-columns:minmax(0,1fr)}.dl li+li{padding-left:0;border-left:0;border-top:1px solid var(--sage2);margin-top:14px}}
+
+/* ---- review fixes 13 Dec ---- */
+.ph{background:#fff3c4;border:1px dashed #c98a12;border-radius:4px;padding:0 4px;color:#6b4a00;font-weight:600}
+.phnote{margin:10px 0 0;font-size:13px;background:#fff3c4;border:1px dashed #c98a12;border-radius:6px;padding:6px 10px;color:#6b4a00}
+.getlist{margin:6px 0 12px;padding:0;list-style:none}
+.getlist li{position:relative;padding:3px 0 3px 26px;font-size:16px;color:var(--ink)}
+.getlist li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%232f4a35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cant{font-size:14.5px;color:var(--soft);border-left:3px solid var(--gold);padding:4px 0 4px 12px;margin:0 0 16px}
+.hf-row.one{grid-template-columns:minmax(0,1fr)!important;margin-top:12px}
+.rc-img{display:block;position:relative;color:inherit;text-decoration:none}
+.rc-img .zoom{position:absolute;right:8px;bottom:8px;background:var(--g);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px}
+.disclose .who{display:flex;gap:14px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+.disclose .who p{margin:0}
+.disclose .who{grid-column:1/-1;flex-wrap:wrap}.disclose .who p{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.disclose>*{min-width:0}
+@media(max-width:980px){.disclose{grid-template-columns:minmax(0,1fr)!important}}
+footer a{color:inherit}
+.stickybar{display:none}
+@media(max-width:600px){.stickybar:not([hidden]){display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;box-shadow:0 -6px 20px rgba(31,45,36,.15);padding:10px 14px;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}.stickybar .btn{padding:10px 16px;white-space:nowrap}body{padding-bottom:64px}}
 </style>
 </head>
 <body id="top">
 <div class="wrap">
 <header class="bar"><div class="logo">Cut My Utility Bills</div>
-<nav><a href="#read">Inside a report</a><a href="#examples">Examples</a><a href="#checked">What you'll find out</a><a href="#smallprint">The small print</a><a href="#fit">Questions</a></nav>
-<a class="btn" href="#start">Get my report</a></header>
+<nav><a href="#example">Example</a><a href="#checked">What you'll find out</a><a href="#how">How it works</a><a href="#read">Inside a report</a><a href="#paid">How we're paid</a><a href="#fit">Questions</a></nav>
+<a class="btn" href="#order">Get my report</a></header>
 
 <section class="tool band">
   <div class="tool-l">
     <p class="kicker">Before you speak to any expert about your bills, read this.</p>
-    <h1>Paying too much for business energy? We'll check, and sort it for you.</h1>
-    <p class="lede8">Tell us your business. By 3pm you'll have a report on what a business like yours usually pays and what to check. If you want help switching, the brokers we work with do it at no cost to you.</p>
-    <form class="checkform heroform simple" novalidate>
+    <h1>Paying too much for business energy? Find out for £29.99.</h1>
+    <p class="lede8">A report on your premises, built from public records and sent by 3pm. You get:</p>
+    <ul class="getlist">
+      <li>What a business like yours usually spends on energy a year, with the sums shown</li>
+      <li>Your building's energy rating, and the fixes its survey lists</li>
+      <li>Whether you should be paying 5% VAT instead of 20%</li>
+      <li>Deadlines that apply to you: waste, phone lines and meters</li>
+      <li>The questions to ask before you renew</li>
+    </ul>
+    <p class="cant"><b>What it can't do without your bill:</b> confirm your contract, your prices or your exact saving. Send a bill later and we'll swap the estimates for your real figures.</p>
+    <form class="checkform heroform simple" id="order" novalidate>
       <div class="hf-row">
         <div><label for="hb">Business name</label><input id="hb" name="business" autocomplete="organization" placeholder="e.g. The Crown"></div>
-        <div><label for="he">Work email</label><input id="he" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div>
+        <div><label for="hp">Postcode of the premises</label><input id="hp" name="postcode" autocomplete="postal-code" placeholder="e.g. WF8 1LQ"></div>
       </div>
+      <div class="hf-row one"><div><label for="he">Work email</label><input id="he" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div></div>
       <input type="hidden" name="code" id="hc">
       <label class="dm"><input type="checkbox" name="dm"> I'm responsible for this business's utility bills</label>
       <p class="ferr" role="alert"></p>
-      <div class="go"><button class="btn big">Get my report</button><span class="pricenote">£29.99, paid by card. Add-ons are optional.</span></div>
-      <p class="cv-sub" id="heroEye">By email at 3pm if you order before noon. No sales calls. Full refund if you're not happy.</p>
+      <div class="go"><button class="btn big">Get my report</button><span class="pricenote">£29.99 [VAT to confirm]. Full refund if you're not happy.</span></div>
+      <p class="cv-sub" id="heroEye">Optional extras at checkout: Contract Check £19.99, expert introduction £29.99. Order before noon on a business day for 3pm that day. If we can't find your premises in the public records, we'll tell you before you're charged.</p>
+      <p class="phnote">Martin to confirm: does £29.99 include VAT? And are you happy to promise "we'll tell you before you're charged"?</p>
     </form>
     <div class="invite after" id="invNote" hidden><span class="hand" id="invFor">Your invitation</span><p class="invh"><b>We've covered it for you.</b></p><p>As we said in our message, we're testing this with a small number of businesses. Your report, the Contract Check and an expert introduction (£79.97 in all) are a gift from us, with nothing to pay.</p><p>If you'd like to return the favour, send us a recent bill for each utility. It lets your report use your real figures instead of estimates.</p></div>
   </div>
@@ -584,52 +612,19 @@ header.bar .btn:hover{background:#d4962a}
   <ul class="trustlist">
     <li><b>Full refund</b>if you're not happy, no questions asked</li>
     <li><b>No sales calls</b>everything comes by email</li>
-    <li><b>Every fact sourced</b>and labelled checked, estimate or question</li>
+    <li><b>Sources listed</b>every point labelled checked, estimate or question</li>
     <li><b>We tell you how we're paid</b><a href="#paid">see how</a></li>
     <li><b>A real UK company</b>Martin's Little Empire Ltd, no. 11474773</li>
   </ul>
 </section>
 
-<section class="stepsband band" id="how">
-  <ol class="stepcards">
-    <li><b>1</b><h3>Tell us the business</h3><p>Its name and your work email. That's all we need to start.</p></li>
-    <li><b>2</b><h3>We build your report</h3><p>From public records for your premises, company and trade.</p></li>
-    <li><b>3</b><h3>Read it, then decide</h3><p>It arrives by 3pm if you order before noon. Want it sorted? We pass it to a broker who does the switching.</p></li>
-    <li class="pricecard"><span class="pc-tag" id="getH">The report</span><p class="pc-price">£29.99</p><p>Only the report is paid for. The brokers charge you nothing to switch: the supplier pays them, and we show you how much.</p><a class="btn" href="#top">Get my report</a></li>
-  </ol>
-</section>
-
-<section id="checked" class="band">
-  <div class="sec-h"><div class="num">What you'll find out</div><div><h2>Six questions every owner has, answered for your building</h2><p>Each answer below is a real line from one of our example reports.</p></div></div>
-  <div class="qgrid">
-    <article class="qcard"><h3>Is my bill about right for a business like mine?</h3><p>You get a typical yearly cost for your size and trade, with the sums shown, to hold your bill against.</p><p class="proof"><i class="lab e">ESTIMATE</i> A 16th-century hotel in Whitby: about £31,000 a year before VAT.</p><a class="seeit" href="#examples" data-ex="hotel">See the hotel report</a></article>
-    <article class="qcard hl"><h3>Am I paying more than I should?</h3><p>We look for the costs that slip through: default prices nobody chose, and the wrong VAT rate.</p><p class="proof"><i class="lab c">CHECKED</i> A nursing home in Southport should pay 5% VAT, not 20%, and no extra energy tax. About £3,450 a year is at stake.</p><a class="seeit" href="#examples" data-ex="care">See the nursing home report</a></article>
-    <article class="qcard"><h3>Is anything about to catch me out?</h3><p>Rule changes and deadlines that apply to your business, and the date each one starts.</p><p class="proof"><i class="lab c">CHECKED</i> A butcher's in Ludlow has 19 staff on its accounts, so the new recycling rules may already apply.</p><a class="seeit" href="#examples" data-ex="butcher">See the butcher's report</a></article>
-    <article class="qcard"><h3>When should I renew?</h3><p>When you agree a price can matter as much as who you agree it with.</p><p class="proof"><i class="lab c">CHECKED</i> Prices for this winter are trading well above prices for later in 2027. Some suppliers let you renew up to 18 months early.</p><a class="seeit" href="#examples" data-ex="restaurant">See the restaurant report</a></article>
-    <article class="qcard"><h3>Is there anything cheap I can fix?</h3><p>The changes the official survey of your building recommends, and how quickly each pays back.</p><p class="proof"><i class="lab c">CHECKED</i> The Whitby hotel's survey lists seven changes that may pay for themselves within three years.</p><a class="seeit" href="#examples" data-ex="hotel">See the hotel report</a></article>
-    <article class="qcard ask"><h3>What should I ask before I sign anything?</h3><p>Every report ends with your questions in one place. Take them to any supplier or broker, and nobody can talk you into the wrong deal.</p><ul class="asklist"><li>Am I on a fixed contract, a rolling one, or a default price? When does it end?</li><li>What VAT rate do my bills show?</li><li>Are my card machines or alarms still on an old phone line?</li></ul></article>
-  </div>
-  <p class="tiles-foot">Add a Contract Check or an expert introduction when you order, if you want them.</p>
-</section>
-
-<section class="deadlines band" aria-labelledby="dlH">
-  <div class="dl-in">
-    <h2 id="dlH">Dates that affect most businesses</h2>
-    <ol class="dl">
-      <li><time>End of January 2027</time><b>Old phone lines switched off</b>Card machines, alarms and lift phones on an old line may stop working. Most customers are expected to have moved by then.</li>
-      <li><time>31 March 2027</time><b>Recycling rules for every workplace</b>Waste must be sorted into dry recycling, food waste and general waste. Firms with 10 or more full-time staff should already be doing it.</li>
-      <li><time>During 2027</time><b>Older electricity meters replaced</b>All meters are moving to readings every half hour. Meters that can't send them will need replacing.</li>
-    </ol>
-    <p class="dl-foot">Your report says which of these apply to you.</p>
-  </div>
-</section>
-
-<section class="band glanceband">
+<section class="band glanceband" id="example">
   <div class="gb-in">
     <div class="gb-txt">
       <h2>What a report tells you</h2>
       <p>Every point is labelled, so you can see what's checked, what's an estimate and what only your bill can answer. Here are three lines from a real one.</p>
       <ul class="legend"><li><i class="lab c">CHECKED</i> from a public record</li><li><i class="lab e">ESTIMATE</i> the sum is shown</li><li><i class="lab q">QUESTION</i> only your bill can answer</li></ul>
+      <p><a class="btn line" href="#examples">See six full example reports</a></p>
     </div>
     <div class="glance" aria-labelledby="glH">
       <p class="gl-from">From a real report for a bar and restaurant. We've hidden their name.</p>
@@ -652,13 +647,47 @@ header.bar .btn:hover{background:#d4962a}
   </div>
 </section>
 
+<section id="checked" class="band">
+  <div class="sec-h"><div class="num">What you'll find out</div><div><h2>Six questions every owner has, answered for your building</h2><p>Each answer below is a real line from one of our example reports.</p></div></div>
+  <div class="qgrid">
+    <article class="qcard"><h3>Is my bill about right for a business like mine?</h3><p>You get a typical yearly cost for your size and trade, with the sums shown, to hold your bill against.</p><p class="proof"><i class="lab e">ESTIMATE</i> A 16th-century hotel in Whitby: about £31,000 a year before VAT.</p><a class="seeit" href="#examples" data-ex="hotel">See the hotel report</a></article>
+    <article class="qcard hl"><h3>Am I paying more than I should?</h3><p>We look for the costs that slip through: default prices nobody chose, and the wrong VAT rate.</p><p class="proof"><i class="lab c">CHECKED</i> Nursing homes can qualify for 5% VAT instead of 20%, and no extra energy tax.<br><i class="lab e">ESTIMATE</i> For a nursing home in Southport, about £3,450 a year is at stake.</p><a class="seeit" href="#examples" data-ex="care">See the nursing home report</a></article>
+    <article class="qcard"><h3>Is anything about to catch me out?</h3><p>Rule changes and deadlines that apply to your business, and the date each one starts.</p><p class="proof"><i class="lab c">CHECKED</i> A butcher's in Ludlow has 19 staff on its accounts, so the new recycling rules may already apply.</p><a class="seeit" href="#examples" data-ex="butcher">See the butcher's report</a></article>
+    <article class="qcard"><h3>When should I renew?</h3><p>When you agree a price can matter as much as who you agree it with.</p><p class="proof"><i class="lab c">CHECKED</i> Prices for this winter are trading well above prices for later in 2027. Some suppliers let you renew up to 18 months early.</p><a class="seeit" href="#examples" data-ex="restaurant">See the restaurant report</a></article>
+    <article class="qcard"><h3>Is there anything cheap I can fix?</h3><p>The changes the official survey of your building recommends, and how quickly each pays back.</p><p class="proof"><i class="lab c">CHECKED</i> The Whitby hotel's survey lists seven changes that may pay for themselves within three years.</p><a class="seeit" href="#examples" data-ex="hotel">See the hotel report</a></article>
+    <article class="qcard ask"><h3>What should I ask before I sign anything?</h3><p>Every report ends with your questions in one place. Take them to any supplier or broker, so you can compare offers on your terms.</p><ul class="asklist"><li>Am I on a fixed contract, a rolling one, or a default price? When does it end?</li><li>What VAT rate do my bills show?</li><li>Are my card machines or alarms still on an old phone line?</li></ul></article>
+  </div>
+  <p class="tiles-foot">Add a Contract Check or an expert introduction when you order, if you want them.</p>
+</section>
+
+<section class="stepsband band" id="how">
+  <ol class="stepcards">
+    <li><b>1</b><h3>Tell us the business</h3><p>Its name and your work email. That's all we need to start.</p></li>
+    <li><b>2</b><h3>We build your report</h3><p>From public records for your premises, company and trade.</p></li>
+    <li><b>3</b><h3>Read it, then decide</h3><p>Keep it for your next renewal. Or, if you want it sorted, we pass it to a broker who does the switching.</p></li>
+    <li class="pricecard"><span class="pc-tag" id="getH">The report</span><p class="pc-price">£29.99</p><p>Only the report is paid for. You don't pay a broker directly. If you switch, the supplier pays them a commission, which is usually built into your price and must be shown in your contract.</p><a class="btn" href="#top">Get my report</a></li>
+  </ol>
+</section>
+
+<section class="deadlines band" aria-labelledby="dlH">
+  <div class="dl-in">
+    <h2 id="dlH">Dates that affect most businesses</h2>
+    <ol class="dl">
+      <li><time>January 2027 · UK</time><b>Old phone lines switched off</b>Card machines, alarms and lift phones on an old line may stop working. The government says every landline should be moved by then.</li>
+      <li><time>31 March 2027 · England</time><b>Recycling rules for every workplace</b>Waste must be sorted into dry recycling, food waste and general waste. Firms with 10 or more full-time staff should already be doing it. Wales has had its own rules since April 2024; Scotland and Northern Ireland have theirs.</li>
+      <li><time>7 May 2027 · Great Britain</time><b>Electricity meters move to half-hourly readings</b>Suppliers must have moved every meter by then. Older meters that can't send readings will need replacing.</li>
+    </ol>
+    <p class="dl-foot">Your report says which of these apply to you.</p>
+  </div>
+</section>
+
 <section id="read" class="band">
   <div class="sec-h"><div class="num">Inside a report</div><div><h2>Written for one business, not a template</h2><p>This one was for a bar and restaurant: 9 pages, 21 sources.</p></div></div>
   <div class="cards4">
-    <figure class="rc"><figcaption><i class="lab c">CHECKED</i> Their building's energy rating, explained</figcaption><div class="rc-img"><img src="report/crop-epc.webp" alt="The report's section on the building's energy rating" loading="lazy"></div></figure>
-    <figure class="rc"><figcaption><i class="lab e">ESTIMATE</i> A yearly cost, with the sums shown</figcaption><div class="rc-img"><img src="report/crop-benchmark.webp" alt="The report's working for the yearly cost estimate" loading="lazy"></div></figure>
-    <figure class="rc"><figcaption><i class="lab q">QUESTION</i> The questions to ask about your deal</figcaption><div class="rc-img"><img src="report/crop-deemed.webp" alt="The report's section on what happens without a contract" loading="lazy"></div></figure>
-    <figure class="rc"><figcaption><i class="lab c">CHECKED</i> Waste, water and phone lines too</figcaption><div class="rc-img"><img src="report/crop-waste.webp" alt="The report's section on waste and recycling rules" loading="lazy"></div></figure>
+    <figure class="rc"><figcaption><i class="lab c">CHECKED</i> Their building's energy rating, explained</figcaption><a class="rc-img" href="report/crop-epc.webp" target="_blank" rel="noopener"><img src="report/crop-epc.webp" alt="The report's section on the building's energy rating" loading="lazy"><span class="zoom">Open full size</span></a></figure>
+    <figure class="rc"><figcaption><i class="lab e">ESTIMATE</i> A yearly cost, with the sums shown</figcaption><a class="rc-img" href="report/crop-benchmark.webp" target="_blank" rel="noopener"><img src="report/crop-benchmark.webp" alt="The report's working for the yearly cost estimate" loading="lazy"><span class="zoom">Open full size</span></a></figure>
+    <figure class="rc"><figcaption><i class="lab q">QUESTION</i> The questions to ask about your deal</figcaption><a class="rc-img" href="report/crop-deemed.webp" target="_blank" rel="noopener"><img src="report/crop-deemed.webp" alt="The report's section on what happens without a contract" loading="lazy"><span class="zoom">Open full size</span></a></figure>
+    <figure class="rc"><figcaption><i class="lab c">CHECKED</i> Waste, water and phone lines too</figcaption><a class="rc-img" href="report/crop-waste.webp" target="_blank" rel="noopener"><img src="report/crop-waste.webp" alt="The report's section on waste and recycling rules" loading="lazy"><span class="zoom">Open full size</span></a></figure>
   </div>
 
   <div class="examples" id="examples">
@@ -672,7 +701,7 @@ header.bar .btn:hover{background:#d4962a}
         <dl>
           <dt><i class="lab c">CHECKED</i> Energy rating</dt><dd id="exRate"></dd>
           <dt><i class="lab e">ESTIMATE</i> Typical energy cost</dt><dd id="exEst"></dd>
-          <dt><i class="lab c">FOUND</i> Worth knowing</dt><dd id="exPoint"></dd>
+          <dt>Worth knowing</dt><dd id="exPoint"></dd>
         </dl>
         <p class="small">Estimates use typical figures for similar buildings and average prices. They are not the business's real bills, which we haven't seen.</p>
         <a class="btn line" id="exPdf" target="_blank" rel="noopener">Read the whole report (PDF)</a>
@@ -690,6 +719,16 @@ header.bar .btn:hover{background:#d4962a}
   </div>
 </section>
 
+<div class="disclose" id="paid">
+  <h2>How we're paid</h2>
+  <div>
+    <p><b>The report:</b> £29.99. Optional extras: the Contract Check (£19.99) reads up to five of your contracts or bills, and the expert introduction (£29.99) connects you with a broker and sends your bills ahead.</p>
+    <p><b>Brokers:</b> we work with <span class="ph">[number]</span> brokers, chosen for <span class="ph">[how they are chosen]</span>. You don't pay a broker directly. If you switch through one, the supplier pays them a commission, which is usually built into the price you pay, and part of it comes to us. A typical commission is <span class="ph">[for example, Xp per kWh or £X a year]</span>. It varies by supplier and contract, and it must be shown in your contract before you sign.</p>
+    <p>We only pass your details to a broker if you ask us to.</p>
+  </div>
+  <div class="who"><span class="ph">[Photo]</span><p><b><span class="ph">[Name]</span></b> runs Cut My Utility Bills. <span class="ph">[One line about them]</span> Email <a href="mailto:hello@cutmyutilitybills.com">hello@cutmyutilitybills.com</a> with any question before you order.</p></div>
+</div>
+
 <section id="fit" class="band">
   <div class="sec-h"><div><h2>Questions</h2></div></div>
   <div class="faq">
@@ -699,7 +738,9 @@ header.bar .btn:hover{background:#d4962a}
     <details><summary>What are the add-ons?</summary><p>When you order you can add a Contract Check (£19.99), where we read up to five of your contracts or bills for terms worth questioning, and an Expert introduction (£29.99), where we connect you with a broker suited to your business and send your bills ahead. Both are optional.</p></details>
     <details><summary>What happens to my bills?</summary><p>We use them for your report and, if you chose it, the Contract Check. If a broker or adviser could help your business, we'll ask you first and only share them if you agree. We keep your bills for one month and then destroy them.</p></details>
     <details><summary>How long does it take?</summary><p>Order before noon on a business day and your report arrives at 3pm that day. Order later and it arrives at 3pm the next business day.</p></details>
-    <details><summary>What if I'm not happy with it?</summary><p>We'll refund you in full, no questions asked. We'd appreciate a line on what we could do better, so we can keep improving, but it's up to you.</p></details>
+    <details><summary>What if I'm not happy with it?</summary><p>Reply to your report email within <span class="ph">[number]</span> days and we'll refund you in full, no questions asked. We'd appreciate a line on what we could do better, but it's up to you.</p></details>
+    <details><summary>What if the records are wrong or missing, or I have more than one site?</summary><p>The report says clearly what it couldn't find, and works from what is there. <span class="ph">[Martin to confirm: what happens if there's no energy certificate, and whether each site gets its own report]</span></p></details>
+    <details><summary>Is this advice?</summary><p>No. It's general information from public records, not financial, legal or tax advice. Check anything important with your supplier or an adviser before you act on it.</p></details>
     <details><summary>Why don't you name the brokers?</summary><p>Because the right one depends on your business. We work with several, each with their own expertise, and we'll suggest the one that suits you when you ask. If you go ahead with them, they pay us a commission.</p></details>
   </div>
 </section>
@@ -709,13 +750,14 @@ header.bar .btn:hover{background:#d4962a}
     <div>
       <h2>Read it before you renew</h2>
       <p id="signP">£29.99. Order before noon, read it by 3pm.</p>
-      <p class="small">By email. We don't make sales calls, and there's no obligation to use any broker afterwards.</p>
+      <p class="small">No obligation to use any broker afterwards.</p>
     </div>
     <form class="checkform" novalidate>
       <div class="hf-row">
         <div><label for="bb">Business name</label><input id="bb" name="business" autocomplete="organization"></div>
-        <div><label for="be">Work email</label><input id="be" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div>
+        <div><label for="bp">Postcode of the premises</label><input id="bp" name="postcode" autocomplete="postal-code"></div>
       </div>
+      <div class="hf-row one"><div><label for="be">Work email</label><input id="be" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div></div>
       <input type="hidden" name="code" id="bc">
       <label class="dm"><input type="checkbox" name="dm"> I'm the owner, director or manager responsible for this business's utility bills</label>
       <p class="ferr" role="alert"></p>
@@ -725,12 +767,8 @@ header.bar .btn:hover{background:#d4962a}
   </div>
 </section>
 
-<div class="disclose" id="paid">
-  <h2>How we're paid</h2>
-  <div><p>The report costs £29.99. The Contract Check is £19.99 and the expert introduction is £29.99. We also work with a number of brokers, each with their own expertise. If you'd like help moving things forward, we'll connect you with the one that suits your business. If you go ahead with a broker, they pay us a commission, whether or not you paid for the expert introduction.</p>
-  <p>We only pass your details to a broker if you ask us to.</p></div>
-</div>
-<footer>Cut My Utility Bills is a trading name of Martin's Little Empire Ltd, registered in England and Wales, company number 11474773. Registered office: 5 Brayford Square, London E1 0SG. hello@cutmyutilitybills.com</footer>
+<footer>Cut My Utility Bills is a trading name of Martin's Little Empire Ltd, registered in England and Wales, company number 11474773. Registered office: 5 Brayford Square, London E1 0SG. hello@cutmyutilitybills.com<br>The report is general information from public records, not financial, legal or tax advice. <a href="#" class="ph">Terms</a> · <a href="#" class="ph">Privacy</a></footer>
+<div class="stickybar" id="sticky" hidden><span id="stickyT">£29.99 · full refund if you're not happy</span><a class="btn" href="#order">Get my report</a></div>
 </div>
 
 
@@ -847,6 +885,7 @@ header.bar .btn:hover{background:#d4962a}
     const m=email.match(/^[^\s@]+@([a-z0-9-]+(\.[a-z0-9-]+)+)$/);
     if(!m){errs.push('Please enter your work email address.');f.email.classList.add('bad')}
     else if((FREE.includes(m[1])||/^(gmail|yahoo|hotmail|outlook|live|aol|icloud)\./.test(m[1]))&&!namesBusiness(email.split('@')[0],biz)){errs.push('Please use your company email address. A Gmail, Hotmail or similar address is only accepted if it includes your business name.');f.email.classList.add('bad')}
+    if(f.postcode&&!f.postcode.value.trim()){errs.push('Please enter the postcode of your premises.');f.postcode.classList.add('bad')}
     if(!f.dm.checked)errs.push('Please confirm you\'re responsible for the utility bills.');
     return errs;
   }
@@ -891,17 +930,21 @@ header.bar .btn:hover{background:#d4962a}
   // Invited version: ?invite=joes-bakery (or the older ?code=ABC123), e.g. from a cold email or LinkedIn.
   // Test version: any value is accepted. The live version should check invites in Martin's Leads.
   const qs=new URLSearchParams(location.search),urlCode=(qs.get('invite')||qs.get('code')||'').trim();
+
+  // Mobile price bar: shows once the top form is off screen.
+  {const st=$('sticky'),fm=$('order');const fin=document.getElementById('start');const upd=()=>{st.hidden=fm.getBoundingClientRect().bottom>0||fin.getBoundingClientRect().top<innerHeight};addEventListener('scroll',upd,{passive:true});upd();
+   if(urlCode)$('stickyT').textContent='Covered by your invitation';}
   // If the value reads like a business name (words, no digits), greet them by it.
   function inviteName(v){if(!v||/\d/.test(v))return '';const w=v.replace(/[-_+.]+/g,' ').replace(/%27|’/g,"'").replace(/\s+/g,' ').trim();
     if(!/^[a-z' &]+$/i.test(w))return '';if(!/ /.test(w)&&(w.length<4||!/[aeiouy]/i.test(w)))return '';
     return w.split(' ').map(x=>/^(and|of|the|on|in|at)$/i.test(x)?x.toLowerCase():x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()).join(' ').replace(/^./,c=>c.toUpperCase())}
   const invName=inviteName(urlCode);
-  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);n.textContent=c?'Covered by your invitation. Nothing to pay.':'£29.99, paid by card. Add-ons are optional.'})}
+  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);n.textContent=c?'Covered by your invitation. Nothing to pay.':'£29.99 [VAT to confirm]. Full refund if you\'re not happy.'})}
   if(urlCode){
     document.querySelectorAll('.checkform').forEach(f=>{f.code.value=urlCode.toUpperCase();if(invName&&!f.business.value)f.business.value=invName;f.querySelector('button.btn').textContent='Start my report'});
     $('heroEye').textContent='A business costs report, by invitation.';
     $('faqInv').hidden=false;document.querySelector('.kicker').hidden=true;$('invFor').textContent=invName?('For '+invName):'Your invitation';$('invNote').hidden=false;
-    $('getH').textContent='Your invitation';{const pc=document.querySelector('.pricecard');pc.querySelector('.pc-price').textContent='Covered';pc.querySelector('p:not(.pc-price)').textContent='Your report, the Contract Check and an expert introduction are on us. The brokers charge you nothing to switch.';}
+    $('getH').textContent='Your invitation';{const pc=document.querySelector('.pricecard');pc.querySelector('.pc-price').textContent='Covered';pc.querySelector('p:not(.pc-price)').textContent='Your report, the Contract Check and an expert introduction are on us.';}
     $('signP').textContent='Your invitation covers the report (£29.99), the Contract Check (£19.99) and an expert introduction (£29.99). There is nothing to pay.';
     document.title=(invName?invName+': ':'')+'your invitation · Cut My Utility Bills';
   }
