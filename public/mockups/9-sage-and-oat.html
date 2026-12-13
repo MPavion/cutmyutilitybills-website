@@ -221,6 +221,12 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .item input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--ink)}
 .item small{display:block;color:var(--soft);font-size:14px}
 .item em{font-style:normal;font-weight:600}
+.items.free .item em{text-align:right}
+.items.free .item em s{color:var(--soft);font-weight:400;margin-right:6px}
+.items .free-tag{display:none}
+.items.free .free-tag{display:inline;color:var(--g,#2f4a35)}
+.items:not(.free) .item em s{display:none}
+.items.free .item em .pr{display:none}
 .codeline{display:none;justify-content:space-between;padding:10px 0;border-bottom:1px solid #dde3ee;font-size:16px}
 .codeline.on{display:flex}
 .paybox .line{margin-top:0}
@@ -662,7 +668,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
       <input type="hidden" name="code" id="hc">
       <label class="dm"><input type="checkbox" name="dm"> I'm responsible for this business's utility bills</label>
       <p class="ferr" role="alert"></p>
-      <div class="go"><button class="btn big">Order my report for £29.99</button><span class="pricenote">£29.99 including VAT · Full refund within 30 days · No sales calls · No broker unless you ask</span></div>
+      <div class="go"><button class="btn big">Order my report for £29.99</button><span class="pricenote">£29.99 one-off, including VAT · Full refund within 30 days · No sales calls · No broker unless you ask</span></div>
       <p class="cv-sub" id="heroEye"><span class="dlv-long">Order before 12 noon on a working day, and you get your report at 3pm.</span> If we cannot find enough about your premises, you do not pay.</p>
     </form>
   </div>
@@ -730,7 +736,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 <div class="disclose" id="paid">
   <h2>How we're paid, in full</h2>
   <div>
-    <p><b>The report:</b> £29.99. Optional extras: the Contract Check (£19.99) reads up to five of your contracts or bills, and the broker introduction (£29.99) puts you in touch with one of our brokers and sends them your bills first.</p>
+    <p><b>The report:</b> £29.99, paid once. No subscription. Optional extras: the Contract Check (£19.99) reads up to five of your contracts or bills, and the broker introduction (£29.99) puts you in touch with one of our brokers and sends them your bills first.</p>
     <p><b>Brokers:</b> we work with three brokers. Each one knows different types of business. We match you to one by your type of business and the size of your contract, and by how quickly they answer and what our other clients say about them. We tell you who they are before we share anything. You don't pay a broker directly. If you take out a contract through one, the supplier pays the broker a commission. Our share comes out of the broker's commission. You do not pay a penny more because we introduced you. The broker must tell you their commission before you agree the contract.</p>
     <p>We only pass your details to a broker if you ask us to.</p>
   </div>
@@ -759,7 +765,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
   <div class="again-in">
     <div>
       <h2>Find out if your business is paying too much</h2>
-      <p id="signP">£29.99, with a full refund if you are not happy. <span class="dlv-long">Order before 12 noon on a working day, and you get your report at 3pm.</span></p>
+      <p id="signP">£29.99 one-off, with a full refund if you are not happy. <span class="dlv-long">Order before 12 noon on a working day, and you get your report at 3pm.</span></p>
       <p class="small">You do not have to use a broker after you read it.</p>
     </div>
     <form class="checkform" novalidate>
@@ -779,7 +785,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 </section>
 
 <footer>Cut My Utility Bills is a trading name of Martin's Little Empire Ltd, registered in England and Wales, company number 11474773. Registered office: 5 Brayford Square, London E1 0SG. hello@cutmyutilitybills.com<br>The report is general information from public records, not financial, legal or tax advice. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></footer>
-<div class="stickybar" id="sticky" hidden><span id="stickyT">£29.99 · full refund if you're not happy</span><a class="btn" href="#order">Order my report</a></div>
+<div class="stickybar" id="sticky" hidden><span id="stickyT">£29.99 one-off · full refund if you're not happy</span><a class="btn" href="#order">Order my report</a></div>
 </div>
 
 
@@ -788,9 +794,9 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     <h3 id="payT">Your order</h3>
     <p class="for">For <b id="pBiz"></b>, sent to <b id="pEmail"></b></p>
     <div class="items">
-      <label class="item"><input type="checkbox" checked disabled><span><b>Business costs report</b><small>Written for your premises and trade</small></span><em>£29.99</em></label>
-      <label class="item"><input type="checkbox" id="iCC"><span><b>Contract Check</b><small>Up to five contracts or bills read for automatic renewals, price rises, exit terms and new charges</small></span><em>£19.99</em></label>
-      <label class="item"><input type="checkbox" id="iVIP"><span><b>Broker introduction</b><small>One of our brokers, matched to your type of business, gets your bills first</small></span><em>£29.99</em></label>
+      <label class="item"><input type="checkbox" checked disabled><span><b>Business costs report</b><small>Written for your premises and trade</small></span><em><s>£29.99</s><span class="free-tag">Free</span><span class="pr">£29.99</span></em></label>
+      <label class="item"><input type="checkbox" id="iCC"><span><b>Contract Check</b><small>Up to five contracts or bills read for automatic renewals, price rises, exit terms and new charges</small></span><em><s>£19.99</s><span class="free-tag">Free</span><span class="pr">£19.99</span></em></label>
+      <label class="item"><input type="checkbox" id="iVIP"><span><b>Broker introduction</b><small>One of our brokers, matched to your type of business, gets your bills first</small></span><em><s>£29.99</s><span class="free-tag">Free</span><span class="pr">£29.99</span></em></label>
     </div>
         <div class="codeline" id="pCodeLine"><span>Coupon code applied<b id="pCodeName" hidden></b></span><span id="pDisc"></span></div>
     <div class="line"><span>Total</span><span id="pTotal">£29.99</span></div>
@@ -939,7 +945,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
   const gbp=p=>'£'+(p/100).toFixed(2);
   function recalc(){
     const sub=2999+($('iCC').checked?1999:0)+($('iVIP').checked?2999:0),disc=pCode?sub:0,total=sub-disc;
-    $('pCodeLine').classList.toggle('on',!!pCode);$('pCodeName').textContent=pCode;$('pDisc').textContent='−'+gbp(disc);
+    $('pCodeLine').classList.toggle('on',!!pCode);document.querySelector('#pay .items').classList.toggle('free',!!pCode);$('pCodeName').textContent=pCode;$('pDisc').textContent='−'+gbp(disc);
     $('pTotal').textContent=gbp(total);$('pCard').classList.toggle('off',total===0);$('pAlt').style.display=pCode?'none':'';
     $('payGo').textContent=total?('Pay '+gbp(total)+' and get my report'):'Order my report (nothing to pay)';
     return {sub,total};
@@ -976,7 +982,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     if(!/^[a-z' &]+$/i.test(w))return '';if(!/ /.test(w)&&(w.length<4||!/[aeiouy]/i.test(w)))return '';
     return w.split(' ').map(x=>/^(and|of|the|on|in|at)$/i.test(x)?x.toLowerCase():x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()).join(' ').replace(/^./,c=>c.toUpperCase())}
   const invName=inviteName(urlCode);
-  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);if(c){n.innerHTML='<s>£29.99</s> <b>£0</b> with your coupon code · No card details · No sales calls'}else{n.textContent='£29.99 including VAT · Full refund within 30 days · No sales calls · No broker unless you ask'}})}
+  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);const bt=f.querySelector('button.btn');if(bt)bt.textContent=c?'Order my report and extras (nothing to pay)':'Order my report for £29.99';if(c){n.innerHTML='Report £29.99 + Contract Check £19.99 + broker introduction £29.99 = <s>£79.97</s> <b>£0</b> with your coupon code · No card details · No sales calls'}else{n.textContent='£29.99 one-off, including VAT · Full refund within 30 days · No sales calls · No broker unless you ask'}})}
   if(urlCode){
     document.querySelectorAll('.checkform').forEach(f=>{f.code.value=urlCode.toUpperCase();if(invName&&!f.business.value)f.business.value=invName});
   }
