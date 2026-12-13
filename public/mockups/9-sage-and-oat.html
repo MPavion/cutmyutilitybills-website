@@ -575,7 +575,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
       <div class="go"><button class="btn big">Get my report</button><span class="pricenote">£29.99 including VAT. Full refund within 30 days.</span></div>
       <p class="cv-sub" id="heroEye">Optional extras at checkout: Contract Check £19.99, expert introduction £29.99. Order before noon on a business day for 3pm that day. We check we can find your premises in the public records before you pay.</p>
     </form>
-    <div class="invite after" id="invNote" hidden><span class="hand" id="invFor">Your invitation</span><p class="invh"><b>Here's the deal, plainly.</b></p><ul class="deal"><li>Your report is free and comes by email. No card details.</li><li>No sales calls, and no obligation.</li><li>We only pass your details to a broker if you ask us to.</li><li>If you then switch through that broker, the supplier pays them a commission, usually built into your price, and part of it comes to us.</li></ul><p>Your invitation also covers the Contract Check and an expert introduction. If you'd like to return the favour, send us a recent bill for each utility, so your report can use your real figures.</p></div>
+    <div class="invite after" id="invNote" hidden><span class="hand" id="invFor">Your invitation</span><p class="invh"><b>Here's the deal, plainly.</b></p><ul class="deal"><li>Your report is free and comes by email. No card details.</li><li>No sales calls, and no obligation.</li><li>We only pass your details to a broker if you ask us to.</li><li>If you then switch through that broker, the supplier pays them a commission, usually built into your price, and part of it comes to us.</li></ul><p>Your invitation also covers the Contract Check (£19.99) and an expert introduction (£29.99), £79.97 in all. If you'd like to return the favour, send us a recent bill for each utility, so your report can use your real figures.</p></div>
   </div>
   <div class="tool-r scene" aria-hidden="true">
     <svg class="street" viewBox="0 0 520 360" fill="none" stroke="#2f4a35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -965,7 +965,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     document.querySelector('h1').innerHTML='Your <s>£29.99</s> report, free with your invitation.';
     $('faqInv').hidden=false;document.querySelector('.kicker').hidden=true;$('invFor').textContent=invName?('For '+invName):'Your invitation';$('invNote').hidden=false;
     $('getH').textContent='Your invitation';{const pc=document.querySelector('.pricecard');pc.querySelector('.pc-price').innerHTML='<s>£29.99</s> £0';pc.querySelector('p:not(.pc-price)').textContent='Your report, the Contract Check and an expert introduction are on us.';}
-    $('signP').textContent='Your invitation covers the report, the Contract Check and an expert introduction. There is nothing to pay.';
+    $('signP').textContent='Your invitation covers the report (£29.99), the Contract Check (£19.99) and an expert introduction (£29.99). There is nothing to pay.';
     document.title=(invName?invName+': ':'')+'your invitation · Cut My Utility Bills';
   }
   priceNote();
