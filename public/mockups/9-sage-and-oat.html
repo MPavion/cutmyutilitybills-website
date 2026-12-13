@@ -590,12 +590,24 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 .pcheck .pm .pmno{background:none;box-shadow:none;color:var(--g);font-weight:600;padding:6px 2px}
 .pcheck .pmnote{display:block;font-size:12.5px;color:var(--soft);margin-top:6px}
 .pcheck .pmch{font:inherit;font-size:13px;background:none;border:0;color:var(--g);text-decoration:underline;cursor:pointer;padding:0}
+
+/* declutter 13 Dec */
+.heroform.simple{box-shadow:inset 0 0 0 2px var(--g),0 24px 50px -30px rgba(47,74,53,.65)!important;padding:22px 24px 20px!important;border-radius:16px!important}
+.formh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:-22px -24px 18px;padding:14px 24px;background:var(--g);color:#fff;border-radius:14px 14px 0 0}
+.formh b{font-size:20px}.formh span{font-size:14px;color:#cfe0c6}
+.again-in .checkform .formh{margin:-22px -22px 16px;padding:14px 22px;border-radius:12px 12px 0 0;background:var(--gold);color:#2a1d00}.again-in .checkform .formh span{color:#5a4410}
+.heroform.simple input{font-size:17px;min-height:50px}
+.heroform .go{margin-top:6px}
+#fit .faq{max-width:none!important;margin:28px 0 0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+#fit .faq details{border-top:1px solid var(--sage2)!important;border-bottom:0!important;padding:16px 0}
+#fit .faq details[hidden]{display:none}
+@media(max-width:980px){#fit .faq{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body id="top">
 <div class="wrap">
 <header class="bar"><div class="logo">Cut My Utility Bills</div>
-<nav><a href="#example">Example</a><a href="#checked">What you'll find out</a><a href="#how">How it works</a><a href="#read">Inside a report</a><a href="#paid">How we're paid</a><a href="#fit">Questions</a></nav>
+<nav><a href="#checked">What you'll find out</a><a href="#how">How it works</a><a href="#read">Inside a report</a><a href="#paid">How we're paid</a><a href="#fit">Questions</a></nav>
 <a class="btn" href="#order">Get my report</a></header>
 
 <section class="tool band">
@@ -609,8 +621,8 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
         <li>Short checks on waste, water, and phone lines and card machines</li>
         <li>Every question to ask, in one place, with every source listed</li>
       </ul>
-    <p class="cant"><b>What it can't do without your bill:</b> confirm your contract, your prices or your exact saving. Send a bill later and we'll swap the estimates for your real figures.</p>
     <form class="checkform heroform simple" id="order" novalidate>
+      <div class="formh"><b>Start your report</b><span>Four details, about a minute</span></div>
       <div class="hf-row">
         <div><label for="hb">Business name</label><input id="hb" name="business" autocomplete="organization" placeholder="e.g. The Crown"></div>
         <div><label for="hp">Postcode of the premises</label><input id="hp" name="postcode" autocomplete="postal-code" placeholder="e.g. WF8 1LQ"></div>
@@ -620,7 +632,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
       <label class="dm"><input type="checkbox" name="dm"> I'm responsible for this business's utility bills</label>
       <p class="ferr" role="alert"></p>
       <div class="go"><button class="btn big">Get my report</button><span class="pricenote">£29.99 including VAT. Full refund within 30 days.</span></div>
-      <p class="cv-sub" id="heroEye">Optional extras at checkout: Contract Check £19.99, expert introduction £29.99. Order before noon on a business day for 3pm that day. We check we can find your premises in the public records before you pay.</p>
+      <p class="cv-sub" id="heroEye">Order before noon on a business day and read it by 3pm. No sales calls.</p>
     </form>
     <div class="invite after" id="invNote" hidden><span class="hand" id="invFor">Your invitation</span><p class="invh"><b>Here's the deal, plainly.</b></p><ul class="deal"><li>Your report is free and comes by email. No card details.</li><li>No sales calls, and no obligation.</li><li>We only pass your details to a broker if you ask us to.</li><li>If you then switch through that broker, the supplier pays them a commission, usually built into your price, and part of it comes to us.</li></ul><p>Your invitation also covers the Contract Check (£19.99) and an expert introduction (£29.99), £79.97 in all. If you'd like to return the favour, send us a recent bill for each utility, so your report can use your real figures.</p></div>
   </div>
@@ -634,44 +646,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
   </div>
 </section>
 
-<section class="trust band" aria-label="Why you can trust us">
-  <ul class="trustlist">
-    <li><b>Full refund</b>if you're not happy, no questions asked</li>
-    <li><b>No sales calls</b>everything comes by email</li>
-    <li><b>Sources listed</b>every point labelled checked, estimate or question</li>
-    <li><b>We tell you how we're paid</b><a href="#paid">see how</a></li>
-    <li><b>A real UK company</b>Martin's Little Empire Ltd, no. 11474773</li>
-  </ul>
-</section>
 
-<section class="band glanceband" id="example">
-  <div class="gb-in">
-    <div class="gb-txt">
-      <h2>What a report tells you</h2>
-      <p>Every point is labelled, so you can see what's checked, what's an estimate and what only you or your bill can answer. Here are three lines from a real one.</p>
-      <ul class="legend"><li><i class="lab c">CHECKED</i> from a public record or official guidance</li><li><i class="lab e">ESTIMATE</i> worked out from published averages</li><li><i class="lab q">QUESTION</i> only you or your bill can answer</li></ul>
-      <p><a class="btn line" href="#examples">See six full example reports</a></p>
-    </div>
-    <div class="glance" aria-labelledby="glH">
-      <p class="gl-from">From a real report for a bar and restaurant. We've hidden their name.</p>
-      <h2 id="glH">At a glance</h2>
-      <div class="gl-row">
-        <p class="gl-lab"><i class="lab c">CHECKED</i> The building's energy rating</p>
-        <div class="bands" role="img" aria-label="Energy rating from A to G. This building is rated E. A typical similar building is D.">
-          <span class="bA">A</span><span class="bB">B</span><span class="bC">C</span><span class="bD typ">D<small>typical</small></span><span class="bE you">E<small>this one</small></span><span class="bF">F</span><span class="bG">G</span>
-        </div>
-      </div>
-      <div class="gl-row">
-        <p class="gl-lab"><i class="lab e">ESTIMATE</i> Energy, a year before VAT</p>
-        <div class="range"><span class="r-lo">£20,000</span><span class="r-bar"><i></i></span><span class="r-hi">£24,000</span></div>
-      </div>
-      <div class="gl-row last">
-        <p class="gl-lab"><i class="lab q">QUESTION</i> Only you or your bill can answer</p>
-        <p class="gl-q">Did you sign a contract? If not, you're probably on a default price, and those are usually higher.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="checked" class="band">
   <div class="sec-h"><div class="num">What you'll find out</div><div><h2>Six questions every owner has, answered for your building</h2><p>Each answer below is a real line from one of our example reports.</p></div></div>
@@ -683,7 +658,6 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     <article class="qcard"><h3>Is there anything cheap I can fix?</h3><p>The changes the official survey of your building recommends, and how quickly each pays back.</p><p class="proof"><i class="lab c">CHECKED</i> The Whitby hotel's survey lists seven changes that may pay for themselves within three years.</p><a class="seeit" href="#examples" data-ex="hotel">See the hotel report</a></article>
     <article class="qcard ask"><h3>What should I ask before I sign anything?</h3><p>Every report ends with your questions in one place. Take them to any supplier or broker, so you can compare offers on your terms.</p><ul class="asklist"><li>Am I on a fixed contract, a rolling one, or a default price? When does it end?</li><li>What VAT rate do my bills show?</li><li>Are my card machines or alarms still on an old phone line?</li></ul></article>
   </div>
-  <p class="tiles-foot">Add a Contract Check or an expert introduction when you order, if you want them.</p>
 </section>
 
 <section class="stepsband band" id="how">
@@ -745,9 +719,10 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
   <div class="sec-h"><div><h2>Questions</h2></div></div>
   <div class="faq">
     <details id="faqInv" hidden><summary>Is it really free with my invitation?</summary><p>Yes. If you came from the link in our message, the report, the Contract Check and the expert introduction are all covered. We don't ask for card details, and nothing is charged later.</p></details>
+    <details><summary>What can't the report tell me?</summary><p>Without your bill it can't confirm your contract, your prices or your exact saving. Send a bill later and we'll swap the estimates for your real figures.</p></details>
     <details><summary>Who is it for?</summary><p>Owners and managers of UK businesses with premises, who decide on the utility bills. It isn't for homes.</p></details>
     <details><summary>Will a broker contact me?</summary><p>Only if you ask for an introduction. We never pass your details on otherwise, and we don't make sales calls ourselves.</p></details>
-    <details><summary>What are the add-ons?</summary><p>When you order you can add a Contract Check (£19.99), where we read up to five of your contracts or bills for terms worth questioning, and an Expert introduction (£29.99), where we connect you with a broker suited to your business and send your bills ahead. Both are optional.</p></details>
+    <details><summary>Are there any extras?</summary><p>When you order you can add a Contract Check (£19.99), where we read up to five of your contracts or bills for terms worth questioning, and an Expert introduction (£29.99), where we connect you with a broker suited to your business and send your bills ahead. Both are optional.</p></details>
     <details><summary>What happens to my bills?</summary><p>We use them for your report and, if you chose it, the Contract Check. If a broker or adviser could help your business, we'll ask you first and only share them if you agree. We keep your bills for one month and then destroy them.</p></details>
     <details><summary>How long does it take?</summary><p>Order before noon on a business day and your report arrives at 3pm that day. Order later and it arrives at 3pm the next business day.</p></details>
     <details><summary>What if I'm not happy with it?</summary><p>Reply to your report email within 30 days and we'll refund you in full, no questions asked. We'd appreciate a line on what we could do better, but it's up to you.</p></details>
@@ -765,6 +740,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
       <p class="small">No obligation to use any broker afterwards.</p>
     </div>
     <form class="checkform" novalidate>
+      <div class="formh"><b>Start your report</b><span>Four details, about a minute</span></div>
       <div class="hf-row">
         <div><label for="bb">Business name</label><input id="bb" name="business" autocomplete="organization"></div>
         <div><label for="bp">Postcode of the premises</label><input id="bp" name="postcode" autocomplete="postal-code"></div>
