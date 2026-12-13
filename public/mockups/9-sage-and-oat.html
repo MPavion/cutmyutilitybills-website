@@ -538,6 +538,10 @@ footer a{color:inherit}
 .pcheck.wait{background:#f1efe6;color:var(--soft)}
 .pcheck.ok{background:var(--sage);color:var(--g);font-weight:600}
 .avatar{flex:none;width:48px;height:48px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center}
+
+.deal{margin:6px 0 10px;padding-left:18px}.deal li{margin:3px 0}
+h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.6;font-weight:inherit}
+.pc-price s{font-size:.6em}
 </style>
 </head>
 <body id="top">
@@ -571,7 +575,7 @@ footer a{color:inherit}
       <div class="go"><button class="btn big">Get my report</button><span class="pricenote">£29.99 including VAT. Full refund within 30 days.</span></div>
       <p class="cv-sub" id="heroEye">Optional extras at checkout: Contract Check £19.99, expert introduction £29.99. Order before noon on a business day for 3pm that day. We check we can find your premises in the public records before you pay.</p>
     </form>
-    <div class="invite after" id="invNote" hidden><span class="hand" id="invFor">Your invitation</span><p class="invh"><b>We've covered it for you.</b></p><p>As we said in our message, we're testing this with a small number of businesses. Your report, the Contract Check and an expert introduction are a gift from us, with nothing to pay.</p><p>If you'd like to return the favour, send us a recent bill for each utility. It lets your report use your real figures instead of estimates.</p></div>
+    <div class="invite after" id="invNote" hidden><span class="hand" id="invFor">Your invitation</span><p class="invh"><b>Here's the deal, plainly.</b></p><ul class="deal"><li>Your report is free and comes by email. No card details.</li><li>No sales calls, and no obligation.</li><li>We only pass your details to a broker if you ask us to.</li><li>If you then switch through that broker, the supplier pays them a commission, usually built into your price, and part of it comes to us.</li></ul><p>Your invitation also covers the Contract Check and an expert introduction. If you'd like to return the favour, send us a recent bill for each utility, so your report can use your real figures.</p></div>
   </div>
   <div class="tool-r scene" aria-hidden="true">
     <svg class="street" viewBox="0 0 520 360" fill="none" stroke="#2f4a35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -948,18 +952,19 @@ footer a{color:inherit}
 
   // Mobile price bar: shows once the top form is off screen.
   {const st=$('sticky'),fm=$('order');const fin=document.getElementById('start');const upd=()=>{st.hidden=fm.getBoundingClientRect().bottom>0||fin.getBoundingClientRect().top<innerHeight};addEventListener('scroll',upd,{passive:true});upd();
-   if(urlCode)$('stickyT').textContent='Covered by your invitation';}
+   if(urlCode)$('stickyT').innerHTML='<s>£29.99</s> £0 with your invitation';}
   // If the value reads like a business name (words, no digits), greet them by it.
   function inviteName(v){if(!v||/\d/.test(v))return '';const w=v.replace(/[-_+.]+/g,' ').replace(/%27|’/g,"'").replace(/\s+/g,' ').trim();
     if(!/^[a-z' &]+$/i.test(w))return '';if(!/ /.test(w)&&(w.length<4||!/[aeiouy]/i.test(w)))return '';
     return w.split(' ').map(x=>/^(and|of|the|on|in|at)$/i.test(x)?x.toLowerCase():x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()).join(' ').replace(/^./,c=>c.toUpperCase())}
   const invName=inviteName(urlCode);
-  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);n.textContent=c?'Covered by your invitation. Nothing to pay.':'£29.99 including VAT. Full refund within 30 days.'})}
+  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);if(c){n.innerHTML='<s>£29.99</s> <b>£0</b> with your invitation. No card details needed.'}else{n.textContent='£29.99 including VAT. Full refund within 30 days.'}})}
   if(urlCode){
     document.querySelectorAll('.checkform').forEach(f=>{f.code.value=urlCode.toUpperCase();if(invName&&!f.business.value)f.business.value=invName;f.querySelector('button.btn').textContent='Start my report'});
-    $('heroEye').textContent='A business costs report, by invitation.';
+    $('heroEye').textContent='Your invitation is already applied. We check we can find your premises before your report starts.';
+    document.querySelector('h1').innerHTML='Your <s>£29.99</s> report, free with your invitation.';
     $('faqInv').hidden=false;document.querySelector('.kicker').hidden=true;$('invFor').textContent=invName?('For '+invName):'Your invitation';$('invNote').hidden=false;
-    $('getH').textContent='Your invitation';{const pc=document.querySelector('.pricecard');pc.querySelector('.pc-price').textContent='Covered';pc.querySelector('p:not(.pc-price)').textContent='Your report, the Contract Check and an expert introduction are on us.';}
+    $('getH').textContent='Your invitation';{const pc=document.querySelector('.pricecard');pc.querySelector('.pc-price').innerHTML='<s>£29.99</s> £0';pc.querySelector('p:not(.pc-price)').textContent='Your report, the Contract Check and an expert introduction are on us.';}
     $('signP').textContent='Your invitation covers the report, the Contract Check and an expert introduction. There is nothing to pay.';
     document.title=(invName?invName+': ':'')+'your invitation · Cut My Utility Bills';
   }
