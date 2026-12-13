@@ -901,7 +901,7 @@ header.bar .btn:hover{background:#d4962a}
     document.querySelectorAll('.checkform').forEach(f=>{f.code.value=urlCode.toUpperCase();if(invName&&!f.business.value)f.business.value=invName;f.querySelector('button.btn').textContent='Start my report'});
     $('heroEye').textContent='A business costs report, by invitation.';
     $('faqInv').hidden=false;document.querySelector('.kicker').hidden=true;$('invFor').textContent=invName?('For '+invName):'Your invitation';$('invNote').hidden=false;
-    $('getH').textContent='What your invitation includes';
+    $('getH').textContent='Your invitation';{const pc=document.querySelector('.pricecard');pc.querySelector('.pc-price').textContent='Covered';pc.querySelector('p:not(.pc-price)').textContent='Your report, the Contract Check and an expert introduction are on us. The brokers charge you nothing to switch.';}
     $('signP').textContent='Your invitation covers the report (£29.99), the Contract Check (£19.99) and an expert introduction (£29.99). There is nothing to pay.';
     document.title=(invName?invName+': ':'')+'your invitation · Cut My Utility Bills';
   }
