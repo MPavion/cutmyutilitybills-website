@@ -319,6 +319,7 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .sp3 h3{margin:0 0 6px;font-size:20px}.sp3 p{margin:0;color:#36425e;font-size:16px}
 .again{padding-top:20px}
 .again-in{background:var(--ink);color:#fff;border-radius:10px;padding:40px 44px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center}
+.lede8{color:#d7ebe2;font-size:19px;margin:-8px 0 22px;max-width:560px}
 .again-in h2{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
 .again-in p{color:#c8d0e2;margin:0 0 8px}.again-in .small{color:#aab4cb}
 .again-in form{background:#fff;color:var(--ink);border-radius:8px;padding:22px}
@@ -417,12 +418,13 @@ section.band{overflow-x:visible}
 <section class="tool band">
   <div class="tool-l">
     <p class="kicker">Before you speak to any expert about your bills, read this.</p>
-    <h1>Know what your business should be paying, <mark>before anyone tries to sell you a contract.</mark></h1>
+    <h1>Find out if your business is paying too much for energy</h1>
+    <p class="lede8">A report on your premises, your likely costs and your contract terms, built from public records. Read it before you renew.</p>
     <form class="checkform heroform cover" novalidate>
       <div class="cv-top"><span class="cv-brand">Cut My Utility Bills</span><span class="cv-date" id="cvDate">Prepared today</span></div>
       <label for="hb" class="cv-title">Business costs report for</label>
       <input id="hb" name="business" class="cv-name" autocomplete="organization" placeholder="your business name">
-      <p class="cv-sub" id="heroEye">Researched by a person for your premises and trade. Every point labelled, every source listed.</p>
+      <p class="cv-sub" id="heroEye">Written for your premises and trade. Every source listed.</p>
       <label for="he">Send it to (work email)</label>
       <input id="he" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk">
       <input type="hidden" name="code" id="hc">
@@ -443,16 +445,16 @@ section.band{overflow-x:visible}
         <div class="bands" role="img" aria-label="Energy certificate bands A to G. This building is rated E, score 124. A typical similar building is D, score 87.">
           <span class="bA">A</span><span class="bB">B</span><span class="bC">C</span><span class="bD typ">D<small>typical</small></span><span class="bE you">E<small>this one</small></span><span class="bF">F</span><span class="bG">G</span>
         </div>
-        <p class="gl-txt">Rated <b>E (score 124)</b>, one point from an F. A typical similar building scores 87 (D).</p>
+        <p class="gl-txt">Rated <b>E</b>. A typical similar building is a D.</p>
       </div>
       <div class="gl-row">
         <p class="gl-lab"><i class="lab e">ESTIMATE</i> Energy, a year before VAT</p>
         <div class="range"><span class="r-lo">£20,000</span><span class="r-bar"><i></i></span><span class="r-hi">£24,000</span></div>
-        <p class="gl-txt">From published benchmarks for a 474 m² restaurant and bar, at the average price UK businesses paid in spring 2026. The sum is printed in the report.</p>
+        <p class="gl-txt">From published benchmarks for a building their size. The sum is shown.</p>
       </div>
       <div class="gl-row last">
         <p class="gl-lab"><i class="lab q">QUESTION</i> Only your bill can answer</p>
-        <p class="gl-q">Are you on a contract, or on out-of-contract or "deemed" rates, which Ofgem says are usually higher?</p>
+        <p class="gl-q">Are you on a contract, or on "deemed" rates, which Ofgem says are usually higher?</p>
       </div>
       <a class="gl-more" href="#read">See what else is in the report</a>
     </div>
@@ -461,14 +463,14 @@ section.band{overflow-x:visible}
 </section>
 
 <ol class="steps3" id="how">
-  <li><b>1</b><span><strong>Tell us the business</strong> Its name and your email, then £29.99 by card.</span></li>
-  <li><b>2</b><span><strong>A person researches it</strong> Public records for your premises, company and trade.</span></li>
-  <li><b>3</b><span><strong>Your report arrives</strong> At 3pm the same business day if you order before noon.</span></li>
-  <li class="then"><b>+</b><span><strong>Send your bills if you like</strong> We swap the estimates for your real figures.</span></li>
+  <li><b>1</b><span><strong>Tell us the business</strong> Its name and your email.</span></li>
+  <li><b>2</b><span><strong>We build your report</strong> From public records for your premises, company and trade.</span></li>
+  <li><b>3</b><span><strong>It arrives by email</strong> At 3pm, if you order before noon.</span></li>
+  <li class="then"><b>+</b><span><strong>Add your bills if you like</strong> For your real figures.</span></li>
 </ol>
 
 <section id="read" class="band">
-  <div class="sec-h"><div class="num">Inside a report</div><div><h2>Every report is researched for one business</h2><p>We don't send templates. This one was for a bar and restaurant in a former bank. It runs to 9 pages and lists 21 sources, each with the date it was checked. Every point is labelled, so you know what's a fact, what's an estimate and what only your bill can answer.</p></div></div>
+  <div class="sec-h"><div class="num">Inside a report</div><div><h2>Written for one business, not a template</h2><p>This one was for a bar and restaurant: 9 pages, 21 sources.</p></div></div>
   <div class="cards4">
     <figure class="rc"><figcaption><i class="lab c">CHECKED</i> Their energy certificate, read for them</figcaption><div class="rc-img"><img src="report/crop-epc.webp" alt="The report's section on the building's energy certificate" loading="lazy"></div></figure>
     <figure class="rc"><figcaption><i class="lab e">ESTIMATE</i> A yearly cost, with every sum printed</figcaption><div class="rc-img"><img src="report/crop-benchmark.webp" alt="The report's benchmark table and the working for the yearly cost estimate" loading="lazy"></div></figure>
@@ -477,7 +479,7 @@ section.band{overflow-x:visible}
   </div>
 
   <div class="examples" id="examples">
-    <div class="exhead"><span class="hand">Not a bar? Here are six more.</span><p>Real businesses, researched the same way from public records only. Names and addresses are hidden. Pick the one closest to yours.</p></div>
+    <div class="exhead"><span class="hand">Not a bar? Here are six more.</span><p>Real businesses, names hidden. Pick the one closest to yours.</p></div>
     <div class="extabs" role="tablist" id="exTabs"></div>
     <div class="exview">
       <div class="paper exsheet"><img id="exImg" alt=""><div class="expager"><button type="button" id="exPrev" aria-label="Previous page">&larr;</button><span id="exPg"></span><button type="button" id="exNext" aria-label="Next page">&rarr;</button></div></div>
@@ -497,37 +499,34 @@ section.band{overflow-x:visible}
 </section>
 
 <section id="checked" class="band">
-  <div class="sec-h"><div class="num">What's checked</div><div><h2 id="getH">What £29.99 buys you</h2><p>A report you can read in one sitting and keep coming back to before every renewal.</p></div></div>
+  <div class="sec-h"><div class="num">What's checked</div><div><h2 id="getH">What £29.99 buys you</h2><p>Read it in one sitting. Keep it for every renewal.</p></div></div>
   <ul class="tiles">
-    <li><b>Your energy certificate</b>Rating, floor area and the assessor's recommendations, with payback times</li>
-    <li><b>A yearly cost estimate</b>From published benchmarks, with every sum printed</li>
-    <li><b>Microbusiness or not</b>Which decides the extra protection you get at renewal</li>
-    <li><b>Your contract type</b>Fixed, rollover, out-of-contract or deemed rates, and what to ask</li>
-    <li><b>VAT and Climate Change Levy</b>The rules for a business your size</li>
-    <li><b>Savings for your trade</b>From published guides for businesses like yours</li>
-    <li><b>Market timing</b>What wholesale prices mean for when to fix a price</li>
-    <li><b>Waste, water and phone lines</b>With the deadlines that apply to you</li>
+    <li><b>Your energy certificate</b>Read for you</li>
+    <li><b>A yearly cost estimate</b>With the sum shown</li>
+    <li><b>Microbusiness or not</b>Extra protection at renewal</li>
+    <li><b>Your contract type</b>And what to ask</li>
+    <li><b>VAT and Climate Change Levy</b>Are you paying the right rate?</li>
+    <li><b>Savings for your trade</b>From published guides</li>
+    <li><b>When to fix a price</b>What the market is doing</li>
+    <li><b>Waste, water and phone lines</b>Deadlines that apply to you</li>
   </ul>
-  <p class="tiles-foot">Plus the questions to put to your supplier, or to any broker, before you agree anything. Want your contracts checked too, or an introduction to an expert? You can add those when you order.</p>
+  <p class="tiles-foot">Add a Contract Check or an expert introduction when you order, if you want them.</p>
 </section>
 
 <section id="smallprint" class="band">
-  <div class="sec-h"><div class="num">The small print</div><div><h2>We're on a mission to expose unfair practices in the utility industry</h2><p>The electricity, gas and water coming into your premises arrive through the same pipes and cables whoever supplies them. What changes is the logo on the invoice, the price and the small print. The report points out the terms that could apply to you, so you know what to ask before you sign anything.</p></div></div>
+  <div class="sec-h"><div class="num">The small print</div><div><h2>We're on a mission to expose unfair practices in the utility industry</h2><p>Your energy arrives through the same cables whoever supplies it. What changes is the price and the small print. The report shows the terms to watch for.</p></div></div>
   <div class="sp3">
-    <div><h3>Deemed rates</h3><p>Start automatically if you move into premises without arranging a contract. Ofgem says they are "usually higher than negotiated contract rates".</p></div>
-    <div><h3>Rollovers</h3><p>Renew automatically, usually for 12 months, and Ofgem warns they "may be on a higher rate".</p></div>
-    <div><h3>Your own contract</h3><p>Send us a bill or contract and we'll go through it for terms worth questioning, such as notice periods and exit fees.</p></div>
+    <div><h3>Deemed rates</h3><p>Start if you move in without a contract. Ofgem says they're "usually higher".</p></div>
+    <div><h3>Rollovers</h3><p>Renew automatically, often for 12 months, and "may be on a higher rate".</p></div>
+    <div><h3>Your own contract</h3><p>Send it to us and we'll flag terms worth questioning.</p></div>
   </div>
 </section>
 
 <section id="fit" class="band">
-  <div class="sec-h"><div class="num">Questions</div><div><h2>Who this is for, and what happens next</h2><p>We'd rather you knew now than paid for something that doesn't fit.</p></div></div>
-  <div class="fit">
-    <div><h3>It's for you if</h3><ul><li>You own, run or manage a business with premises in the UK</li><li>You're the person who decides on the utility bills</li><li>A contract is coming up for renewal, or you're not sure what contract you're on</li><li>You'd like to understand your bills before you talk to a supplier or broker</li></ul></div>
-    <div class="no"><h3>It isn't for you if</h3><ul><li>The bills are for your home. This is for business premises only</li><li>You want a price over the phone today. We work by email, and the report comes first</li><li>Someone else in the business decides on the bills. We'd need to hear from them</li></ul></div>
-  </div>
+  <div class="sec-h"><div><h2>Questions</h2></div></div>
   <div class="faq">
     <details id="faqInv" hidden><summary>Is it really free with my invitation?</summary><p>Yes. If you came from the link in our message, the report, the Contract Check and the expert introduction are all covered. We don't ask for card details, and nothing is charged later.</p></details>
+    <details><summary>Who is it for?</summary><p>Owners and managers of UK businesses with premises, who decide on the utility bills. It isn't for homes.</p></details>
     <details><summary>Will a broker contact me?</summary><p>Only if you ask for an introduction. We never pass your details on otherwise, and we don't make sales calls ourselves.</p></details>
     <details><summary>What are the add-ons?</summary><p>When you order you can add a Contract Check (£19.99), where we read up to five of your contracts or bills for terms worth questioning, and an Expert introduction (£29.99), where we connect you with a broker suited to your business and send your bills ahead. Both are optional.</p></details>
     <details><summary>What happens to my bills?</summary><p>We use them for your report and, if you chose it, the Contract Check. If a broker or adviser could help your business, we'll ask you first and only share them if you agree. We keep your bills for one month and then destroy them.</p></details>
@@ -540,8 +539,8 @@ section.band{overflow-x:visible}
 <section id="start" class="again">
   <div class="again-in">
     <div>
-      <h2>Read it before your next renewal</h2>
-      <p id="signP">£29.99 for the report. Order before noon on a business day and it arrives at 3pm that day.</p>
+      <h2>Read it before you renew</h2>
+      <p id="signP">£29.99. Order before noon, read it by 3pm.</p>
       <p class="small">By email. We don't make sales calls, and there's no obligation to use any broker afterwards.</p>
     </div>
     <form class="checkform" novalidate>
@@ -572,7 +571,7 @@ section.band{overflow-x:visible}
     <h3 id="payT">Your order</h3>
     <p class="for">For <b id="pBiz"></b>, sent to <b id="pEmail"></b></p>
     <div class="items">
-      <label class="item"><input type="checkbox" checked disabled><span><b>Business costs report</b><small>Researched for your premises and trade</small></span><em>£29.99</em></label>
+      <label class="item"><input type="checkbox" checked disabled><span><b>Business costs report</b><small>Written for your premises and trade</small></span><em>£29.99</em></label>
       <label class="item"><input type="checkbox" id="iCC"><span><b>Contract Check</b><small>Up to five contracts or bills read for terms worth questioning</small></span><em>£19.99</em></label>
       <label class="item"><input type="checkbox" id="iVIP"><span><b>Expert introduction</b><small>Someone suited to your business, with your bills sent ahead</small></span><em>£29.99</em></label>
     </div>
