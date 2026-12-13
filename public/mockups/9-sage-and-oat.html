@@ -523,6 +523,7 @@ header.bar .btn:hover{background:#d4962a}
 .getlist li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%232f4a35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 .cant{font-size:14.5px;color:var(--soft);border-left:3px solid var(--gold);padding:4px 0 4px 12px;margin:0 0 16px}
 .hf-row.one{grid-template-columns:minmax(0,1fr)!important;margin-top:12px}
+.hf-row.two{margin-top:12px}
 .rc-img{display:block;position:relative;color:inherit;text-decoration:none}
 .rc-img .zoom{position:absolute;right:8px;bottom:8px;background:var(--g);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px}
 .disclose .who{display:flex;gap:14px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
@@ -542,6 +543,53 @@ footer a{color:inherit}
 .deal{margin:6px 0 10px;padding-left:18px}.deal li{margin:3px 0}
 h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.6;font-weight:inherit}
 .pc-price s{font-size:.6em}
+
+/* hero rework 13 Dec: report as the product, no illustration */
+.tool{grid-template-columns:minmax(0,1fr) minmax(0,520px)!important;gap:56px!important;align-items:center!important}
+.hero-report{background:var(--sage,#dfe7d6);border-radius:20px;padding:40px 40px 24px;align-self:start;position:sticky;top:96px;margin-top:40px}
+.hr-pages{display:block;position:relative;width:76%;margin:0 auto;aspect-ratio:1312/1855}
+.hr-pages img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 22px 40px -22px rgba(31,45,36,.6);transition:transform .25s}
+.hr-pages .hp3{transform:rotate(7deg) translate(14%,2%)}
+.hr-pages .hp2{transform:rotate(3deg) translate(7%,0)}
+.hr-pages .hp1{transform:rotate(-2deg)}
+.hr-pages:hover .hp1{transform:rotate(-1deg) translateY(-6px)}
+.hr-cap{margin:30px 0 0;font-size:15px;color:var(--soft);text-align:center}
+.hr-cap a{color:var(--g);font-weight:600}
+@media(max-width:980px){.tool{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}.hero-report{max-width:520px;width:100%;margin:0 auto;position:static}}
+@media(max-width:600px){.hero-report{padding:30px 22px 20px}.hr-pages{width:70%}}
+
+/* lightbox + compact examples 13 Dec */
+.exview{display:none}
+.excards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:22px}
+.excard2{font:inherit;text-align:left;background:#fff;border:0;border-radius:12px;padding:10px 10px 14px;cursor:pointer;box-shadow:inset 0 0 0 1px #d9dfd2;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.excard2:hover{box-shadow:inset 0 0 0 2px var(--g)}
+.excard2 img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:4px;margin-bottom:6px;box-shadow:0 0 0 1px #e6e9e2}
+.excard2 .exk{font-size:15px}.excard2 .exe{font-size:13px;color:var(--soft);line-height:1.35}.excard2 .exo{font-size:14px;font-weight:600;color:var(--g);margin-top:auto;padding-top:6px}
+.rc-img{cursor:zoom-in}.hr-pages{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(20,30,24,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+.lb[hidden]{display:none}
+.lb-box{background:#fff;border-radius:14px;width:min(760px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:18px 20px 16px}
+.lb-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:12px}
+.lb-t{margin:0;font-weight:700;font-size:18px;color:var(--g)}.lb-sub{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.lb-x{font:inherit;font-size:28px;line-height:1;background:none;border:0;cursor:pointer;width:44px;height:44px;border-radius:8px;color:var(--ink);flex:none}
+.lb-x:hover{background:#eef1ea}
+.lb-box img{display:block;width:100%;height:auto;border:1px solid #e3e6df;border-radius:4px}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:15px;color:var(--soft)}
+.lb-bar button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--sage);color:var(--g);cursor:pointer}
+.lb-bar button:disabled{opacity:.35;cursor:default}
+.lb-pdf{margin:10px 0 0;text-align:center;font-size:15px}.lb-pdf a{color:var(--g);font-weight:600}
+@media(max-width:980px){.excards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.excards{grid-template-columns:repeat(2,minmax(0,1fr))}.lb{padding:8px}.lb-box{padding:12px}}
+
+/* did-you-mean 13 Dec */
+.pcheck.pick{background:#fff;box-shadow:inset 0 0 0 1.5px var(--sage2);padding:12px;color:var(--ink);font-size:15px}
+.pcheck .pm{display:grid;gap:8px;margin-top:8px}
+.pcheck .pm button{font:inherit;text-align:left;background:#f7f5ee;border:0;border-radius:8px;padding:10px 12px;cursor:pointer;box-shadow:inset 0 0 0 1px #dcd8cb;display:grid;gap:1px;color:var(--ink)}
+.pcheck .pm button:hover{box-shadow:inset 0 0 0 2px var(--g)}
+.pcheck .pm strong{font-size:15px}.pcheck .pm span{font-size:14px;color:var(--soft)}.pcheck .pm em{font-style:normal;font-size:13px;color:#6d8f62}
+.pcheck .pm .pmno{background:none;box-shadow:none;color:var(--g);font-weight:600;padding:6px 2px}
+.pcheck .pmnote{display:block;font-size:12.5px;color:var(--soft);margin-top:6px}
+.pcheck .pmch{font:inherit;font-size:13px;background:none;border:0;color:var(--g);text-decoration:underline;cursor:pointer;padding:0}
 </style>
 </head>
 <body id="top">
@@ -554,16 +602,12 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
   <div class="tool-l">
     <p class="kicker">Before you speak to any expert about your bills, read this.</p>
     <h1>Paying too much to run your business? Find out for £29.99.</h1>
-    <p class="lede8">One report on your energy, water, waste and phone lines, built from public records for your premises and sent by 3pm. You get:</p>
+    <p class="lede8">One report on your energy, water, waste and phone lines, built from public records for your premises. You get:</p>
     <ul class="getlist">
-        <li>The main points on one page, then your business as the public records show it</li>
-        <li>What a building like yours usually spends on electricity and gas a year, with the sums shown</li>
-        <li>How to tell if you're on a default price, which is usually higher</li>
-        <li>Your building's energy rating, and the improvements its survey recommends</li>
-        <li>Whether you're paying the right VAT and energy tax</li>
-        <li>When you use energy, smart meters, and whether now is a good time to fix a price</li>
-        <li>Short checks on waste and recycling, water, and phone lines and card machines</li>
-        <li>Every question to ask, in one place, and every source listed</li>
+        <li>What a building like yours usually spends on electricity and gas, with the sums shown</li>
+        <li>Your energy rating, your VAT and energy tax, and whether you're on a default price</li>
+        <li>Short checks on waste, water, and phone lines and card machines</li>
+        <li>Every question to ask, in one place, with every source listed</li>
       </ul>
     <p class="cant"><b>What it can't do without your bill:</b> confirm your contract, your prices or your exact saving. Send a bill later and we'll swap the estimates for your real figures.</p>
     <form class="checkform heroform simple" id="order" novalidate>
@@ -571,7 +615,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
         <div><label for="hb">Business name</label><input id="hb" name="business" autocomplete="organization" placeholder="e.g. The Crown"></div>
         <div><label for="hp">Postcode of the premises</label><input id="hp" name="postcode" autocomplete="postal-code" placeholder="e.g. WF8 1LQ"></div>
       </div>
-      <div class="hf-row one"><div><label for="he">Work email</label><input id="he" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div></div>
+      <div class="hf-row two"><div><label for="hn">Your name</label><input id="hn" name="fullname" autocomplete="name" placeholder="e.g. Sam Patel"></div><div><label for="he">Work email</label><input id="he" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div></div>
       <input type="hidden" name="code" id="hc">
       <label class="dm"><input type="checkbox" name="dm"> I'm responsible for this business's utility bills</label>
       <p class="ferr" role="alert"></p>
@@ -580,43 +624,13 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     </form>
     <div class="invite after" id="invNote" hidden><span class="hand" id="invFor">Your invitation</span><p class="invh"><b>Here's the deal, plainly.</b></p><ul class="deal"><li>Your report is free and comes by email. No card details.</li><li>No sales calls, and no obligation.</li><li>We only pass your details to a broker if you ask us to.</li><li>If you then switch through that broker, the supplier pays them a commission, usually built into your price, and part of it comes to us.</li></ul><p>Your invitation also covers the Contract Check (£19.99) and an expert introduction (£29.99), £79.97 in all. If you'd like to return the favour, send us a recent bill for each utility, so your report can use your real figures.</p></div>
   </div>
-  <div class="tool-r scene" aria-hidden="true">
-    <svg class="street" viewBox="0 0 520 360" fill="none" stroke="#2f4a35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="430" cy="62" r="24" fill="#f2c45a" stroke="#d99a1e"/>
-      <path d="M430 24v-10M430 110v-10M392 62h-10M478 62h-10M403 35l-7-7M464 96l7 7M457 35l7-7M403 89l-7 7" stroke="#d99a1e"/>
-      <path d="M60 70c8-14 30-14 36 0c12-4 22 6 18 16H52c-6-8 0-18 8-16z" fill="#fff" stroke="#9fb39a"/>
-      <path d="M250 50c8-12 26-12 32 0c10-3 18 5 15 13h-52c-5-6 0-15 5-13z" fill="#fff" stroke="#9fb39a"/>
-      <path d="M10 330h500" />
-      <!-- office block -->
-      <rect x="300" y="120" width="120" height="210" fill="#e4ebdc"/>
-      <path d="M300 120h120M318 140h20v22h-20zM350 140h20v22h-20zM382 140h20v22h-20zM318 176h20v22h-20zM350 176h20v22h-20zM382 176h20v22h-20zM318 212h20v22h-20zM350 212h20v22h-20zM382 212h20v22h-20zM318 248h20v22h-20zM382 248h20v22h-20zM348 290h24v40h-24z"/>
-      <path d="M312 120v-14h96v14M330 106l6-14h48l6 14" fill="#cfdcc4"/>
-      <path d="M338 92l8 4l8-4l8 4l8-4l8 4l8-4" stroke="#6d8f62"/>
-      <!-- cafe with awning -->
-      <path d="M150 330V200h130v130" fill="#fff"/>
-      <path d="M140 200h150l-10 26H150z" fill="#f2c45a"/>
-      <path d="M160 200l-6 26M185 200l-4 26M210 200v26M235 200l4 26M260 200l6 26" />
-      <path d="M150 172h130v28H150z" fill="#e4ebdc"/>
-      <path d="M170 248h44v50h-44zM230 248h34v82h-34z"/>
-      <path d="M176 300v-8h32v8" />
-      <circle cx="257" cy="292" r="2" fill="#2f4a35"/>
-      <!-- shop / house with pitched roof -->
-      <path d="M30 330V230l55-44l55 44v100" fill="#fff"/>
-      <path d="M22 236l63-52l63 52" />
-      <path d="M100 196v-26h16v40" fill="#cfdcc4"/>
-      <path d="M48 252h28v26H48zM62 252v26M48 265h28M96 270h26v60H96z"/>
-      <!-- tree -->
-      <path d="M470 330v-60" />
-      <path d="M470 280c-26 0-30-34-12-44c-4-22 26-30 32-12c20 0 22 30 6 38c4 14-12 22-26 18z" fill="#cfdcc4"/>
-      <!-- meter -->
-      <rect x="440" y="290" width="22" height="30" rx="3" fill="#fff"/>
-      <path d="M445 300h12M446 310l5-6l5 6" stroke="#d99a1e"/>
-    </svg>
-    <div class="stack">
-      <img src="report/page-2.webp" alt="" class="p2">
-      <img src="report/page-1.webp" alt="" class="p1">
-    </div>
-    <p class="stack-cap">A real report. We've hidden the business's name.</p>
+  <div class="tool-r hero-report">
+    <a class="hr-pages" href="report/page-1.webp" data-lb="lastbank" aria-label="Open the example report">
+      <img src="report/page-4.webp" alt="" class="hp3">
+      <img src="report/page-2.webp" alt="" class="hp2">
+      <img src="report/page-1.webp" alt="Page one of a real report, with the business name hidden" class="hp1">
+    </a>
+    <p class="hr-cap"><b>A real report for a bar and restaurant.</b> 9 pages, 21 sources, name hidden. <a href="report/page-1.webp" data-lb="lastbank">Read it</a></p>
   </div>
 </section>
 
@@ -696,29 +710,15 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 <section id="read" class="band">
   <div class="sec-h"><div class="num">Inside a report</div><div><h2>Written for one business, not a template</h2><p>This one was for a bar and restaurant: 9 pages, 21 sources.</p></div></div>
   <div class="cards4">
-    <figure class="rc"><figcaption><i class="lab c">CHECKED</i> Their building's energy rating, explained</figcaption><a class="rc-img" href="report/crop-epc.webp" target="_blank" rel="noopener"><img src="report/crop-epc.webp" alt="The report's section on the building's energy rating" loading="lazy"><span class="zoom">Open full size</span></a></figure>
-    <figure class="rc"><figcaption><i class="lab e">ESTIMATE</i> A yearly cost, with the sums shown</figcaption><a class="rc-img" href="report/crop-benchmark.webp" target="_blank" rel="noopener"><img src="report/crop-benchmark.webp" alt="The report's working for the yearly cost estimate" loading="lazy"><span class="zoom">Open full size</span></a></figure>
-    <figure class="rc"><figcaption><i class="lab q">QUESTION</i> The questions to ask about your deal</figcaption><a class="rc-img" href="report/crop-deemed.webp" target="_blank" rel="noopener"><img src="report/crop-deemed.webp" alt="The report's section on what happens without a contract" loading="lazy"><span class="zoom">Open full size</span></a></figure>
-    <figure class="rc"><figcaption><i class="lab c">CHECKED</i> Waste, water and phone lines too</figcaption><a class="rc-img" href="report/crop-waste.webp" target="_blank" rel="noopener"><img src="report/crop-waste.webp" alt="The report's section on waste and recycling rules" loading="lazy"><span class="zoom">Open full size</span></a></figure>
+    <figure class="rc"><figcaption><i class="lab c">CHECKED</i> Their building's energy rating, explained</figcaption><a class="rc-img" href="report/crop-epc.webp" data-lbcrop><img src="report/crop-epc.webp" alt="The report's section on the building's energy rating" loading="lazy"><span class="zoom">Open full size</span></a></figure>
+    <figure class="rc"><figcaption><i class="lab e">ESTIMATE</i> A yearly cost, with the sums shown</figcaption><a class="rc-img" href="report/crop-benchmark.webp" data-lbcrop><img src="report/crop-benchmark.webp" alt="The report's working for the yearly cost estimate" loading="lazy"><span class="zoom">Open full size</span></a></figure>
+    <figure class="rc"><figcaption><i class="lab q">QUESTION</i> The questions to ask about your deal</figcaption><a class="rc-img" href="report/crop-deemed.webp" data-lbcrop><img src="report/crop-deemed.webp" alt="The report's section on what happens without a contract" loading="lazy"><span class="zoom">Open full size</span></a></figure>
+    <figure class="rc"><figcaption><i class="lab c">CHECKED</i> Waste, water and phone lines too</figcaption><a class="rc-img" href="report/crop-waste.webp" data-lbcrop><img src="report/crop-waste.webp" alt="The report's section on waste and recycling rules" loading="lazy"><span class="zoom">Open full size</span></a></figure>
   </div>
 
   <div class="examples" id="examples">
     <div class="exhead"><span class="hand">Not a bar? Here are six more.</span><p>Real businesses, names hidden. Pick the one closest to yours.</p></div>
-    <div class="extabs" role="tablist" id="exTabs"></div>
-    <div class="exview">
-      <div class="paper exsheet"><img id="exImg" alt=""><div class="expager"><button type="button" id="exPrev" aria-label="Previous page">&larr;</button><span id="exPg"></span><button type="button" id="exNext" aria-label="Next page">&rarr;</button></div></div>
-      <div class="excard">
-        <span class="mono" id="exKind"></span>
-        <h3 id="exTitle"></h3>
-        <dl>
-          <dt><i class="lab c">CHECKED</i> Energy rating</dt><dd id="exRate"></dd>
-          <dt><i class="lab e">ESTIMATE</i> Typical energy cost</dt><dd id="exEst"></dd>
-          <dt>Worth knowing</dt><dd id="exPoint"></dd>
-        </dl>
-        <p class="small">Estimates use typical figures for similar buildings and average prices. They are not the business's real bills, which we haven't seen.</p>
-        <a class="btn line" id="exPdf" target="_blank" rel="noopener">Read the whole report (PDF)</a>
-      </div>
-    </div>
+    <div class="excards" id="exCards"></div>
   </div>
 </section>
 
@@ -769,7 +769,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
         <div><label for="bb">Business name</label><input id="bb" name="business" autocomplete="organization"></div>
         <div><label for="bp">Postcode of the premises</label><input id="bp" name="postcode" autocomplete="postal-code"></div>
       </div>
-      <div class="hf-row one"><div><label for="be">Work email</label><input id="be" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div></div>
+      <div class="hf-row two"><div><label for="bn">Your name</label><input id="bn" name="fullname" autocomplete="name" placeholder="e.g. Sam Patel"></div><div><label for="be">Work email</label><input id="be" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div></div>
       <input type="hidden" name="code" id="bc">
       <label class="dm"><input type="checkbox" name="dm"> I'm the owner, director or manager responsible for this business's utility bills</label>
       <p class="ferr" role="alert"></p>
@@ -838,6 +838,14 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     </div>
   </div>
 </div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbT">
+  <div class="lb-box" id="lbBox">
+    <div class="lb-top"><div><p class="lb-t" id="lbT"></p><p class="lb-sub" id="lbSub"></p></div><button type="button" class="lb-x" id="lbClose" aria-label="Close">&times;</button></div>
+    <img id="lbImg" alt="">
+    <div class="lb-bar"><button type="button" id="lbPrev" aria-label="Previous page">&larr; Back</button><span id="lbPg"></span><button type="button" id="lbNext" aria-label="Next page">Next &rarr;</button></div>
+    <p class="lb-pdf"><a id="lbPdf" target="_blank" rel="noopener" hidden>Download the whole report (PDF)</a></p>
+  </div>
+</div>
 <script>
 (function(){
   const STEPS=[
@@ -897,17 +905,24 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     let last='';const run=()=>{const pc=f.postcode.value.trim(),biz=f.business.value.trim();if(pc+'|'+biz===last)return;last=pc+'|'+biz;clearTimeout(t);f.dataset.found='';
       if(!PC.test(pc)||!biz){out.className='pcheck';out.textContent='';return}
       out.className='pcheck on wait';out.textContent='Checking the public records for '+biz+' at '+pc.toUpperCase()+'…';
-      t=setTimeout(()=>{f.dataset.found='1';out.className='pcheck on ok';out.textContent='Found: we have enough public records for your report. (Test version: every full postcode is accepted.)'},TEST?50:900)};
+      t=setTimeout(()=>{const P=pc.toUpperCase(),tc=x=>x.replace(/\b\w/g,c=>c.toUpperCase()),base=tc(biz.replace(/^the\s+/i,'').replace(/\s+(ltd|limited)\.?$/i,''));
+        const cands=[{n:base+' Ltd',a:'12 Market Place, '+P,w:'Company, energy certificate and food hygiene rating at this address'},{n:'The '+base,a:'3 Station Road, '+P,w:'Energy certificate at this address'}];
+        out.className='pcheck on pick';out.innerHTML='<b>Is this your business?</b><span class="pm"></span><span class="pmnote">Test version: these matches are made up from what you typed.</span>';
+        const pm=out.querySelector('.pm');
+        const choose=(txt,ok)=>{f.dataset.found='1';f.dataset.match=txt;out.className='pcheck on ok';out.innerHTML='';const t1=document.createElement('span');t1.textContent=ok?'Found: '+txt+'. We have enough public records for your report.':'No problem. We\'ll find your premises by hand and email you to confirm before anything is charged.';const ch=document.createElement('button');ch.type='button';ch.className='pmch';ch.textContent='Change';ch.onclick=()=>{last='';run()};out.append(t1,' ',ch)};
+        cands.forEach(c=>{const b=document.createElement('button');b.type='button';b.innerHTML='<strong></strong><span></span><em></em>';b.children[0].textContent=c.n;b.children[1].textContent=c.a;b.children[2].textContent=c.w;b.onclick=()=>choose(c.n+', '+c.a,true);pm.appendChild(b)});
+        const no=document.createElement('button');no.type='button';no.className='pmno';no.textContent='None of these';no.onclick=()=>choose('',false);pm.appendChild(no)},TEST?50:900)};
     f.postcode.addEventListener('input',run);f.business.addEventListener('input',run);f.postcode.addEventListener('blur',run);});
   function check(f){
     const errs=[],biz=f.business.value.trim(),email=f.email.value.trim().toLowerCase();
     f.querySelectorAll('input').forEach(i=>i.classList.remove('bad'));
     if(!biz){errs.push('Please enter the business name.');f.business.classList.add('bad')}
+    if(f.fullname&&!f.fullname.value.trim()){errs.push('Please enter your name.');f.fullname.classList.add('bad')}
     const m=email.match(/^[^\s@]+@([a-z0-9-]+(\.[a-z0-9-]+)+)$/);
     if(!m){errs.push('Please enter your work email address.');f.email.classList.add('bad')}
     else if((FREE.includes(m[1])||/^(gmail|yahoo|hotmail|outlook|live|aol|icloud)\./.test(m[1]))&&!namesBusiness(email.split('@')[0],biz)){errs.push('Please use your company email address. A Gmail, Hotmail or similar address is only accepted if it includes your business name.');f.email.classList.add('bad')}
     if(f.postcode&&!PC.test(f.postcode.value.trim())){errs.push('Please enter the full postcode of your premises.');f.postcode.classList.add('bad')}
-    else if(f.postcode&&f.dataset.found!=='1'){errs.push('Please wait a moment while we check the public records for your premises.')}
+    else if(f.postcode&&f.dataset.found!=='1'){errs.push('Please confirm which business is yours, just under the postcode.')}
     if(!f.dm.checked)errs.push('Please confirm you\'re responsible for the utility bills.');
     return errs;
   }
@@ -980,17 +995,25 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     {k:'solicitors',slug:'4-office-tunbridge-wells',kind:'Solicitors',town:'Tunbridge Wells',pages:6,title:'A firm of solicitors with offices in two towns',rate:'E',est:'About £10,500 a year before VAT',point:'The building has air conditioning, but no inspection shows on the public register.'},
     {k:'coffee',slug:'5-manufacturer-penryn',kind:'Coffee roaster',town:'Penryn',pages:7,title:'A speciality coffee roaster with its own café',rate:'C',est:'£3,800 to £8,500 a year before VAT, for the building',point:"The roaster's own energy use comes on top of the building figure."},
     {k:'care',slug:'6-care-home-southport',kind:'Nursing home',town:'Southport',pages:7,title:'A 24-bed nursing home',rate:'B',est:'About £23,000 a year before VAT',point:'It should pay 5% VAT rather than 20%, and no extra energy tax. About £3,450 a year is at stake.'}];
-  let exCur=0,exPage=1;
-  function exShow(i,pg){exCur=i;exPage=pg||1;const e=EX[i];
-    document.querySelectorAll('#exTabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
-    $('exImg').src='examples/'+e.slug+'/page-'+exPage+'.webp';$('exImg').alt='Page '+exPage+' of the '+e.kind.toLowerCase()+' report, '+e.town+', with the name hidden';
-    $('exPg').textContent='Page '+exPage+' of '+e.pages;$('exPrev').disabled=exPage<=1;$('exNext').disabled=exPage>=e.pages;
-    $('exKind').textContent=e.kind+', '+e.town;$('exTitle').textContent=e.title;
-    $('exRate').textContent=e.rate;$('exEst').textContent=e.est;$('exPoint').textContent=e.point;$('exPdf').href='examples/'+e.slug+'/report-name-hidden.pdf'}
-  EX.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML='<b>'+e.kind+'</b> <span>'+e.town+'</span>';b.onclick=()=>exShow(i);$('exTabs').appendChild(b)});
-  $('exPrev').onclick=()=>exShow(exCur,exPage-1);$('exNext').onclick=()=>exShow(exCur,exPage+1);
-  const sec=(qs.get('sector')||'').toLowerCase();exShow(Math.max(0,EX.findIndex(e=>sec&&(e.k.startsWith(sec)||e.kind.toLowerCase().includes(sec)))));
-  document.querySelectorAll('[data-ex]').forEach(a=>a.addEventListener('click',()=>exShow(Math.max(0,EX.findIndex(e=>e.k===a.dataset.ex)))));
+  // lightbox (13 Dec)
+  const LB={lastbank:{t:'Bar and restaurant',sub:'Name hidden. 9 pages, 21 sources.',imgs:[1,2,3,4,5,6,7,8,9].map(p=>'report/page-'+p+'.webp')}};
+  EX.forEach(e=>LB[e.k]={t:e.kind+', '+e.town,sub:e.point,imgs:Array.from({length:e.pages},(_,i)=>'examples/'+e.slug+'/page-'+(i+1)+'.webp'),pdf:'examples/'+e.slug+'/report-name-hidden.pdf'});
+  const crops=[...document.querySelectorAll('[data-lbcrop]')];
+  LB.crops={t:'Inside a report',imgs:crops.map(a=>a.getAttribute('href')),caps:crops.map(a=>a.closest('figure').querySelector('figcaption').textContent.trim())};
+  let lbSet=null,lbI=0,lbBack=null;
+  function lbDraw(){const d=LB[lbSet];$('lbImg').src=d.imgs[lbI];$('lbImg').alt=(d.caps?d.caps[lbI]:d.t+', page '+(lbI+1));
+    $('lbT').textContent=d.caps?d.caps[lbI]:d.t;$('lbSub').textContent=d.caps?'':d.sub;$('lbPg').textContent=(d.caps?'':'Page ')+(lbI+1)+' of '+d.imgs.length;
+    $('lbPrev').disabled=lbI<=0;$('lbNext').disabled=lbI>=d.imgs.length-1;$('lbPdf').hidden=!d.pdf;if(d.pdf)$('lbPdf').href=d.pdf;$('lbBox').scrollTop=0}
+  function lbOpen(set,i){lbSet=set;lbI=i||0;lbBack=document.activeElement;lbDraw();$('lb').hidden=false;document.body.style.overflow='hidden';$('lbClose').focus()}
+  function lbShut(){$('lb').hidden=true;document.body.style.overflow='';if(lbBack)lbBack.focus()}
+  $('lbPrev').onclick=()=>{if(lbI>0){lbI--;lbDraw()}};$('lbNext').onclick=()=>{if(lbI<LB[lbSet].imgs.length-1){lbI++;lbDraw()}};
+  $('lbClose').onclick=lbShut;$('lb').addEventListener('click',e=>{if(e.target.id==='lb')lbShut()});
+  document.addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')lbShut();if(e.key==='ArrowRight')$('lbNext').click();if(e.key==='ArrowLeft')$('lbPrev').click()});
+  document.querySelectorAll('[data-lb]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lbOpen(a.dataset.lb)}));
+  crops.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();lbOpen('crops',i)}));
+  EX.forEach(e=>{const b=document.createElement('button');b.type='button';b.className='excard2';b.innerHTML='<img src="examples/'+e.slug+'/page-1.webp" alt="" loading="lazy"><span class="exk"><b>'+e.kind+'</b> '+e.town+'</span><span class="exe">'+e.est+'</span><span class="exo">Open the report</span>';b.onclick=()=>lbOpen(e.k);$('exCards').appendChild(b)});
+  document.querySelectorAll('[data-ex]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();lbOpen(a.dataset.ex)}));
+  const sec=(qs.get('sector')||'').toLowerCase();if(sec){const k=EX.find(e=>e.k.startsWith(sec)||e.kind.toLowerCase().includes(sec));if(k)setTimeout(()=>lbOpen(k.k),300)}
   $('bAgain').addEventListener('click',()=>{close();setTimeout(()=>{const f=document.querySelector('.heroform');window.scrollTo({top:0,behavior:'smooth'});f.business.focus()},350)});
   $('bSee').addEventListener('click',()=>close());
   document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('pay').classList.contains('on'))$('pay').classList.remove('on');else if($('build').classList.contains('on'))close()});
