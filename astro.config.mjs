@@ -1,14 +1,15 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { retiredBlogRedirects } from './retired-blog-posts.mjs';
 
-// Old WordPress addresses that moved. Blog posts keep their exact old addresses (/{category}/{slug}/).
+// Old WordPress addresses that moved. The old blog posts were removed; their addresses are in retired-blog-posts.mjs.
 const redirects = {
   '/about-us-2': '/about/',
   '/contact-us-2': '/contact/',
   '/our-services': '/services/',
-  '/news': '/blog/',
-  '/blog2': '/blog/',
+  '/news': '/',
+  '/blog2': '/',
   '/business-utility-quotes': '/get-a-quote/',
   '/utilities-quotation': '/get-a-quote/',
   '/forms': '/get-a-quote/',
@@ -31,9 +32,10 @@ const redirects = {
   '/service/financial-research': '/services/',
   '/service/quality-resourcing': '/services/',
   '/service/brand-promotion': '/services/',
-  '/category/energy-brokers': '/energy-brokers/',
-  '/category/industry-analysis': '/industry-analysis/',
+  '/category/energy-brokers': '/faqs/',
+  '/category/industry-analysis': '/services/',
   '/broker-dashboard': '/become-a-broker/',
+  ...retiredBlogRedirects,
 };
 
 // Cloudflare Pages reads dist/_redirects and answers with a real 301 before serving any file.
