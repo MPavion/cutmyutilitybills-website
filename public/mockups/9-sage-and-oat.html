@@ -232,6 +232,9 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .guar-src{display:block;margin-top:6px;font-size:12.5px;color:var(--soft)}
 .guar-src a{color:inherit}
 .guar-line sup,.guar sup{font-size:.7em;line-height:0}
+.hswitch{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;gap:6px;align-items:center;background:#1f2d24;color:#fff;font:600 13px/1 Figtree,sans-serif;padding:8px 10px;border-radius:10px;opacity:.92}
+.hswitch button{font:inherit;border:1px solid #fff6;background:none;color:#fff;border-radius:6px;padding:5px 9px;cursor:pointer}
+.hswitch button.on{background:#e3a83b;color:#1f2d24;border-color:#e3a83b}
 .codeline{display:none;justify-content:space-between;padding:10px 0;border-bottom:1px solid #dde3ee;font-size:16px}
 .codeline.on{display:flex}
 .paybox .line{margin-top:0}
@@ -647,8 +650,8 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 
 <section class="tool band">
   <div class="tool-l">
-    <h1>Is your business paying a utility price it never agreed to?</h1>
-    <p class="lede8">Many businesses do, and never find out. For £29.99 we read the public records for your premises, whether you own or rent, and write you one report on your energy, water, waste and phone lines. Every source is shown, and every point is marked Checked, Estimate or Question. If it is not useful to you, we refund you in full within 30 days.</p>
+    <h1 id="heroH">Is your business wasting money on its utility bills?</h1>
+    <p class="lede8"><span id="heroL">Many businesses pay the wrong VAT rate, a default price they never agreed to, or a charge they could stop. Most never find out.</span> For £29.99 we read the public records for your premises, whether you own or rent, and write you one report on your energy, water, waste and phone lines. Every source is shown, and every point is marked Checked, Estimate or Question. If it is not useful to you, we refund you in full within 30 days.</p>
     <ul class="getlist">
         <li><b>What similar businesses spend.</b> What premises like yours usually pay for electricity and gas each year, with the sums shown, so you can compare it with your own bill.</li>
         <li><b>Costly mistakes.</b> The wrong VAT rate, energy tax you may not need to pay, or a default price you never agreed to.</li>
@@ -1045,6 +1048,24 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
   document.querySelectorAll('.dlv-long').forEach(function(e){e.textContent='Order now and you get your report by 3pm '+dayTxt+'.'});
   var h=document.getElementById('heroEye');if(h&&!h.querySelector('.dlv-long'))h.append(' Order now and you get your report by 3pm '+dayTxt+'.');
   window.dlvWhen=dayTxt;
+})();
+</script>
+
+<div class="hswitch" id="hswitch"><span>Mock-up only. Headline:</span></div>
+<script>
+(function(){
+  const V={
+    A:['Is your business wasting money on its utility bills?','Many businesses pay the wrong VAT rate, a default price they never agreed to, or a charge they could stop. Most never find out.'],
+    B:['One wrong VAT rate could cost a nursing home £3,450 a year. What is your business overpaying for?','Mistakes like this are easy to miss on a bill. Your report checks your business for them.'],
+    C:['Find out where your business pays too much for its utilities','The wrong VAT rate, a default price you never agreed to, or a charge you could stop: your report checks for each one.'],
+    D:['Is your business paying a utility price it never agreed to?','Many businesses do, and never find out.']
+  };
+  const box=document.getElementById('hswitch');
+  function set(k){document.getElementById('heroH').textContent=V[k][0];document.getElementById('heroL').textContent=V[k][1];
+    box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+    const u=new URL(location);u.searchParams.set('h',k);history.replaceState(null,'',u)}
+  Object.keys(V).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.dataset.k=k;b.onclick=()=>set(k);box.appendChild(b)});
+  const q=(new URLSearchParams(location.search).get('h')||'A').toUpperCase();set(V[q]?q:'A');
 })();
 </script>
 </body>
