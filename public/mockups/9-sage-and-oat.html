@@ -232,6 +232,9 @@ input.bad{border-color:var(--pen)!important;background:#fff6f5}
 .guar-src{display:block;margin-top:6px;font-size:12.5px;color:var(--soft)}
 .guar-src a{color:inherit}
 .guar-line sup,.guar sup{font-size:.7em;line-height:0}
+.hswitch{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;gap:6px;align-items:center;background:#1f2d24;color:#fff;font:600 13px/1 Figtree,sans-serif;padding:8px 10px;border-radius:10px;opacity:.92}
+.hswitch button{font:inherit;border:1px solid #fff6;background:none;color:#fff;border-radius:6px;padding:5px 9px;cursor:pointer}
+.hswitch button.on{background:#e3a83b;color:#1f2d24;border-color:#e3a83b}
 .codeline{display:none;justify-content:space-between;padding:10px 0;border-bottom:1px solid #dde3ee;font-size:16px}
 .codeline.on{display:flex}
 .paybox .line{margin-top:0}
@@ -647,8 +650,8 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 
 <section class="tool band">
   <div class="tool-l">
-    <h1>Is your business wasting money on its utility bills?</h1>
-    <p class="lede8"><span>Many businesses pay the wrong VAT rate, a default price they never agreed to, or a charge they could stop. Most never find out.</span> <b class="lede-ex">For example, a nursing home in Southport could pay about £3,450 a year less if its energy is charged at the correct 5% VAT rate instead of 20%.</b> For £29.99 we read the public records for your premises, whether you own or rent, and write you one report on your energy, water, waste and phone lines. Every source is shown, and every point is marked Checked, Estimate or Question. If it is not useful to you, we refund you in full within 30 days.</p>
+    <h1 id="heroH">Is your business wasting money on its utility bills?</h1>
+    <p class="lede8"><span id="heroL">Many businesses pay the wrong VAT rate, a default price they never agreed to, or a charge they could stop. Most never find out.</span> <b class="lede-ex" id="heroX">For example, a nursing home in Southport could pay about £3,450 a year less if its energy is charged at the correct 5% VAT rate instead of 20%.</b> For £29.99 we read the public records for your premises, whether you own or rent, and write you one report on your energy, water, waste and phone lines. Every source is shown, and every point is marked Checked, Estimate or Question. If it is not useful to you, we refund you in full within 30 days.</p>
     <ul class="getlist">
         <li><b>What similar businesses spend.</b> What premises like yours usually pay for electricity and gas each year, with the sums shown, so you can compare it with your own bill.</li>
         <li><b>Costly mistakes.</b> The wrong VAT rate, energy tax you may not need to pay, or a default price you never agreed to.</li>
@@ -683,7 +686,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 
 
 <section id="checked" class="band">
-  <div class="sec-h"><div class="num">What you'll find out</div><div><h2>Six checks that could stop you overpaying</h2><p>Each check answers a question that business owners ask us. The examples come from our real reports.</p></div></div>
+  <div class="sec-h"><div class="num">What you'll find out</div><div><h2>How your report checks six ways your business could be overpaying</h2><p>Each check answers a question that business owners ask us. The examples come from our real reports.</p></div></div>
   <div class="qgrid">
     <article class="qcard"><h3>Does my business pay more for energy than similar businesses?</h3><p>We calculate how much energy premises of your type and size usually use in a year, and how much it costs. We show the calculation. You can see if your bill is higher, and why.</p><p class="proof"><i class="lab e">ESTIMATE</i> A butcher's in Ludlow: £6,400 to £12,000 a year before VAT. Its fridges and display counters push it towards the top of that range. If your bill is higher than the range for your business, ask your supplier why.</p><a class="seeit" href="#examples" data-ex="butcher">See the butcher's report</a></article>
     <article class="qcard hl"><h3>Am I on the wrong price or the wrong VAT rate?</h3><p>We check two common mistakes. You may pay a default price that you never agreed to. You may pay 20% VAT when the correct rate is 5%.</p><p class="proof"><i class="lab e">ESTIMATE</i> <b>£3,450 a year less with the correct VAT rate.</b> A nursing home in Southport can qualify for 5% VAT instead of 20%, and no extra energy tax.</p><a class="seeit" href="#examples" data-ex="care">See the nursing home report</a></article>
@@ -705,7 +708,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 
 <section class="deadlines band" aria-labelledby="dlH">
   <div class="dl-in">
-    <h2 id="dlH">Three dates that can cost your business money if you miss them</h2>
+    <h2 id="dlH">Three dates in 2027 that can cost your business money if you miss them</h2>
     <ol class="dl">
       <li><time>January 2027 · UK</time><b>Old phone lines switched off</b>The old phone network is closing. Most lines should move to the new digital network by the end of January 2027. Your provider does not know what is connected to your line, so you must check.<span class="dl-if"><b>If you do nothing:</b> your card machine may stop taking payments, and your burglar alarm or lift phone may not be able to call for help.</span></li>
       <li><time>31 March 2027 · England</time><b>Recycling rules for every workplace</b>Waste must be sorted into dry recycling, food waste and general waste. Businesses with 10 or more full-time staff must already do this. Wales has its own rules since April 2024. Scotland and Northern Ireland also have their own rules.<span class="dl-if"><b>If you do nothing:</b> your business will break the law. The Environment Agency checks workplaces and can take action, including fines.</span></li>
@@ -731,7 +734,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 </section>
 
 <section id="smallprint" class="band">
-  <div class="sec-h"><div class="num">Contract terms</div><div><h2>Three contract terms that can raise your price without you noticing</h2><p><b>Same electricity and gas. Same cables. Very different prices.</b> The difference is the contract, and most owners never see how theirs compares. Your report tells you which of these to check.</p></div></div>
+  <div class="sec-h"><div class="num">Contract terms</div><div><h2>Could your contract raise your price without you noticing? Three terms to look for</h2><p><b>Same electricity and gas. Same cables. Very different prices.</b> The difference is the contract, and most owners never see how theirs compares. Your report tells you which of these to check.</p></div></div>
   <div class="sp3">
     <div><h3>Default prices</h3><p>If your business never agreed an energy contract, you probably pay a default price. The energy regulator says default prices are usually higher.</p></div>
     <div><h3>Automatic renewals</h3><p>Many energy contracts, and some waste contracts, continue for another year if you do not cancel in time. The new price can be higher.</p></div>
@@ -740,7 +743,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 </section>
 
 <div class="disclose" id="paid">
-  <h2>How we're paid, in full</h2>
+  <h2>How we're paid, and why you never pay more because of us</h2>
   <div>
     <p><b>The report:</b> £29.99, paid once. No subscription. Optional extras: the Contract Check (£19.99) reads up to five of your contracts or bills, and Specialist help (£29.99) gives you at least 30 minutes with a broker or industry specialist, who reads your bills first. For example, they can help you claim back VAT you were overcharged, or help you settle a dispute or misunderstanding with a supplier. The fee pays for the specialist's time. Commission only applies if you later agree a contract through a broker.</p>
     <p><b>Brokers:</b> we work with three brokers. Each one knows different types of business. We match you to one by your type of business and the size of your contract, and by how quickly they answer and what our other clients say about them. We tell you who they are before we share anything. You don't pay a broker directly. If you take out a contract through one, the supplier pays the broker a commission. Our share comes out of the broker's commission. You do not pay a penny more because we introduced you. The broker must tell you their commission before you agree the contract. If you paid for Specialist help, that fee covers the specialist's time only.</p>
@@ -770,7 +773,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 <section id="start" class="again">
   <div class="again-in">
     <div>
-      <h2>Find out if your business is paying too much</h2>
+      <h2>See where your business could pay less, or get your money back</h2>
       <p id="signP">£29.99 one-off. <span class="guar"><b>Our guarantee:</b> Simple changes often cut a business's energy use by 5 to 10%.<sup>*</sup> Some reports find more: one nursing home could pay about £3,450 a year less if its energy is charged at the correct 5% VAT rate instead of 20%. We're confident your report will show you real ways to cut your costs. If you don't agree, tell us within 30 days and we'll refund you in full. No questions asked.<small class="guar-src">* Source: <a href="https://netregs.org.uk/environmental-topics/carbon-reduction-and-efficiency/energy-efficiency/simple-ways-to-save-energy" rel="noopener">NetRegs</a>, guidance from the UK environment agencies: "Savings of 5 to 10 per cent are common."</small></span> <span class="dlv-long">Order before 12 noon on a working day, and you get your report at 3pm.</span></p>
       <p class="small">You do not have to use a broker after you read it.</p>
     </div>
@@ -1045,6 +1048,25 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
   document.querySelectorAll('.dlv-long').forEach(function(e){e.textContent='Order now and you get your report by 3pm '+dayTxt+'.'});
   var h=document.getElementById('heroEye');if(h&&!h.querySelector('.dlv-long'))h.append(' Order now and you get your report by 3pm '+dayTxt+'.');
   window.dlvWhen=dayTxt;
+})();
+</script>
+
+<div class="hswitch" id="hswitch"><span>Mock-up only. Headline:</span></div>
+<script>
+(function(){
+  const L='Many businesses pay the wrong VAT rate, a default price they never agreed to, or a charge they could stop. Most never find out.';
+  const V={
+    1:['A wrong VAT rate could cost a nursing home £3,450 a year. What is your business overpaying for?','The wrong VAT rate, a default price you never agreed to, or a charge you could stop: your report checks your business for each one.',false],
+    2:['How to find out if your business is overpaying for its utilities, for £29.99',L,true],
+    3:['Do you know if your business pays the right VAT rate on its energy?','Many businesses don\'t. The wrong VAT rate is one of several mistakes your report checks for, with a default price you never agreed to and charges you could stop.',true],
+    4:['Is your business wasting money on its utility bills?',L,true]
+  };
+  const box=document.getElementById('hswitch');
+  function set(k){const v=V[k];document.getElementById('heroH').textContent=v[0];document.getElementById('heroL').textContent=v[1];document.getElementById('heroX').hidden=!v[2];
+    box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+    const u=new URL(location);u.searchParams.set('h',k);history.replaceState(null,'',u)}
+  Object.keys(V).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.dataset.k=k;b.onclick=()=>set(k);box.appendChild(b)});
+  const q=new URLSearchParams(location.search).get('h')||'1';set(V[q]?q:'1');
 })();
 </script>
 </body>
