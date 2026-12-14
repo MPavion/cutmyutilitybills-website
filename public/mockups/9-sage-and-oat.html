@@ -679,8 +679,8 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 
 <section class="tool band">
   <div class="tool-l">
-    <h1 id="heroH">Is your business wasting money on its utility bills?</h1>
-    <p class="lede8"><span id="heroL">The wrong VAT rate on energy. Water bills based on estimates. Waste that breaks the new recycling rules. Card machines on a phone line that is closing. Your report checks your business for each one.</span> <b class="lede-ex" id="heroX">For example, a nursing home in Southport could pay about £3,450 a year less if its energy is charged at the correct 5% VAT rate instead of 20%.</b> For £29.99 we check the public records for your premises, whether you own or rent, and send you one report on your energy, water, waste and phone lines.</p>
+    <h1 id="heroH">Electricity, gas and water are the same whoever supplies them. Only the logo and the price change.</h1>
+    <p class="lede8"><span id="heroL">So why pay more than you need to? Your report shows where your business could pay less.</span> <b class="lede-ex" id="heroX">For example, a nursing home in Southport could pay about £3,450 a year less if its energy is charged at the correct 5% VAT rate instead of 20%.</b> For £29.99 we check the public records for your premises, whether you own or rent, and send you one report on your energy, water, waste and phone lines.</p>
     <ul class="getlist gicons"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg><span><b>Energy</b>what similar premises pay, the VAT rate, default prices</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span><b>Water</b>whether your bills use real meter readings</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span><b>Waste and recycling</b>the new rules, and who collects what</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span><b>Phone lines and card machines</b>what stops working when old lines close</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Your deadlines</b>the 2027 dates that apply to you</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01"/></svg><span><b>Your questions</b>one list to ask each supplier</span></li></ul>
     
     <a class="hr-mini" href="report/page-1.webp" data-lb="lastbank">
@@ -1080,12 +1080,10 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 <div class="hswitch" id="hswitch"><span>Mock-up only. Headline:</span></div>
 <script>
 (function(){
-  const L='Many businesses pay the wrong VAT rate, a default price they never agreed to, or a charge they could stop. Most never find out.';
   const V={
-    1:['Does your business make these mistakes on its utility bills?','The wrong VAT rate on energy. Water bills based on estimates. Waste that breaks the new recycling rules. Card machines on a phone line that is closing. Your report checks your business for each one.',true],
-    2:['A nursing home could pay £3,450 a year less by changing one number on its energy bill: the VAT rate','Mistakes like this are easy to miss. Your report checks your business for the wrong VAT rate, a default price you never agreed to, and charges you could stop.',false],
-    3:['To business owners who think their utility bills are too high, but don\'t know where to look',L,true],
-    4:['A wrong VAT rate could cost a nursing home £3,450 a year. What is your business overpaying for?','The wrong VAT rate, a default price you never agreed to, or a charge you could stop: your report checks your business for each one.',false]
+    1:['Electricity, gas and water are the same whoever supplies them. Only the logo and the price change.','So why pay more than you need to? Your report shows where your business could pay less.',false],
+    2:['Can you spot these 5 costly mistakes on your business bills?','The wrong VAT rate on energy. A default price you never agreed to. Water bills based on estimates. Waste that breaks the new recycling rules. A card machine on a phone line that is closing. Your report checks your business for each one.',false],
+    3:['In January 2027 the old phone lines close. Will your card machine and alarm still work?','That is one of the checks in your report. It also checks your energy prices, your water readings and the new recycling rules for your business.',false]
   };
   const box=document.getElementById('hswitch');
   function set(k){const v=V[k];document.getElementById('heroH').textContent=v[0];document.getElementById('heroL').textContent=v[1];document.getElementById('heroX').hidden=!v[2];
