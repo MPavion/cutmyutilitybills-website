@@ -885,9 +885,19 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 [data-look="4"] .stickybar .btn{font-size:18px!important}
 .mo[data-look="4"] .mk.in .mk-ill path,.mo[data-look="4"] .mk.in .mk-ill rect,.mo[data-look="4"] .mk.in .mk-ill circle{stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1.6s .4s var(--ease) forwards}
 @media(max-width:860px){[data-look="4"] .mk{padding:26px 20px}[data-look="4"] .tool-l::before{display:none}[data-look="4"] .tool-l::after{top:-26px;right:2px;width:30px;height:30px}}
+
+/* Look 3 borrows from the sketch look (Martin, 15 Dec): ink drawings with a touch of each mistake's colour, and a red star by the headline. */
+[data-look="3"] .tool-l{position:relative}
+[data-look="3"] .tool-l::after{content:"";position:absolute;right:-6px;top:-10px;width:44px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 3l6 15 16 1-12 10 4 16-14-9-13 9 4-16L3 19l16-1z' fill='%23c8323a' fill-opacity='.8' stroke='%23222' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(12deg)}
+@media(max-width:860px){[data-look="3"] .tool-l::after{top:-28px;right:2px;width:30px;height:30px}}
+[data-look="3"] .mk-ill svg{stroke:#222!important;stroke-width:2.6!important;filter:url(#inkRough)!important}
+[data-look="3"] .mk-ill svg>*:nth-child(odd){stroke:var(--c)!important}
+[data-look="3"] .mk-ill{width:96px;height:96px}
+[data-look="4"] .mk-ill svg{filter:url(#inkRough)}
 </style>
 </head>
 <body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inkRough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter></svg>
 <div class="wrap">
 <header class="bar"><div class="logo">Cut My Utility Bills</div>
 <nav><a href="#checked">What you'll find out</a><a href="#how">How it works</a><a href="#read">Inside a report</a><a href="#paid">How we're paid</a><a href="#fit">Questions</a></nav>
