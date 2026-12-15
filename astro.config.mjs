@@ -18,6 +18,7 @@ const redirects = {
   '/upload-your-utility-bills': '/get-a-quote/',
   '/calendar': '/contact/',
   '/elementor-1979': '/care-homes/',
+  '/print-services': '/case-studies/',
   '/privacy-policy-2': '/terms-conditions/',
   '/privacy-tools': '/terms-conditions/',
   '/privacy-policy': '/terms-conditions/',
