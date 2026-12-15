@@ -1,164 +1,344 @@
 ---
-import { getCollection } from 'astro:content';
+// DRAFT home page, second pass (2026-12-11). Design direction: "the building file". The page reads
+// like a surveyor's evidence file on your premises: an annotated elevation drawing in the hero, the
+// official energy-rating colours as the only bright colours, and the report's own Checked / Estimate /
+// Question marks. Styles here override the site tokens for this page only, so the header and footer
+// show the direction too. Example findings come from one real report (Leads, 2 Dec 2026), business
+// name hidden; get the business's permission before going live. /check/ is not built yet.
+import '@fontsource-variable/archivo/wdth.css';
 import Base from '../layouts/Base.astro';
-import QuoteForm from '../components/QuoteForm.astro';
-import PostCard from '../components/PostCard.astro';
-import Proof from '../components/Proof.astro';
-import { services, steps, faqs } from '../data/content';
 
-const latest = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
-// Short summaries for the numbered service list (full text lives on /services/).
-const short: Record<string, string> = {
-  audits: 'We check whether we can beat or renegotiate your current contracts, with no obligation.',
-  energy: 'Fixed, flexible, pass-through and basket pricing from the whole UK market.',
-  problems: 'We deal with your suppliers as your representative. No more long queues.',
-  contracts: 'We prepare the paperwork, submit it and keep watching your contracts.',
-  'net-zero': 'Greener supply that suits your business, sometimes at no extra cost.',
-  rebates: 'If you have been over-billed, we help you get the money back.',
-  telecoms: 'Cloud or on-site phone systems that cut costs and suit how you work.',
-  internet: 'From fast broadband to dedicated leased lines, matched to your needs.',
-  waste: 'An affordable, reliable collection service for your industry.',
-};
+const checkUrl = '/check/';
+
+// Hero drawing: each marker sits on the part of the building it is about.
+const marks = [
+  { k: 'A', x: 172, y: 78, tag: 'Checked', text: 'Air conditioning, 44 kW. Last inspection on the register expired July 2024.' },
+  { k: 'B', x: 330, y: 176, tag: 'Checked', text: 'Energy certificate E, score 124. A typical similar building scores 87.' },
+  { k: 'C', x: 262, y: 352, tag: 'Question', text: 'Fixed contract, rollover or “deemed” rates? One bill answers it.' },
+  { k: 'D', x: 486, y: 362, tag: 'Checked', text: 'Separate food waste and recycling, required if 10 or more full-time staff.' },
+  { k: 'E', x: 60, y: 120, tag: 'Checked', text: 'Old-style phone lines switch off by January 2027. Card machines can be caught out.' },
+];
+
+const bands = [
+  { b: 'A+', r: 'under 0', c: '#00855a', w: 30 },
+  { b: 'A', r: '0–25', c: '#19b459', w: 38 },
+  { b: 'B', r: '26–50', c: '#8dce46', w: 46 },
+  { b: 'C', r: '51–75', c: '#ffd500', w: 54 },
+  { b: 'D', r: '76–100', c: '#fcaa65', w: 62 },
+  { b: 'E', r: '101–125', c: '#ef8023', w: 70 },
+  { b: 'F', r: '126–150', c: '#e9153b', w: 78 },
+  { b: 'G', r: 'over 150', c: '#9e1a1f', w: 86 },
+];
+
+const findings = [
+  { tag: 'Estimate', title: 'What a venue this size typically spends', text: 'Published benchmarks for 474 m² of restaurant or bar, at the average price UK businesses paid in April to June 2026, come to about £20,000 to £24,000 a year for electricity and gas, before VAT. The report shows the working and why your real bill could differ.', source: 'CIBSE TM46; DESNZ Quarterly Energy Prices' },
+  { tag: 'Question', title: 'Which contract you are really on', text: 'The company was formed in April 2023. If the supply was taken over from the previous occupier without a new contract, it may have started on deemed rates, which Ofgem says are “usually higher than negotiated contract rates”.', source: 'Ofgem, Get a business energy contract' },
+  { tag: 'Checked', title: 'When to fix your next price', text: 'Gas for January to March 2027 was trading around 202p a therm, against about 134p for winter 2027. A contract that starts now carries this winter’s prices; one that starts later may not.', source: 'Wholesale market report, 30 November 2026' },
+  { tag: 'Estimate', title: 'Protections you may not know you have', text: 'Using under 100,000 kWh of electricity or 293,000 kWh of gas a year can make you a microbusiness, with clearer renewal information and a 30-day notice period on rolling contracts.', source: 'Ofgem' },
+];
+
+const tips = [
+  { mins: '2 min', title: 'Look for one word on your bill', text: '“Deemed”, “out of contract” or “rollover”. Ofgem says all three are usually dearer than a negotiated contract.', source: 'Ofgem' },
+  { mins: '5 min', title: 'Turn the fridges up 1°C', text: 'Within food safety limits, it cuts a fridge or freezer’s energy use by 2 to 4%.', source: 'Carbon Trust' },
+  { mins: '5 min', title: 'Stop over-chilling the cellar', text: 'Each 1°C colder than needed adds up to 10% to cellar energy costs.', source: 'Carbon Trust' },
+  { mins: '10 min', title: 'Check the VAT and levy lines', text: 'Business energy is 20% VAT unless use is very small. The Climate Change Levy is 0.801p per kWh from April 2026.', source: 'HMRC' },
+  { mins: '10 min', title: 'Find anything still on a phone line', text: 'Card terminals, alarms and lift phones. Providers can’t see what is plugged in, so the check is yours.', source: 'DSIT' },
+  { mins: '15 min', title: 'Clean the kitchen extract', text: 'A dirty system can use up to 25% more energy than a well-kept one.', source: 'Carbon Trust' },
+];
+
+const contractChecks = [
+  'Fixed, rollover, out-of-contract or deemed',
+  'End date, notice period and exit fees',
+  'Whether the broker’s commission is shown, as it must be on contracts signed since 1 October 2024',
+  'Unit rates and standing charges against the UK average',
+  'VAT and Climate Change Levy charged correctly',
+  'Estimated readings and very old charges',
+];
 ---
-<Base title="Cut My Utility Bills: business energy, water and telecoms compared" description="An independent consultancy that compares the whole UK market and renegotiates your business electricity, gas, water, phone, internet and waste contracts, free of charge.">
+<Base title="Free business costs check: what public records say about your premises" description="A free, plain-English report on the running costs of your business premises, built from public records and published prices. Every line says how we know it." noindex>
   <section class="hero">
     <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">Independent business utility consultants</span>
-        <h1>Your business bills. <span class="hl">Cut&nbsp;down.</span></h1>
-        <p class="lead">We compare the whole UK market and renegotiate your energy, water, telecoms and waste contracts, then deal with the suppliers for you. No fee: suppliers pay us, <a href="/how-we-are-paid/">see how</a>.</p>
-        <dl class="meter">
-          <div><dt>Fee you pay us</dt><dd>£0</dd></div>
-          <div><dt>Market searched</dt><dd>All UK</dd></div>
-          <div><dt>Your time</dt><dd>2 min</dd></div>
-        </dl>
+      <div class="pitch">
+        <p class="draft">Draft for review. Findings shown are from one real report, name hidden.</p>
+        <h1>We read the public file on your premises, so you know what it should cost to run.</h1>
+        <p class="lead">Give us your business name and postcode. We check the energy certificate, government registers, company accounts and this season’s prices, then send you a plain-English report on where your money is likely going.</p>
+        <div class="cta-row">
+          <a class="btn-go" href={checkUrl}>Get my free report</a>
+          <p class="promise">Free. No bills needed to start. We email, we never phone.</p>
+        </div>
       </div>
-      <QuoteForm />
+
+      <figure class="plan">
+        <svg viewBox="0 0 560 440" role="img" aria-labelledby="plan-t">
+          <title id="plan-t">Line drawing of a former bank building, marked with five findings from a real report</title>
+          <g class="ln">
+            <line x1="0" y1="410" x2="560" y2="410" />
+            <!-- phone pole and wire -->
+            <line x1="34" y1="410" x2="34" y2="96" /><line x1="20" y1="110" x2="48" y2="110" />
+            <path d="M34 112 Q 90 150 120 168" />
+            <!-- body -->
+            <rect x="120" y="120" width="320" height="290" />
+            <rect x="112" y="104" width="336" height="16" />
+            <line x1="120" y1="252" x2="440" y2="252" />
+            <!-- roof plant -->
+            <rect x="146" y="76" width="54" height="28" /><circle cx="163" cy="90" r="9" /><circle cx="186" cy="90" r="9" />
+            <rect x="214" y="82" width="40" height="22" /><circle cx="234" cy="93" r="7" />
+            <!-- upper windows -->
+            <rect x="148" y="146" width="48" height="76" /><line x1="172" y1="146" x2="172" y2="222" />
+            <rect x="218" y="146" width="48" height="76" /><line x1="242" y1="146" x2="242" y2="222" />
+            <rect x="294" y="146" width="48" height="76" /><line x1="318" y1="146" x2="318" y2="222" />
+            <rect x="364" y="146" width="48" height="76" /><line x1="388" y1="146" x2="388" y2="222" />
+            <!-- ground floor arches and door -->
+            <path d="M146 384 V312 a26 26 0 0 1 52 0 V384" />
+            <path d="M362 384 V312 a26 26 0 0 1 52 0 V384" />
+            <path d="M246 410 V300 a34 34 0 0 1 68 0 V410" />
+            <line x1="280" y1="300" x2="280" y2="410" />
+            <rect x="214" y="330" width="20" height="28" />
+            <line x1="120" y1="384" x2="440" y2="384" />
+            <!-- name board -->
+            <rect x="214" y="262" width="132" height="22" />
+            <!-- bins -->
+            <rect x="462" y="356" width="30" height="54" rx="3" /><rect x="498" y="364" width="30" height="46" rx="3" />
+            <line x1="458" y1="356" x2="496" y2="356" />
+          </g>
+          {marks.map((m, i) => (
+            <g class="mk" style={`--i:${i}`}>
+              <circle cx={m.x} cy={m.y} r="15" />
+              <text x={m.x} y={m.y + 5.5} text-anchor="middle">{m.k}</text>
+            </g>
+          ))}
+        </svg>
+        <ol class="key">
+          {marks.map((m) => (
+            <li><span class="k">{m.k}</span><span><span class={`mark m-${m.tag.toLowerCase()}`}>{m.tag}</span> {m.text}</span></li>
+          ))}
+        </ol>
+      </figure>
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true">
+  <section class="file">
     <div class="wrap">
-      {['Electricity', 'Gas', 'Water', 'Phones', 'Internet', 'Waste', 'Rebates'].map((w, i) => <>{i > 0 && <span class="sep">/</span>}<span>{w}</span></>)}
-    </div>
-  </div>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="intro">
-        <h2>What we take off your plate</h2>
-        <p class="lead">We work for you, not the suppliers. We research, negotiate, do the paperwork and keep watching your contracts once they are signed. You make the final decision, with no obligation.</p>
+      <div class="file-head">
+        <h2>Every line says how we know it</h2>
+        <ul class="legend">
+          <li><span class="mark m-checked">Checked</span> from a public record or official guidance</li>
+          <li><span class="mark m-estimate">Estimate</span> worked out from published averages, working shown</li>
+          <li><span class="mark m-question">Question</span> only you, or your bill, can answer</li>
+        </ul>
       </div>
-      <ol class="svc-list">
-        {services.map((s, i) => (
-          <li><a href={`/services/#${s.id}`}>
-            <span class="n">{String(i + 1).padStart(2, '0')}</span>
-            <span class="t">{s.title}</span>
-            <span class="d">{short[s.id] ?? ''}</span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a></li>
+
+      <div class="rating">
+        <div class="rating-text">
+          <h3>The energy certificate, read for you</h3>
+          <p>This building is rated E, one point from an F. A typical similar building is a D. The certificate was done in 2020 when it was still a bank, so it says nothing about a kitchen, a bar or late opening. The report lists the assessor’s eight recommendations, quickest payback first.</p>
+          <p class="src">Source: GOV.UK energy certificate register</p>
+        </div>
+        <ol class="scale" aria-label="Energy rating scale">
+          {bands.map((x) => (
+            <li class={x.b === 'E' ? 'this' : x.b === 'D' ? 'typ' : ''}>
+              <span class="bar" style={`width:${x.w}%;background:${x.c}`}><b>{x.b}</b><i>{x.r}</i></span>
+              {x.b === 'E' && <span class="flag">This building, 124</span>}
+              {x.b === 'D' && <span class="flag soft">Typical, 87</span>}
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="findings">
+        {findings.map((f) => (
+          <article>
+            <span class={`mark m-${f.tag.toLowerCase()}`}>{f.tag}</span>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+            <p class="src">Source: {f.source}</p>
+          </article>
         ))}
-      </ol>
+      </div>
     </div>
   </section>
 
-  <section class="section soft">
+  <section class="tips">
+    <div class="wrap tips-grid">
+      <div class="tips-intro">
+        <h2>Six things worth checking this week</h2>
+        <p>Every report ends with steps like these, chosen for your kind of business. These are for a bar and restaurant.</p>
+      </div>
+      <ul class="tiplist">
+        {tips.map((t) => (
+          <li>
+            <span class="mins">{t.mins}</span>
+            <div><h3>{t.title}</h3><p>{t.text} <span class="src">{t.source}</span></p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="how">
     <div class="wrap">
-      <h2>How it works</h2>
+      <h2>How the check works</h2>
       <ol class="steps">
-        {steps.map((s, i) => <li><span class="big">{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
+        <li><h3>Tell us the business</h3><p>Your name, work email, business name and the postcode of your premises. About a minute.</p></li>
+        <li><h3>Watch the records come in</h3><p>Each register is looked up while you watch, so you see what we found and where.</p></li>
+        <li><h3>Read your report</h3><p>Online or as a PDF. If you want it, a 21-day email course follows, built around your own findings.</p></li>
       </ol>
-      <div class="pair">
-        <a class="tile lime" href="/print-services/">
-          <span class="eyebrow">From our work</span>
-          <strong>We helped a printing company cut its electricity costs by 49%.</strong>
-          <span class="more">Read more →</span>
-        </a>
-        <a class="tile" href="/how-we-are-paid/">
-          <span class="eyebrow">How we are paid</span>
-          <span class="body">We never charge you a fee. The supplier or broker pays us a commission that is included in your contract prices, and we tell you the amount before you sign.</span>
-          <span class="more">Read the full details →</span>
-        </a>
-      </div>
     </div>
   </section>
 
-  <Proof />
-
-  <section class="section soft">
-    <div class="wrap faq-grid">
+  <section class="bill">
+    <div class="wrap bill-grid">
       <div>
-        <h2>Questions</h2>
-        <p class="lead">The things business owners ask us most.</p>
-        <a class="btn btn-ghost" href="/faqs/">See all questions</a>
+        <h2>Then, if you like, upload one bill</h2>
+        <p>Public records can’t see your contract. A recent bill or your contract lets us replace the estimates with your real figures and check the terms you’re on.</p>
+        <a class="btn-line" href="/contract-check/">What the contract check covers</a>
       </div>
-      <div class="faq">
-        {faqs.slice(0, 5).map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <div class="drop" aria-hidden="true">
+        <div class="sheet-ico"></div>
+        <p>Drop a bill or contract here</p>
       </div>
+      <ul class="checks">
+        {contractChecks.map((c) => <li>{c}</li>)}
+      </ul>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="intro"><h2>Insights</h2><a href="/blog/">All articles →</a></div>
-      <div class="grid grid-3">{latest.map((p) => <PostCard post={p} />)}</div>
+  <section class="terms">
+    <div class="wrap terms-grid">
+      <div>
+        <h2>Made for whoever signs the contract</h2>
+        <p>Owners, directors, partners and managers who look after the running costs of business premises. If that’s someone else, we’ll send them a copy.</p>
+      </div>
+      <div>
+        <h2>How we are paid</h2>
+        <p>The report is free. If you ask us to, we introduce you to a broker we partner with, and they pay us a commission. You choose who, if anyone, and nothing is shared until you do. <a href="/how-we-are-paid/">The full details</a></p>
+      </div>
     </div>
   </section>
 
   <section class="closer">
-    <div class="wrap">
-      <h2>Two minutes now. <span>Lower bills next time.</span></h2>
-      <a class="btn btn-primary" href="/get-a-quote/">Start my free comparison</a>
+    <div class="wrap closer-grid">
+      <h2>Find out what your premises should cost to run.</h2>
+      <a class="btn-go" href={checkUrl}>Get my free report</a>
     </div>
   </section>
 </Base>
+
+<style is:global>
+  /* Page-only token overrides: "the building file" direction. */
+  html:root {
+    --ink: #18222d;
+    --ink-2: #22303e;
+    --paper: #f4f6f8;
+    --paper-2: #e8edf1;
+    --lime: #ffd500;
+    --olive: #1b3a5c;
+    --muted: #4c5866;
+    --line: #cdd5dd;
+    --display: "Archivo Variable", system-ui, sans-serif;
+  }
+  body { font-family: "Archivo Variable", system-ui, sans-serif; font-stretch: 100%; }
+  h1, h2, h3 { font-stretch: 118%; }
+  .site-header { background: rgba(244,246,248,.96) !important; border-bottom: 1px solid var(--line) !important; }
+</style>
 <style>
-  .hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 6vw, 5rem); }
-  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+  .hero { background: #1b3a5c; color: #e6eef6; padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
   @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
-  .hero h1 { font-size: clamp(3rem, 7.5vw, 6.2rem); line-height: .94; letter-spacing: -.05em; margin-bottom: .45em; }
-  .hl { background: var(--lime); padding: 0 .12em; border-radius: 10px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-  .hero .lead { font-size: 1.2rem; color: #3a3f38; }
-  .meter { margin: 2rem 0 0; background: var(--ink); color: #fff; border-radius: 18px; padding: 1.4rem 1.6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 560px; }
-  .meter dt { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #a3a99e; }
-  .meter dd { margin: .3rem 0 0; font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--lime); line-height: 1; }
-  .ticker { background: var(--ink); color: #fff; font-family: var(--display); font-weight: 700; font-size: clamp(1.1rem, 2.2vw, 1.5rem); letter-spacing: -.01em; }
-  .ticker .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; padding-top: 1.2rem; padding-bottom: 1.2rem; }
-  .sep { color: var(--lime); }
-  .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; margin-bottom: 2.5rem; }
-  .intro h2 { margin: 0; max-width: 14ch; }
-  .intro .lead { margin: 0; max-width: 54ch; }
-  .intro > a { font-weight: 700; }
-  .svc-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-  .svc-list a { display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.2fr) 2rem; gap: 1rem 1.5rem; align-items: baseline; padding: 1.4rem .75rem; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: background .15s; }
-  .svc-list a:hover { background: #fff; }
-  .n { font-family: var(--display); font-weight: 700; color: #6a6f66; }
-  .t { font-family: var(--display); font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
-  .d { color: #3a3f38; }
-  .arrow { font-size: 1.5rem; text-align: right; }
-  @media (max-width: 760px) { .svc-list a { grid-template-columns: 2.6rem minmax(0, 1fr) 1.5rem; } .d { grid-column: 2; grid-row: 2; } .arrow { grid-column: 3; grid-row: 1; } }
-  .steps { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); background: #fff; border: 2px solid var(--ink); border-radius: 22px; overflow: hidden; }
-  .steps li { padding: 1.8rem 1.7rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-right: -1px; margin-bottom: -1px; }
-  .big { display: block; font-family: var(--display); font-size: 4.5rem; line-height: 1; font-weight: 800; margin-bottom: 1rem; }
-  .steps h3 { font-family: inherit; font-size: 1.15rem; letter-spacing: 0; }
-  .steps p { margin: 0; color: var(--muted); font-size: .97rem; }
-  .pair { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
-  .tile { display: flex; flex-direction: column; gap: .6rem; padding: 2rem; border: 2px solid var(--ink); border-radius: 22px; background: #fff; color: var(--ink); text-decoration: none; transition: transform .15s, box-shadow .15s; }
-  .tile:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
-  .tile .eyebrow { margin: 0; color: var(--ink); }
-  .tile strong { font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.1; letter-spacing: -.03em; }
-  .tile .body { font-size: 1.05rem; }
-  .tile .more { margin-top: auto; font-weight: 700; }
-  .tile.lime { background: var(--lime); }
-  .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 3rem; align-items: start; }
-  @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
-  .faq details { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 1.1rem 1.3rem; margin-bottom: .75rem; }
-  .faq summary { cursor: pointer; font-weight: 700; }
-  .faq p { margin: .75rem 0 0; color: var(--muted); }
-  .closer { background: var(--ink); color: #fff; }
-  .closer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem; padding-top: clamp(4rem, 8vw, 6rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
-  .closer h2 { color: #fff; margin: 0; font-size: clamp(2.6rem, 6vw, 5rem); line-height: .95; letter-spacing: -.05em; max-width: 13ch; }
-  .closer h2 span { color: var(--lime); }
-  .closer .btn { border-color: var(--lime); font-size: 1.1rem; padding: 1.1rem 1.8rem; }
-  .closer .btn:hover { box-shadow: 4px 4px 0 var(--lime); }
+  .draft { font-size: .85rem; color: #9fb6cc; margin-bottom: 1.4rem; }
+  .hero h1 { color: #fff; font-size: clamp(2.3rem, 4.6vw, 3.7rem); font-weight: 700; line-height: 1.04; letter-spacing: -.02em; margin-bottom: .55em; max-width: 17ch; }
+  .lead { color: #c9d7e5; font-size: 1.15rem; max-width: 52ch; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin-top: 1.8rem; }
+  .btn-go { display: inline-block; background: #ffd500; color: #18222d; font-weight: 800; font-stretch: 112%; font-size: 1.1rem; padding: 1rem 1.7rem; border-radius: 4px; text-decoration: none; box-shadow: 0 0 0 0 #ffd500; transition: box-shadow .15s; }
+  .btn-go:hover { box-shadow: 0 0 0 4px rgba(255,213,0,.35); }
+  .btn-go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .promise { margin: 0; font-size: .95rem; color: #9fb6cc; }
+
+  .plan { margin: 0; }
+  .plan svg { width: 100%; height: auto; display: block; }
+  .ln * { fill: none; stroke: #b9d0e6; stroke-width: 2; stroke-linejoin: round; }
+  .mk circle { fill: #ffd500; stroke: #1b3a5c; stroke-width: 3; }
+  .mk text { font: 800 15px "Archivo Variable", sans-serif; fill: #18222d; }
+  .mk { opacity: 0; animation: pop .35s ease-out forwards; animation-delay: calc(.5s + var(--i) * .35s); transform-box: fill-box; transform-origin: center; }
+  @keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .mk { animation: none; opacity: 1; } }
+  .key { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .55rem; font-size: .93rem; color: #dbe6f1; }
+  .key li { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); gap: .6rem; align-items: start; }
+  .k { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #ffd500; color: #18222d; font-weight: 800; display: grid; place-items: center; font-size: .82rem; }
+
+  .mark { display: inline-block; font-size: .78rem; font-weight: 700; padding: .05rem .45rem; border-radius: 3px; margin-right: .2rem; white-space: nowrap; }
+  .m-checked { background: #19b459; color: #fff; }
+  .m-estimate { background: #fcaa65; color: #18222d; }
+  .m-question { background: #fff; color: #18222d; box-shadow: inset 0 0 0 1.5px #18222d; }
+  .hero .m-question { box-shadow: none; }
+
+  .file { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+  .file-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: end; border-bottom: 2px solid var(--ink); padding-bottom: 1.6rem; margin-bottom: 2.6rem; }
+  @media (max-width: 860px) { .file-head { grid-template-columns: 1fr; } }
+  .file-head h2 { margin: 0; font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+  .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; color: var(--muted); font-size: .95rem; }
+  .rating { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem 4rem; align-items: center; padding-bottom: 3rem; border-bottom: 1px solid var(--line); }
+  @media (max-width: 860px) { .rating { grid-template-columns: 1fr; } }
+  .rating h3 { font-size: 1.6rem; }
+  .rating p { color: var(--muted); }
+  .src { font-size: .82rem; color: #6b7684; }
+  .scale { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+  .scale li { display: flex; align-items: center; gap: .8rem; }
+  .bar { display: flex; justify-content: space-between; align-items: center; height: 32px; padding: 0 .7rem; color: #fff; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); padding-right: 1.4rem; opacity: .45; }
+  .bar b { font-stretch: 120%; font-size: 1.05rem; }
+  .bar i { font-style: normal; font-size: .75rem; }
+  .scale .this .bar, .scale .typ .bar { opacity: 1; }
+  .flag { font-weight: 800; font-size: .95rem; white-space: nowrap; }
+  .flag.soft { font-weight: 600; color: var(--muted); }
+  .findings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; }
+  @media (max-width: 760px) { .findings { grid-template-columns: 1fr; } }
+  .findings article { padding: 2rem 0; border-bottom: 1px solid var(--line); }
+  .findings h3 { margin: .7rem 0 .5rem; font-size: 1.3rem; }
+  .findings p { color: #36414d; margin-bottom: .6rem; }
+
+  .tips { background: var(--paper-2); padding: clamp(3.5rem, 7vw, 6rem) 0; }
+  .tips-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: 2rem 4rem; }
+  @media (max-width: 860px) { .tips-grid { grid-template-columns: 1fr; } }
+  .tips-intro h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+  .tips-intro p { color: var(--muted); }
+  .tiplist { list-style: none; margin: 0; padding: 0; }
+  .tiplist li { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 1rem; padding: 1.15rem 0; border-top: 1px solid #c3ccd5; }
+  .tiplist li:last-child { border-bottom: 1px solid #c3ccd5; }
+  .mins { font-weight: 800; font-stretch: 115%; color: #1b3a5c; padding-top: .1rem; }
+  .tiplist h3 { font-size: 1.12rem; margin: 0 0 .25rem; font-stretch: 105%; }
+  .tiplist p { margin: 0; color: #36414d; }
+  .tiplist .src { margin-left: .3rem; }
+
+  .how { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+  .how h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+  .steps { list-style: none; counter-reset: s; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+  .steps li { counter-increment: s; border-top: 3px solid #1b3a5c; padding-top: 1.1rem; }
+  .steps li::before { content: counter(s); display: block; font-weight: 800; font-stretch: 125%; font-size: 2.6rem; line-height: 1; color: #1b3a5c; margin-bottom: .7rem; }
+  .steps h3 { font-size: 1.2rem; margin-bottom: .35rem; }
+  .steps p { color: var(--muted); margin: 0; }
+
+  .bill { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(3.5rem, 7vw, 6rem) 0; }
+  .bill-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .7fr) minmax(0, 1.1fr); gap: 2rem 3rem; align-items: center; }
+  @media (max-width: 960px) { .bill-grid { grid-template-columns: 1fr; } }
+  .bill h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
+  .bill p { color: var(--muted); }
+  .btn-line { display: inline-block; font-weight: 700; color: #1b3a5c; border: 2px solid #1b3a5c; padding: .75rem 1.2rem; border-radius: 4px; text-decoration: none; }
+  .btn-line:hover { background: #1b3a5c; color: #fff; }
+  .drop { border: 2px dashed #9fb2c4; border-radius: 6px; padding: 2.2rem 1rem; text-align: center; color: var(--muted); }
+  .drop p { margin: .8rem 0 0; font-weight: 600; }
+  .sheet-ico { width: 54px; height: 68px; margin: 0 auto; border: 2px solid #1b3a5c; border-radius: 3px; background: repeating-linear-gradient(#fff 0 10px, #c9d4df 10px 12px) 8px 14px / 36px 40px no-repeat; }
+  .checks { list-style: none; margin: 0; padding: 0; }
+  .checks li { padding: .6rem 0 .6rem 1.9rem; border-bottom: 1px solid var(--line); position: relative; }
+  .checks li::before { content: ''; position: absolute; left: 0; top: .95rem; width: 1rem; height: 1rem; border: 2px solid #1b3a5c; border-radius: 2px; }
+
+  .terms { padding: clamp(3.5rem, 7vw, 5rem) 0; }
+  .terms-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 5rem; }
+  @media (max-width: 760px) { .terms-grid { grid-template-columns: 1fr; } }
+  .terms h2 { font-size: 1.6rem; }
+  .terms p { color: var(--muted); }
+
+  .closer { background: #1b3a5c; }
+  .closer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem; padding-top: clamp(3.5rem, 7vw, 5rem); padding-bottom: clamp(3.5rem, 7vw, 5rem); }
+  .closer h2 { color: #fff; margin: 0; font-size: clamp(2rem, 4.4vw, 3.4rem); max-width: 20ch; }
 </style>
