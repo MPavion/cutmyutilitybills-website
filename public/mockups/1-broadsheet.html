@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mock-up 1, Broadsheet · Cut My Utility Bills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,750;1,6..72,400;1,6..72,600&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3eee4;--paper2:#ebe4d6;--ink:#1d1a16;--soft:#5b544a;--red:#9e2a2b;--rule:#1d1a16}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Libre Franklin",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.serif{font-family:Newsreader,Georgia,serif}
+/* masthead */
+.top{border-bottom:1px solid var(--rule);font-size:13px;letter-spacing:.04em}
+.top .wrap{display:flex;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.mast{text-align:center;padding:26px 0 14px;border-bottom:4px double var(--rule)}
+.mast .name{font-family:Newsreader,serif;font-weight:750;font-size:clamp(40px,6vw,76px);letter-spacing:-.02em;line-height:1;margin:0}
+.mast .strap{font-size:13px;text-transform:uppercase;letter-spacing:.18em;margin-top:10px;color:var(--soft)}
+nav.sections{border-bottom:1px solid var(--rule);font-size:14px;font-weight:600}
+nav.sections .wrap{display:flex;gap:28px;justify-content:center;padding-top:10px;padding-bottom:10px}
+nav.sections a{text-decoration:none}nav.sections a:hover{color:var(--red)}
+/* lead story */
+.lead{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;padding:44px 0 52px;border-bottom:1px solid var(--rule)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h1{font-family:Newsreader,serif;font-weight:600;font-size:clamp(40px,5.2vw,68px);line-height:1.02;letter-spacing:-.02em;margin:12px 0 20px}
+h1 em{font-weight:400}
+.deck{font-family:Newsreader,serif;font-size:23px;line-height:1.4;color:#3a342c;margin:0 0 26px}
+.byline{font-size:13px;color:var(--soft);border-top:1px solid #cfc6b5;padding-top:12px;margin-bottom:24px}
+.cols2{column-count:2;column-gap:32px;column-rule:1px solid #cfc6b5}
+.cols2 p{margin:0 0 14px}
+.cols2 p:first-child::first-letter{font-family:Newsreader,serif;float:left;font-size:64px;line-height:.85;padding:6px 8px 0 0;font-weight:600}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:15px 26px;border-radius:2px;margin-top:10px}
+.btn:hover{background:#7d1f20}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.figure{position:relative}
+.figure img{width:100%;display:block;box-shadow:0 1px 0 #cfc6b5,0 18px 40px -18px rgba(40,30,10,.45);transform:rotate(1.2deg);background:#fff}
+.figure .under{position:absolute;inset:14px -10px -10px 14px;background:#fff;transform:rotate(-2.5deg);box-shadow:0 10px 30px -18px rgba(40,30,10,.5);z-index:-1}
+figcaption{font-size:13px;color:var(--soft);margin-top:18px;border-top:1px solid #cfc6b5;padding-top:8px}
+figcaption b{color:var(--ink)}
+/* section heads */
+.shead{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--rule);padding:44px 0 10px;margin-bottom:28px}
+.shead h2{font-family:Newsreader,serif;font-size:36px;font-weight:600;margin:0;letter-spacing:-.01em}
+.shead span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+/* three labels */
+.labels{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.labels div{padding:0 28px;border-left:1px solid #cfc6b5}.labels div:first-child{padding-left:0;border:0}
+.chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:3px}
+.c{background:#dceee4;color:#1f6b47}.e{background:#fbebcf;color:#9a5b05}.q{background:#dfe7f5;color:#2b4f8a}
+.labels h3{font-family:Newsreader,serif;font-size:24px;font-weight:600;margin:12px 0 8px;line-height:1.2}
+.labels p{margin:0;color:#3a342c}
+.labels blockquote{margin:14px 0 0;font-family:Newsreader,serif;font-style:italic;font-size:18px;border-left:3px solid var(--red);padding-left:14px}
+/* inside the report */
+.inside{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.clip{background:#fff;padding:10px;box-shadow:0 12px 30px -22px rgba(40,30,10,.6)}
+.clip img{width:100%;display:block}
+.clipcap{font-size:14px;margin-top:10px;color:var(--soft)}
+.clipcap b{color:var(--ink)}
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #cfc6b5}
+.note{padding:22px 24px 26px 0;border-bottom:1px solid #cfc6b5}
+.note:nth-child(3n+2),.note:nth-child(3n+3){padding-left:24px;border-left:1px solid #cfc6b5}
+.note .n{font-family:Newsreader,serif;font-size:44px;line-height:1;color:var(--red)}
+.note h3{font-family:Newsreader,serif;font-size:21px;margin:8px 0 6px;line-height:1.25}
+.note p{margin:0;font-size:15.5px;color:#3a342c}
+.note small{display:block;margin-top:10px;font-size:12px;color:var(--soft)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+.steps div{border-top:3px solid var(--ink);padding-top:14px}
+.steps h3{font-family:Newsreader,serif;font-size:22px;margin:0 0 6px}
+.steps h3::before{counter-increment:s;content:counter(s) ". ";color:var(--red)}
+.steps p{margin:0;font-size:15.5px;color:#3a342c}
+/* coupon */
+.coupon{margin:56px 0;border:2px dashed var(--ink);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;background:var(--paper2)}
+.coupon h2{font-family:Newsreader,serif;font-size:42px;line-height:1.05;margin:0 0 12px;font-weight:600}
+.coupon p{margin:0 0 10px}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 4px}
+input{width:100%;font:inherit;padding:12px;border:1px solid var(--ink);background:#fff;margin-bottom:14px;border-radius:0}
+.formnote{font-size:12px;color:var(--soft);margin-top:8px}
+/* paid */
+.paid{display:grid;grid-template-columns:200px 1fr;gap:32px;border-top:4px double var(--rule);padding:28px 0}
+.paid h2{font-family:Newsreader,serif;font-size:26px;margin:0}
+.paid p{margin:0 0 10px;max-width:760px}
+footer{border-top:1px solid var(--rule);font-size:13px;color:var(--soft);padding:22px 0 40px}
+@media (max-width:900px){.lead,.inside,.coupon,.paid{grid-template-columns:1fr}.cols2{column-count:1}.labels,.notes,.steps{grid-template-columns:1fr}.labels div,.note:nth-child(n){border-left:0;padding-left:0;margin-bottom:20px}nav.sections .wrap{flex-wrap:wrap;gap:14px}.top .wrap span:last-child{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>For business owners and managers</span><span>Free · No phone calls · Every source listed</span></div></div>
+<header class="mast">
+  <p class="name">Cut My Utility Bills</p>
+  <div class="strap">An independent introducer · Business running costs, checked in public</div>
+</header>
+<nav class="sections"><div class="wrap"><a href="#report">The report</a><a href="#labels">How to read it</a><a href="#notes">From the pages</a><a href="#how">How it works</a><a href="#paid">How we are paid</a><a href="#start">Get yours</a></div></nav>
+
+<main class="wrap">
+  <section class="lead" id="report">
+    <div>
+      <div class="kicker">The free business costs check</div>
+      <h1>What the public record <em>already says</em> about your energy bills.</h1>
+      <p class="deck">Your building's energy certificate, your company accounts, published benchmarks and the government's own price figures. We read them for your premises and write it up in plain English.</p>
+      <div class="byline">Electricity and gas first, then waste, water, and phone and card lines.</div>
+      <div class="cols2">
+        <p>We haven't seen your bills when we write the report, so nothing in it is a quote, and nothing is a guess about what you pay today. Every point says where it came from, and the sources are listed at the end.</p>
+        <p>Where we've had to estimate, the report says so and shows the sum. Where only you can answer, it asks. One recent bill turns those estimates into your real figures.</p>
+      </div>
+      <a class="btn" href="#start">Request your free report</a>
+      <a class="btn ghost" href="#inside">Look inside a real one</a>
+    </div>
+    <figure class="figure">
+      <div class="under"></div>
+      <img src="report/page-1.webp" alt="Page 1 of a real Cut My Utility Bills energy check, with the business name hidden">
+      <figcaption><b>Page 1 of a real report</b> for a bar and restaurant. We've blacked out the name, address and certificate numbers.</figcaption>
+    </figure>
+  </section>
+
+  <section id="labels">
+    <div class="shead"><h2>Every line carries one of three labels</h2><span>How to read it</span></div>
+    <div class="labels">
+      <div><span class="chip c">CHECKED</span><h3>From a public record or official guidance</h3><p>Energy certificates, Companies House, Ofgem, HMRC and the government's price statistics.</p><blockquote>"Systems over 12 kW need one every 5 years."</blockquote></div>
+      <div><span class="chip e">ESTIMATE</span><h3>Worked out from published averages</h3><p>The working is shown underneath, so you can check the arithmetic or swap in your own numbers.</p><blockquote>"Your real figure could be well above or below this."</blockquote></div>
+      <div><span class="chip q">QUESTION</span><h3>Only you, or your bill, can answer</h3><p>The report gathers them at the end so you can answer them in one go.</p><blockquote>"Are you on a fixed contract, a rollover, or out-of-contract or deemed rates?"</blockquote></div>
+    </div>
+  </section>
+
+  <section id="inside">
+    <div class="shead"><h2>Inside the report</h2><span>Exact pages, name hidden</span></div>
+    <div class="inside">
+      <div><div class="clip"><img src="report/crop-glance.webp" alt="At a glance section from the report"></div><p class="clipcap"><b>At a glance.</b> The whole report on one page, before any detail.</p></div>
+      <div>
+        <div class="clip"><img src="report/crop-benchmark.webp" alt="Benchmark table and estimated yearly cost"></div><p class="clipcap"><b>The sums, shown.</b> CIBSE benchmarks for the floor area, priced at the government's average business rates.</p>
+        <div class="clip" style="margin-top:28px"><img src="report/crop-epc.webp" alt="Energy certificate band from the report"></div><p class="clipcap"><b>The energy certificate,</b> read for you, including what it doesn't cover.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <div class="shead"><h2>Things worth checking this week</h2><span>Taken from the report's pages</span></div>
+    <div class="notes">
+      <div class="note"><div class="n">1</div><h3>Find out which rate you're on</h3><p>Ofgem says deemed rates, which start if you move into premises without arranging a contract, are "usually higher than negotiated contract rates". Your bill says which you're on.</p><small>Source: Ofgem</small></div>
+      <div class="note"><div class="n">2</div><h3>Nudge the fridges up a degree</h3><p>Raising a fridge or freezer's set temperature by 1°C, within food safety limits, cuts its energy use by 2 to 4%.</p><small>Source: Carbon Trust, hospitality guide</small></div>
+      <div class="note"><div class="n">3</div><h3>Look at the gas flame</h3><p>A yellow flame on a burner means poor combustion and wasted gas. It should burn blue.</p><small>Source: Carbon Trust, hospitality guide</small></div>
+      <div class="note"><div class="n">4</div><h3>Check the air conditioning paperwork</h3><p>Any system over 12 kW must be inspected at least every 5 years in England and Wales. The fixed penalty for having no report is £300.</p><small>Source: MHCLG guidance</small></div>
+      <div class="note"><div class="n">5</div><h3>Know your contract end date</h3><p>The start date of a new contract affects the price as much as the supplier does. Some suppliers let small businesses renew well before the current deal ends.</p><small>Source: wholesale market report; EDF Energy</small></div>
+      <div class="note"><div class="n">6</div><h3>Ask what's on the phone line</h3><p>Old analogue lines are being switched off, with most customers expected to have moved by the end of January 2027. Card machines and alarms on an old line need checking.</p><small>Source: DCMS and DSIT</small></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="shead"><h2>How it works</h2><span>No phone calls at any stage</span></div>
+    <div class="steps">
+      <div><h3>Tell us the business</h3><p>Name, premises and an email address. That's enough for us to find the public records.</p></div>
+      <div><h3>We check the records</h3><p>Energy certificate, company filings, benchmarks for your type of building, and current guidance.</p></div>
+      <div><h3>Your report arrives</h3><p>A PDF by email, every point labelled and every source listed.</p></div>
+      <div><h3>Then it's your call</h3><p>Send a bill to make it precise, or ask to be introduced to a named broker. Or do nothing at all.</p></div>
+    </div>
+  </section>
+
+  <section class="coupon" id="start">
+    <div>
+      <div class="kicker">Free · no obligation</div>
+      <h2>Request a costs check for your premises</h2>
+      <p>For owners, directors and managers who decide on the bills.</p>
+      <p style="color:var(--soft);font-size:15px">We'll email the report. We don't phone.</p>
+    </div>
+    <form onsubmit="return false">
+      <label>Business name</label><input placeholder="As it appears on your sign or at Companies House">
+      <label>Postcode of the premises</label><input placeholder="e.g. LS1 4AP">
+      <label>Your work email</label><input placeholder="you@yourbusiness.co.uk">
+      <button class="btn" style="border:0;cursor:pointer;font:inherit;font-weight:600">Send me the report</button>
+      <p class="formnote">Mock-up only. The live form is the Martin's Leads embed.</p>
+    </form>
+  </section>
+
+  <section class="paid" id="paid">
+    <h2>How we are paid</h2>
+    <div>
+      <p>We are an independent introducer. We work with a number of brokers, each with their own expertise, and can connect you if you'd like help moving things forward. If you go ahead with one of them, they pay us a commission.</p>
+      <p>We only pass your details on if you agree,  The report is general information from public sources, not financial, legal or tax advice.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Cut My Utility Bills is a trading name of Martin's Little Empire Ltd, company no. 11474773. Registered office: 5 Brayford Square, London E1 0SG. hello@cutmyutilitybills.com</div></footer>
+</body>
+</html>
