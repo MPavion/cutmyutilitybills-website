@@ -669,6 +669,9 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 .dl li:nth-child(3n+1)::after{left:0}
 .dl li:nth-child(n+4){margin-top:26px}
 .dl li.past time{background:var(--soft)}
+.dl-pastwrap{margin-top:34px}
+.dl-pasth{margin:0 0 14px;font-size:20px;color:var(--ink)}
+.dl-past::before{background:var(--soft)}
 .dl-src{display:block;margin-top:8px;font-size:13px;color:var(--soft)}
 .dl-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:18px}
 .dl-bar .dl-foot{margin:0}
@@ -746,15 +749,19 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
   <div class="dl-in">
     <h2 id="dlH">Is your business ready for the next three changes?</h2>
     <ol class="dl" id="dlList">
+      <li data-from="2024-10-01"><time datetime="2024-10-01">1 October 2024 · Great Britain</time><b>Broker commission must be in your contract</b>Energy contracts signed with a broker must show the broker’s commission in the main terms, for every business customer.<span class="dl-if"><b>If you have done nothing:</b> you may be paying a broker’s commission inside your unit rate without knowing how much. Check your contract, or ask your supplier for the figure.</span><a class="dl-src" href="https://www.ofgem.gov.uk/sites/default/files/2024-04/Non-Domestic_Market_Review_Decision_Announcement_-_Factsheet_-_April_2024.pdf">Source: Ofgem</a></li>
+      <li data-from="2024-12-01"><time datetime="2024-12-01">December 2024 · Great Britain</time><b>Small businesses can go to the Energy Ombudsman</b>Small businesses can take an unresolved energy complaint to the Energy Ombudsman, and suppliers may only use brokers who belong to a complaints scheme.<span class="dl-if"><b>If you have done nothing:</b> a billing dispute your supplier won’t fix can drag on, when an independent ombudsman could decide it for free.</span><a class="dl-src" href="https://www.ofgem.gov.uk/sites/default/files/2024-04/Non-Domestic_Market_Review_Decision_Announcement_-_Factsheet_-_April_2024.pdf">Source: Ofgem</a></li>
+      <li data-from="2025-03-31"><time datetime="2025-03-31">31 March 2025 · England</time><b>Recycling rules for businesses with 10 or more staff</b>Workplaces with 10 or more full-time equivalent staff must sort waste into dry recycling, food waste and general waste. Part-time staff count pro rata.<span class="dl-if"><b>If you have done nothing:</b> your business may already be breaking the law. The Environment Agency can issue a compliance notice, and ignoring one is an offence.</span><a class="dl-src" href="https://www.gov.uk/government/news/new-rules-simplifying-recycling-for-workplaces-in-england-come-into-force">Source: GOV.UK</a></li>
       <li data-from="2027-01-31"><time datetime="2027-01-31">31 January 2027 · UK</time><b>Old phone lines switched off</b>The old phone network closes. Every line should move to the new digital network by 31 January 2027. Your provider does not know what is plugged into your line, so you must check.<span class="dl-if"><b>If you do nothing:</b> your card machine may stop taking payments, and your burglar alarm or lift phone may not be able to call for help.</span><a class="dl-src" href="https://www.gov.uk/guidance/telecommunications-modernisation-connectivity-timeline">Source: GOV.UK</a></li>
       <li data-from="2027-03-31"><time datetime="2027-03-31">31 March 2027 · England</time><b>Recycling rules for every workplace</b>Waste must be sorted into dry recycling, food waste and general waste. Businesses with 10 or more full-time staff must already do this; from this date it covers smaller businesses too. Wales, Scotland and Northern Ireland have their own rules.<span class="dl-if"><b>If you do nothing:</b> your business will break the law. The Environment Agency checks workplaces and can take action, including fines.</span><a class="dl-src" href="https://www.gov.uk/government/news/new-rules-simplifying-recycling-for-workplaces-in-england-come-into-force">Source: GOV.UK</a></li>
       <li data-from="2027-04-01"><time datetime="2027-04-01">1 April 2027 · UK</time><b>Climate Change Levy goes up</b>The tax on business electricity and gas rises from 0.801p to 0.827p per kWh. It is charged on almost every business energy bill.<span class="dl-if"><b>If you do nothing:</b> you pay the new rate automatically. Check your bills use the right rate, and whether part of your premises is a home, which may not need the levy.</span><a class="dl-src" href="https://www.gov.uk/guidance/climate-change-levy-rates">Source: HMRC</a></li>
       <li data-from="2027-04-01"><time datetime="2027-04-01">1 April 2027 · England</time><b>Business water price caps change</b>Ofwat is changing the protections for businesses that never chose a water retailer. Capped bills for the smallest users are expected to rise by about 5.6% on average, and users of over 5 megalitres a year lose the price cap.<span class="dl-if"><b>If you do nothing:</b> if you have never compared water retailers, you are probably on a default tariff, and its price can rise.</span><a class="dl-src" href="https://www.watermagazine.co.uk/2026/10/22/ofwat-proposes-changes-to-protections-for-small-business-water-customers/">Source: Ofwat, reported</a></li>
       <li data-from="2027-05-31"><time datetime="2027-05-31">May 2027 · Great Britain</time><b>Electricity meters move to half-hourly readings</b>Most meters should send a reading every 30 minutes by May 2027, and the change should finish in July 2027.<span class="dl-if"><b>If you do nothing:</b> if your meter is too old to send these readings, it will need to be replaced. Without a smart meter, your bills can be based on estimates, which may be wrong.</span><span class="dl-src">Source: Ofgem and EDF Energy timelines</span></li>
       <li data-from="2027-09-01"><time datetime="2027-09-01">1 September 2027 · Great Britain</time><b>Fixed energy deals need a smart meter</b>Small businesses signing a new fixed-term energy contract will have to have, or agree to have, a smart meter.<span class="dl-if"><b>If you do nothing:</b> your next fixed-price deal will include a smart meter. If your meter is old, plan for the installation visit.</span><a class="dl-src" href="https://www.gov.uk/government/publications/communicating-the-rollout-of-smart-contingent-contracts-to-non-domestic-customers">Source: GOV.UK</a></li>
-      <li data-from="2027-10-01"><time datetime="2027-10-01">1 October 2027 · England and N. Ireland</time><b>Deposits on drinks bottles and cans</b>Shops charge a deposit on most plastic bottles and cans, and most grocery and convenience stores must take empties back (urban shops under 100 m² are exempt). Venues serving drinks to drink on site can opt out of the deposit but must collect empties.<span class="dl-if"><b>If you do nothing:</b> your till, price labels and storage for returned containers will not be ready on the day.</span><a class="dl-src" href="https://www.gov.uk/guidance/deposit-return-scheme-drinks-producer-and-retailer-responsibilities">Source: GOV.UK</a></li>
+      <li data-from="2027-10-01"><time datetime="2027-10-01">1 October 2027 · England and N. Ireland</time><b>Deposits on drinks bottles and cans</b>Shops charge a deposit on most plastic bottles and cans, and most grocery and convenience stores must take empties back (urban shops under 100 m² are exempt). Venues serving drinks to drink on site can opt out of the deposit but must collect empties.<span class="dl-if"><b>If you do nothing:</b> you may sell drinks without charging the deposit, or have no space or process for the empties you must take back.</span><a class="dl-src" href="https://www.gov.uk/guidance/deposit-return-scheme-drinks-producer-and-retailer-responsibilities">Source: GOV.UK</a></li>
     </ol>
-    <div class="dl-bar"><p class="dl-foot">Your report tells you which of these dates apply to you.</p><button type="button" class="dl-all" id="dlAll" hidden aria-expanded="false" aria-controls="dlList">Show all dates</button></div>
+    <div class="dl-pastwrap" id="dlPastWrap" hidden><h3 class="dl-pasth">Already in force: is your business ready?</h3><ol class="dl dl-past" id="dlPast"></ol></div>
+    <div class="dl-bar"><p class="dl-foot">Your report tells you which of these dates apply to you.</p><button type="button" class="dl-all" id="dlAll" hidden aria-expanded="false" aria-controls="dlList dlPast">Show all dates</button></div>
   </div>
 </section>
 
@@ -1131,28 +1138,24 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 })();
 </script>
 <script>
-/* Dates list: hide changes more than 60 days past, put upcoming ones first, show three, rest behind a button. */
+/* Dates list: the next three changes, then up to three already in force (newest first). Nothing is hidden for good: the rest sit behind "Show all". */
 (function(){
-  var ol=document.getElementById('dlList'),btn=document.getElementById('dlAll');if(!ol||!btn)return;
+  var ol=document.getElementById('dlList'),past=document.getElementById('dlPast'),wrap=document.getElementById('dlPastWrap'),btn=document.getElementById('dlAll');if(!ol||!past||!btn)return;
   var d=new Date(),today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  var cut=new Date(d.getTime()-60*864e5),cutS=cut.getFullYear()+'-'+String(cut.getMonth()+1).padStart(2,'0')+'-'+String(cut.getDate()).padStart(2,'0');
   var all=[].slice.call(ol.children);
-  var up=all.filter(function(li){return li.dataset.from>=today});
-  var recent=all.filter(function(li){return li.dataset.from<today&&li.dataset.from>=cutS}).reverse();
-  var old=all.filter(function(li){return li.dataset.from<cutS}).reverse();
-  var list=up.concat(recent,old);
-  recent.concat(old).forEach(function(li){li.classList.add('past');var t=li.querySelector('time');if(t)t.textContent='Now in force · '+t.textContent.split(' · ').pop()});
-  old.forEach(function(li){li.dataset.old='1'});
-  /* Keep at least three: upcoming first, then the most recent that have started. */
-  var shown=up.concat(recent,old).slice(0,3);
-  list.forEach(function(li){ol.appendChild(li)});
-  var extra=list.filter(function(li){return shown.indexOf(li)<0&&!(li.dataset.old&&up.length+recent.length>=3)});
-  list.forEach(function(li){li.hidden=shown.indexOf(li)<0});
-  if(shown.some(function(li){return li.classList.contains('past')}))document.getElementById('dlH').textContent='Is your business ready for these changes?';
+  var up=all.filter(function(li){return li.dataset.from>today}).sort(function(x,y){return x.dataset.from<y.dataset.from?-1:1});
+  var done=all.filter(function(li){return li.dataset.from<=today}).sort(function(x,y){return x.dataset.from<y.dataset.from?1:-1});
+  up.forEach(function(li){ol.appendChild(li)});
+  done.forEach(function(li){li.classList.add('past');var t=li.querySelector('time');if(t)t.textContent='Since '+t.textContent;
+    var i=li.querySelector('.dl-if b');if(i)i.textContent='If you have done nothing:';past.appendChild(li)});
+  if(done.length)wrap.hidden=false;
+  if(!up.length){ol.hidden=true;document.getElementById('dlH').textContent='Already in force: is your business ready?';wrap.querySelector('.dl-pasth').hidden=true}
+  else if(up.length<3)document.getElementById('dlH').textContent='Is your business ready for what changes next?';
+  var extra=up.slice(3).concat(done.slice(3));
+  up.concat(done).forEach(function(li){li.hidden=extra.indexOf(li)>=0});
   if(!extra.length)return;
-  var n=shown.length+extra.length;
-  btn.textContent='Show all '+n+' dates';
-  btn.hidden=false;
+  var n=up.length+done.length;
+  btn.textContent='Show all '+n+' dates';btn.hidden=false;
   btn.addEventListener('click',function(){var open=btn.getAttribute('aria-expanded')==='true';
     extra.forEach(function(li){li.hidden=open;li.classList.add('in')});
     btn.setAttribute('aria-expanded',String(!open));
