@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Mock-up 9, Sage and oat · Cut My Utility Bills</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Patrick+Hand&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1c2740;--soft:#55607a;--pen:#d0392b;--hi:#ffe75a;--grid:#e6ebf3;--bg:#fbfcfe}
 *{box-sizing:border-box}
@@ -830,6 +830,61 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 .mo[data-look="3"] .mk.in .mk-ill path,.mo[data-look="3"] .mk.in .mk-ill rect,.mo[data-look="3"] .mk.in .mk-ill circle{stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1.4s .4s var(--ease) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @media(max-width:860px){[data-look="3"] .mk{padding:28px 22px}[data-look="3"] .mk-ill{width:64px;height:64px}}
+
+/* --- Look 4: Sketch. Ink on cream paper with red marker, like a hand-drawn poster. Hand lettering only for headings and buttons; body text stays in the normal font so it is easy to read. --- */
+[data-look="4"]{--ink4:#222;--red4:#c8323a;--paper:#f7f1e5}
+[data-look="4"] body{background:var(--paper);color:var(--ink4)}
+[data-look="4"] .band::before{background:transparent!important}
+[data-look="4"] h1,[data-look="4"] h2,[data-look="4"] h3,[data-look="4"] .btn,[data-look="4"] .logo,[data-look="4"] .sec-h .num,[data-look="4"] .mk-n,[data-look="4"] .dl li time,[data-look="4"] .formh b{font-family:"Patrick Hand",cursive!important;font-weight:400!important;letter-spacing:0!important}
+[data-look="4"] h1,[data-look="4"] h2,[data-look="4"] h3{color:var(--ink4)!important}
+[data-look="4"] .tool h1{font-size:clamp(44px,5vw,70px)!important;line-height:1.05;position:relative;padding-bottom:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9C40 4 80 11 120 7S200 3 240 8 290 6 298 5' fill='none' stroke='%23c8323a' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M8 12C60 9 110 13 170 10S260 9 292 10' fill='none' stroke='%23c8323a' stroke-width='1.6' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E") left bottom/100% 14px no-repeat}
+[data-look="4"] .tool-l{position:relative}
+[data-look="4"] .tool-l::before{content:"";position:absolute;left:-46px;top:30px;width:30px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 40'%3E%3Cg stroke='%23c8323a' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M4 8l20 6M2 20h22M4 32l20-6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+[data-look="4"] .tool-l::after{content:"";position:absolute;right:-10px;top:-6px;width:46px;height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 3l6 15 16 1-12 10 4 16-14-9-13 9 4-16L3 19l16-1z' fill='%23c8323a' fill-opacity='.8' stroke='%23222' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(12deg)}
+[data-look="4"] .sec-h h2{font-size:clamp(34px,4vw,54px)!important;display:inline-block;padding-bottom:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9C40 4 80 11 120 7S200 3 240 8 290 6 298 5' fill='none' stroke='%23c8323a' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M8 12C60 9 110 13 170 10S260 9 292 10' fill='none' stroke='%23c8323a' stroke-width='1.6' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E") left bottom/100% 12px no-repeat}
+[data-look="4"] .sec-h .num{color:var(--red4)!important;font-size:22px!important}
+[data-look="4"] .lede8,[data-look="4"] .mk-t>p,[data-look="4"] .dl li{color:#3a3a3a!important}
+[data-look="4"] .getlist.gicons svg{stroke:var(--red4)}
+[data-look="4"] .getlist.gicons b a{border-bottom:2px dashed var(--red4)}
+[data-look="4"] .heroform.simple,[data-look="4"] .checkform{background:#fffdf8!important;border:2.5px solid var(--ink4);border-radius:255px 18px 225px 18px/18px 225px 18px 255px!important;box-shadow:6px 7px 0 -1px rgba(34,34,34,.18)!important}
+[data-look="4"] .formh{background:transparent!important;color:var(--ink4)!important;border-bottom:2px dashed var(--ink4);border-radius:0!important}
+[data-look="4"] .formh b{font-size:26px!important}[data-look="4"] .formh span{color:#555!important}
+[data-look="4"] .btn,[data-look="4"] header.bar .btn{background:var(--red4)!important;color:#fff!important;border:2.5px solid var(--ink4)!important;border-radius:255px 18px 225px 18px/18px 225px 18px 255px!important;font-size:22px!important;padding:10px 24px!important}
+[data-look="4"] .btn:hover{background:#a8262e!important}
+[data-look="4"] header.bar{border-bottom:2px solid var(--ink4)}
+[data-look="4"] .hr-mini{background:transparent;border:2px dashed var(--ink4);border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
+[data-look="4"] .mk5{gap:26px}
+[data-look="4"] .mk{border:2.5px solid var(--ink4)!important;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;padding:36px 40px;background:#fffdf8;box-shadow:7px 8px 0 -1px rgba(34,34,34,.14)}
+[data-look="4"] .mk:nth-child(even){border-radius:18px 225px 18px 255px/255px 18px 225px 18px}
+[data-look="4"] .mk-t{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center}
+[data-look="4"] .mk-t>*:not(.mk-n):not(.mk-ill){grid-column:1/-1}
+[data-look="4"] .mk-n{background:transparent!important;color:var(--red4)!important;width:58px;height:58px;font-size:34px!important;border:3px solid var(--red4);border-radius:52% 46% 55% 44%/48% 55% 45% 52%;margin:0;transform:rotate(-6deg)}
+[data-look="4"] .mk-ill{display:block;width:84px;height:84px;justify-self:end}
+[data-look="4"] .mk-ill svg{width:100%;height:100%;fill:none;stroke:var(--ink4);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+[data-look="4"] .mk-ill svg>*:nth-child(odd){stroke:var(--red4)}
+[data-look="4"] .mk h3{font-size:clamp(30px,2.8vw,40px)!important;margin-top:12px}
+[data-look="4"] .mk .proof{background:transparent;border-left:3px solid var(--red4);border-radius:0;padding:6px 0 6px 16px}
+[data-look="4"] .mk .seeit{color:var(--red4);text-decoration:underline wavy;text-underline-offset:5px}
+[data-look="4"] .mk .rc{border:2px solid var(--ink4);border-radius:6px;box-shadow:8px 9px 0 -2px #fff,8px 9px 0 0 var(--ink4)}
+[data-look="4"] .mk:nth-child(odd) .mk-f{rotate:1.2deg}[data-look="4"] .mk:nth-child(even) .mk-f{rotate:-1.2deg}
+[data-look="4"] .mk-ask{background:#fffdf8;color:var(--ink4);border:3px solid var(--red4);border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
+[data-look="4"] .mk-ask h3{color:var(--red4)!important;font-size:34px!important}
+[data-look="4"] .mk-ask p,[data-look="4"] .mk-ask .asklist li{color:#333}
+[data-look="4"] .mk-ask .asklist li{border-color:rgba(34,34,34,.2)}
+[data-look="4"] .mk-ask .asklist li::before{background:transparent;border:2px solid var(--red4);color:var(--red4)}
+[data-look="4"] .stepcards li{background:#fffdf8;border:2.5px solid var(--ink4);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:none}
+[data-look="4"] .stepcards li b{background:transparent!important;border:2px solid var(--red4);color:var(--red4)!important;font-family:"Patrick Hand",cursive}
+[data-look="4"] .pricecard{background:var(--red4)!important;border:2.5px solid var(--ink4)!important}
+[data-look="4"] .pricecard .btn{background:#fffdf8!important;color:var(--ink4)!important}
+[data-look="4"] .dl::before{background:var(--ink4)}
+[data-look="4"] .dl li::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 3l6 15 16 1-12 10 4 16-14-9-13 9 4-16L3 19l16-1z' fill='%23c8323a' fill-opacity='.8' stroke='%23222' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat!important;box-shadow:none!important;width:20px;height:20px;top:-10px}
+[data-look="4"] .dl li time{background:transparent!important;color:var(--red4)!important;border:2px solid var(--red4);font-size:18px!important}
+[data-look="4"] .dl-if{background:#fff7f0;border-left-color:var(--red4)}
+[data-look="4"] #smallprint,[data-look="4"] #smallprint h2,[data-look="4"] #smallprint h3,[data-look="4"] #smallprint p{color:var(--ink4)!important}
+[data-look="4"] .faq summary{font-family:"Patrick Hand",cursive;font-size:22px;color:var(--ink4)!important}
+[data-look="4"] .stickybar .btn{font-size:18px!important}
+.mo[data-look="4"] .mk.in .mk-ill path,.mo[data-look="4"] .mk.in .mk-ill rect,.mo[data-look="4"] .mk.in .mk-ill circle{stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1.6s .4s var(--ease) forwards}
+@media(max-width:860px){[data-look="4"] .mk{padding:26px 20px}[data-look="4"] .tool-l::before{display:none}[data-look="4"] .tool-l::after{top:-26px;right:2px;width:30px;height:30px}}
 </style>
 </head>
 <body id="top">
@@ -1320,11 +1375,11 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 /* Look switcher for comparing the three bolder looks. ?look=1|2|3; nothing = current design. */
 (function(){
   var root=document.documentElement,q=new URLSearchParams(location.search),look=q.has('look')?q.get('look'):'3';
-  if(/^[123]$/.test(look))root.dataset.look=look;
+  if(/^[1234]$/.test(look))root.dataset.look=look;
   document.querySelectorAll('.dl li').forEach(function(li){var t=(li.querySelector('b')||li).textContent.toLowerCase();
     li.dataset.cat=/recycl|waste/.test(t)?'waste':/water/.test(t)?'water':/phone/.test(t)?'phone':'energy'});
   var bar=document.createElement('div');bar.className='looksw';bar.setAttribute('role','group');bar.setAttribute('aria-label','Compare looks');
-  bar.innerHTML='Look <button data-l="0">Plain</button><button data-l="1">1 Blocks</button><button data-l="2">2 Magazine</button><button data-l="3">3 Colour</button>';
+  bar.innerHTML='Look <button data-l="0">Plain</button><button data-l="1">1 Blocks</button><button data-l="2">2 Magazine</button><button data-l="3">3 Colour</button><button data-l="4">4 Sketch</button>';
   function mark(){bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',(root.dataset.look||'0')===b.dataset.l)})}
   bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     if(b.dataset.l!=='0')root.dataset.look=b.dataset.l;else delete root.dataset.look;
