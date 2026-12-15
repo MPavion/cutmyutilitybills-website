@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Mock-up 9, Sage and oat · Cut My Utility Bills</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1c2740;--soft:#55607a;--pen:#d0392b;--hi:#ffe75a;--grid:#e6ebf3;--bg:#fbfcfe}
 *{box-sizing:border-box}
@@ -733,6 +733,102 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 .mo .btn{transition:transform .2s var(--ease),background .2s}
 .mo .btn:hover{transform:translateY(-2px)}
 .mo .btn:active{transform:none}
+
+/* ===== Three bolder looks (2026-12-15). Switch with ?look=1, 2 or 3, or the buttons bottom left. No look = the current design. ===== */
+.mk-ill{display:none}
+.looksw{position:fixed;left:12px;bottom:12px;z-index:70;display:flex;align-items:center;gap:4px;background:#1f2d24;color:#fff;border-radius:99px;padding:5px 6px 5px 14px;font:600 13px/1 Figtree,sans-serif;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.looksw button{font:inherit;border:0;background:none;color:#fff;border-radius:99px;padding:8px 11px;cursor:pointer;min-height:32px}
+.looksw button.on{background:var(--gold);color:#1f2d24}
+@media(max-width:600px){.looksw{bottom:76px;font-size:12px}.looksw button{padding:7px 8px}}
+
+/* --- Look 1: Colour blocks. Strong full-width colour bands, very large type, giant numbers. --- */
+[data-look="1"] .tool::before{background:var(--g)}
+[data-look="1"] .tool h1{color:#fff;font-weight:900;font-size:clamp(40px,4.6vw,66px)!important;line-height:1.02;letter-spacing:-.035em}
+[data-look="1"] .tool .lede8{color:#dfe7d6}
+[data-look="1"] .tool .lede8 b{color:#fff}
+[data-look="1"] .getlist.gicons li{color:#c9d6bf}
+[data-look="1"] .getlist.gicons b,[data-look="1"] .getlist.gicons b a{color:#fff;border-color:rgba(255,255,255,.35)}
+[data-look="1"] .getlist.gicons svg{stroke:var(--gold)}
+[data-look="1"] .hr-mini{background:rgba(255,255,255,.1);color:#fff}
+[data-look="1"] .hr-txt,[data-look="1"] .hr-txt b,[data-look="1"] .hr-txt em{color:#fff}
+[data-look="1"] .heroform.simple{box-shadow:0 30px 60px -25px rgba(0,0,0,.55)!important}
+[data-look="1"] header.bar{position:relative}
+[data-look="1"] .sec-h h2{font-weight:900;font-size:clamp(32px,4vw,54px)!important;letter-spacing:-.035em;line-height:1.03}
+[data-look="1"] #checked .sec-h{max-width:none}
+[data-look="1"] .mk{position:relative;border-top:0;padding:56px 0;isolation:isolate}
+[data-look="1"] .mk::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-2;background:var(--oat)}
+[data-look="1"] .mk:nth-child(odd)::before{background:#fff}
+[data-look="1"] .mk:nth-child(2)::before,[data-look="1"] .mk:nth-child(4)::before{background:var(--sage)}
+[data-look="1"] .mk-n{display:block;width:auto;height:auto;background:none;border-radius:0;font-size:150px;line-height:.78;font-weight:900;color:transparent;-webkit-text-stroke:2.5px var(--gold);margin:0 0 14px;letter-spacing:-.04em}
+[data-look="1"] .mk h3{font-size:clamp(28px,2.8vw,38px);font-weight:800;letter-spacing:-.025em}
+[data-look="1"] .mk .proof{background:var(--g);color:#fff;font-size:16px}
+[data-look="1"] .mk .proof b{color:var(--gold)}
+[data-look="1"] .mk-ask{background:var(--gold);color:#2a1d00}
+[data-look="1"] .mk-ask h3{color:#2a1d00;font-size:28px}
+[data-look="1"] .mk-ask p{color:#4a3600}
+[data-look="1"] .mk-ask .asklist li{border-color:rgba(42,29,0,.2)}
+[data-look="1"] .mk-ask .asklist li::before{background:#2a1d00;color:var(--gold)}
+[data-look="1"] .mk-ask .btn{background:var(--g);color:#fff}
+[data-look="1"] .deadlines::before{background:#f3dca9}
+[data-look="1"] .dl li::after{box-shadow:0 0 0 3px #f3dca9;background:var(--g)}
+[data-look="1"] .stepsband::before{background:var(--g)}
+[data-look="1"] .stepsband,[data-look="1"] .stepsband h2{color:#fff}
+[data-look="1"] .stepcards li{box-shadow:none}
+@media(max-width:860px){[data-look="1"] .mk-n{font-size:110px}}
+
+/* --- Look 2: Magazine. A serif display face, big pull-quote figures, numbered like chapters. --- */
+[data-look="2"] h1,[data-look="2"] h2,[data-look="2"] h3{font-family:Fraunces,Georgia,serif!important;font-weight:600;letter-spacing:-.015em!important}
+[data-look="2"] .tool h1{font-size:clamp(40px,4.8vw,68px)!important;line-height:1.02;color:var(--ink)}
+[data-look="2"] .tool h1 .w:nth-child(5),[data-look="2"] .tool h1 .w:nth-child(6){font-style:italic;color:#b5711a}
+[data-look="2"] .sec-h{border-top:3px solid var(--ink);padding-top:18px}
+[data-look="2"] .sec-h .num{text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:#b5711a}
+[data-look="2"] .sec-h h2{font-size:clamp(32px,3.8vw,52px)!important;line-height:1.05}
+[data-look="2"] .mk{grid-template-columns:130px minmax(0,1fr) minmax(0,.9fr);border-top:1px solid var(--ink);padding:48px 0}
+[data-look="2"] .mk .mk-t{display:contents}
+[data-look="2"] .mk-n{grid-column:1;grid-row:1/span 6;align-self:start;width:auto;height:auto;background:none;color:#b5711a;border-radius:0;font:italic 600 84px/0.9 Fraunces,Georgia,serif;margin:0;white-space:nowrap;display:block}
+[data-look="2"] .mk-n::before{content:"0"}
+[data-look="2"] .mk-t>*:not(.mk-n){grid-column:2}
+[data-look="2"] .mk .mk-f{grid-column:3;grid-row:1/span 6;align-self:start}
+[data-look="2"] .mk:nth-child(even) .mk-t{order:0}
+[data-look="2"] .mk h3{font-size:clamp(28px,2.6vw,36px);line-height:1.1}
+[data-look="2"] .mk .proof{background:none;border-left:3px solid #b5711a;border-radius:0;padding:4px 0 4px 18px;font-size:16px}
+[data-look="2"] .mk .proof b{display:block;font:italic 600 clamp(24px,2.2vw,30px)/1.15 Fraunces,Georgia,serif;color:var(--ink);margin:8px 0 6px}
+[data-look="2"] .mk-ask{background:var(--ink)}
+[data-look="2"] .dl li b{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600}
+[data-look="2"] .deadlines::before{background:#efe7d6}
+@media(max-width:860px){[data-look="2"] .mk{grid-template-columns:70px minmax(0,1fr)}[data-look="2"] .mk-n{font-size:60px}[data-look="2"] .mk .mk-f{grid-column:1/-1;grid-row:auto}}
+
+/* --- Look 3: Colour-coded. Each cost has its own colour and a drawn picture, so the page is easy to scan. --- */
+[data-look="3"]{--c1:#e3a83b;--c2:#d9694a;--c3:#3f7fb0;--c4:#4f8a4b;--c5:#7a5a9a}
+[data-look="3"] .tool h1{font-weight:800;font-size:clamp(38px,4.2vw,60px)!important;line-height:1.03;letter-spacing:-.03em}
+[data-look="3"] .getlist.gicons li{background:#fff;border-radius:12px;padding:12px 14px;border-left:5px solid var(--c)}
+[data-look="3"] .getlist.gicons li:nth-child(1){--c:var(--c1)}[data-look="3"] .getlist.gicons li:nth-child(2){--c:var(--c2)}[data-look="3"] .getlist.gicons li:nth-child(3){--c:var(--c3)}[data-look="3"] .getlist.gicons li:nth-child(4){--c:var(--c4)}[data-look="3"] .getlist.gicons li:nth-child(5){--c:var(--c5)}
+[data-look="3"] .getlist.gicons svg{stroke:var(--c)}
+[data-look="3"] .sec-h h2{font-weight:800;font-size:clamp(30px,3.6vw,48px)!important;letter-spacing:-.03em}
+[data-look="3"] .mk5{gap:22px}
+[data-look="3"] .mk{border-top:0;border-radius:22px;padding:40px 44px;background:color-mix(in srgb,var(--c) 13%,#fff);position:relative;overflow:hidden}
+[data-look="3"] .mk:nth-child(1){--c:var(--c1)}[data-look="3"] .mk:nth-child(2){--c:var(--c2)}[data-look="3"] .mk:nth-child(3){--c:var(--c3)}[data-look="3"] .mk:nth-child(4){--c:var(--c4)}[data-look="3"] .mk:nth-child(5){--c:var(--c5)}
+[data-look="3"] .mk::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:color-mix(in srgb,var(--c) 18%,transparent);right:-120px;top:-140px;pointer-events:none}
+[data-look="3"] .mk:nth-child(even)::after{right:auto;left:-120px}
+[data-look="3"] .mk>*{position:relative;z-index:1}
+[data-look="3"] .mk-t{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center}
+[data-look="3"] .mk-t>*:not(.mk-n):not(.mk-ill){grid-column:1/-1}
+[data-look="3"] .mk-n{background:var(--c);color:#fff;width:52px;height:52px;font-size:24px;margin:0}
+[data-look="3"] .mk-ill{display:block;width:88px;height:88px;justify-self:end}
+[data-look="3"] .mk-ill svg{width:100%;height:100%;fill:none;stroke:var(--c);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:saturate(1.1) brightness(.85)}
+[data-look="3"] .mk h3{font-size:clamp(26px,2.5vw,34px);font-weight:800;letter-spacing:-.02em;margin-top:14px}
+[data-look="3"] .mk .proof{background:#fff;box-shadow:0 1px 0 color-mix(in srgb,var(--c) 40%,transparent)}
+[data-look="3"] .mk .seeit{color:var(--ink);text-decoration-color:var(--c);text-decoration-thickness:3px}
+[data-look="3"] .mk .rc{box-shadow:0 24px 48px -28px color-mix(in srgb,var(--c) 70%,#000)}
+[data-look="3"] .mk:nth-child(odd) .mk-f{rotate:1deg}[data-look="3"] .mk:nth-child(even) .mk-f{rotate:-1deg}
+[data-look="3"] .dl li[data-cat]{--c:var(--c1)}
+[data-look="3"] .dl li[data-cat="waste"]{--c:var(--c4)}[data-look="3"] .dl li[data-cat="water"]{--c:var(--c3)}[data-look="3"] .dl li[data-cat="phone"]{--c:var(--c5)}
+[data-look="3"] .dl li::after{background:var(--c,var(--gold))}
+[data-look="3"] .dl li time{background:var(--c,var(--g))!important;color:#fff}
+[data-look="3"] .dl li[data-cat="energy"] time{color:#2a1d00}
+.mo[data-look="3"] .mk.in .mk-ill path,.mo[data-look="3"] .mk.in .mk-ill rect,.mo[data-look="3"] .mk.in .mk-ill circle{stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1.4s .4s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(max-width:860px){[data-look="3"] .mk{padding:28px 22px}[data-look="3"] .mk-ill{width:64px;height:64px}}
 </style>
 </head>
 <body id="top">
@@ -776,23 +872,23 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
   <div class="sec-h"><div class="num">The 5 mistakes</div><div><h2>The 5 costly mistakes, and how your report checks each one</h2><p>Real examples from our reports. Names are hidden.</p></div></div>
   <div class="mk5">
     <article class="mk" id="m1">
-      <div class="mk-t"><span class="mk-n">1</span><h3>The wrong VAT rate on energy</h3><p>Business energy is charged 20% VAT. Some premises qualify for the lower 5% rate, for example where people live, such as a care home, or where use is very small. If yours qualifies and you pay 20%, you overpay on every bill.</p><p class="proof"><i class="lab e">ESTIMATE</i> <b>About £3,450 a year less at the correct VAT rate.</b> A nursing home in Southport can qualify for 5% VAT instead of 20%.</p><a class="seeit" href="#examples" data-ex="care">See the nursing home report</a></div>
+      <div class="mk-t"><span class="mk-n">1</span><span class="mk-ill" aria-hidden="true"><svg viewBox="0 0 72 72"><rect x="16" y="8" width="40" height="56" rx="3"/><path d="M16 64l5-4 5 4 5-4 5 4 5-4 5 4 5-4 5 4"/><path d="M25 20h22M25 28h14"/><circle cx="29" cy="40" r="3.5"/><circle cx="43" cy="52" r="3.5"/><path d="M45 38L27 54"/></svg></span><h3>The wrong VAT rate on energy</h3><p>Business energy is charged 20% VAT. Some premises qualify for the lower 5% rate, for example where people live, such as a care home, or where use is very small. If yours qualifies and you pay 20%, you overpay on every bill.</p><p class="proof"><i class="lab e">ESTIMATE</i> <b>About £3,450 a year less at the correct VAT rate.</b> A nursing home in Southport can qualify for 5% VAT instead of 20%.</p><a class="seeit" href="#examples" data-ex="care">See the nursing home report</a></div>
       <figure class="rc mk-f"><figcaption>How the report checks VAT and the Climate Change Levy</figcaption><a class="rc-img" href="report/crop-vat.webp" data-lbcrop><img src="report/crop-vat.webp" alt="The report’s check of the VAT and Climate Change Levy on the bills" loading="lazy"><span class="zoom">Open full size</span></a></figure>
     </article>
     <article class="mk" id="m2">
-      <div class="mk-t"><span class="mk-n">2</span><h3>A default price you never agreed to</h3><p>If you moved in without signing a contract, or a fixed deal ended and nothing new was agreed, you may be on “deemed” or out-of-contract rates. Ofgem says these are usually higher than negotiated contract rates.</p><p class="proof"><i class="lab q">QUESTION</i> A bar and restaurant took over a former bank in 2023. If it never signed its own contract, it may have started on deemed rates. Its report asks the one question that settles it.</p><a class="seeit" href="#read">See this in the sample report</a></div>
+      <div class="mk-t"><span class="mk-n">2</span><span class="mk-ill" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M10 34V12h22l30 30-22 22z"/><circle cx="21" cy="23" r="4"/><path d="M33 40c0-5 9-5 9 0 0 4-5 4-5 8"/><circle cx="37" cy="54" r="1.2"/></svg></span><h3>A default price you never agreed to</h3><p>If you moved in without signing a contract, or a fixed deal ended and nothing new was agreed, you may be on “deemed” or out-of-contract rates. Ofgem says these are usually higher than negotiated contract rates.</p><p class="proof"><i class="lab q">QUESTION</i> A bar and restaurant took over a former bank in 2023. If it never signed its own contract, it may have started on deemed rates. Its report asks the one question that settles it.</p><a class="seeit" href="#read">See this in the sample report</a></div>
       <figure class="rc mk-f"><figcaption>The questions the report asks about your contract</figcaption><a class="rc-img" href="report/crop-deemed.webp" data-lbcrop><img src="report/crop-deemed.webp" alt="The report’s section on deemed and out-of-contract rates" loading="lazy"><span class="zoom">Open full size</span></a></figure>
     </article>
     <article class="mk" id="m3">
-      <div class="mk-t"><span class="mk-n">3</span><h3>Water bills based on estimates</h3><p>A water bill based on an estimate can be wrong for months, in either direction. In England, you can also choose which company bills your business for water.</p><p class="proof"><i class="lab c">CHECKED</i> The water consumer body says billing causes 90% of the business complaints that reach it, and problems with meter readings are the biggest cause. A hotel’s showers, laundry and kitchen make water one of its larger bills.</p><a class="seeit" href="#examples" data-ex="hotel">See the hotel report</a></div>
+      <div class="mk-t"><span class="mk-n">3</span><span class="mk-ill" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M8 22h26a8 8 0 0 1 8 8v6"/><path d="M8 14v16"/><path d="M20 22v-8h-6M20 14h6"/><path d="M42 44c-4 6-7 10-7 14a7 7 0 0 0 14 0c0-4-3-8-7-14z"/></svg></span><h3>Water bills based on estimates</h3><p>A water bill based on an estimate can be wrong for months, in either direction. In England, you can also choose which company bills your business for water.</p><p class="proof"><i class="lab c">CHECKED</i> The water consumer body says billing causes 90% of the business complaints that reach it, and problems with meter readings are the biggest cause. A hotel’s showers, laundry and kitchen make water one of its larger bills.</p><a class="seeit" href="#examples" data-ex="hotel">See the hotel report</a></div>
       <figure class="rc mk-f"><figcaption>Where the report covers water</figcaption><a class="rc-img" href="report/page-7.webp" data-lbcrop><img src="report/crop-water.webp" alt="A report page covering water billing" loading="lazy"><span class="zoom">Open full size</span></a></figure>
     </article>
     <article class="mk" id="m4">
-      <div class="mk-t"><span class="mk-n">4</span><h3>Waste collections that don’t fit your business</h3><p>You choose your bin sizes and how often they are collected. If they no longer match the waste you produce, you pay for collections you do not need. WRAP, the waste charity, says recycling is often cheaper than general waste disposal. In England, workplaces must also sort food waste, dry recycling and general waste: now with 10 or more staff, and from 31 March 2027 for everyone.</p><p class="proof"><i class="lab q">QUESTION</i> A restaurant in Norwich: its report asks who collects its waste, how many bins of each type, how often, and when that agreement ends. With those answers, the bins and collections can be matched to the waste it really produces.</p><a class="seeit" href="#examples" data-ex="restaurant">See the restaurant report</a></div>
+      <div class="mk-t"><span class="mk-n">4</span><span class="mk-ill" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M14 20h44M26 20v-6h20v6"/><path d="M18 20l4 44h28l4-44"/><path d="M30 38l6-6 6 6M36 32v16"/><path d="M30 52a8 8 0 0 0 12 0"/></svg></span><h3>Waste collections that don’t fit your business</h3><p>You choose your bin sizes and how often they are collected. If they no longer match the waste you produce, you pay for collections you do not need. WRAP, the waste charity, says recycling is often cheaper than general waste disposal. In England, workplaces must also sort food waste, dry recycling and general waste: now with 10 or more staff, and from 31 March 2027 for everyone.</p><p class="proof"><i class="lab q">QUESTION</i> A restaurant in Norwich: its report asks who collects its waste, how many bins of each type, how often, and when that agreement ends. With those answers, the bins and collections can be matched to the waste it really produces.</p><a class="seeit" href="#examples" data-ex="restaurant">See the restaurant report</a></div>
       <figure class="rc mk-f"><figcaption>How the report checks your waste collections</figcaption><a class="rc-img" href="report/crop-waste.webp" data-lbcrop><img src="report/crop-waste.webp" alt="The report’s section on waste and recycling rules" loading="lazy"><span class="zoom">Open full size</span></a></figure>
     </article>
     <article class="mk" id="m5">
-      <div class="mk-t"><span class="mk-n">5</span><h3>A card machine on a closing phone line</h3><p>The old phone network closes by 31 January 2027. Your provider doesn’t know what is plugged into your line, so card machines, alarms and lift phones still on an old line may stop working.</p><p class="proof"><i class="lab c">CHECKED</i> A coffee roaster with its own café: its report asks whether the card machines and the unit’s alarm still use an old line, so they can be moved before the line closes.</p><a class="seeit" href="#examples" data-ex="coffee">See the coffee roaster’s report</a></div>
+      <div class="mk-t"><span class="mk-n">5</span><span class="mk-ill" aria-hidden="true"><svg viewBox="0 0 72 72"><rect x="16" y="10" width="28" height="52" rx="4"/><rect x="21" y="16" width="18" height="12" rx="1"/><path d="M23 36h3M29 36h3M35 36h2M23 43h3M29 43h3M35 43h2M23 50h3M29 50h3M35 50h2"/><path d="M44 46h8a6 6 0 0 0 6-6V20"/><path d="M54 20h8M56 14v6M60 14v6"/></svg></span><h3>A card machine on a closing phone line</h3><p>The old phone network closes by 31 January 2027. Your provider doesn’t know what is plugged into your line, so card machines, alarms and lift phones still on an old line may stop working.</p><p class="proof"><i class="lab c">CHECKED</i> A coffee roaster with its own café: its report asks whether the card machines and the unit’s alarm still use an old line, so they can be moved before the line closes.</p><a class="seeit" href="#examples" data-ex="coffee">See the coffee roaster’s report</a></div>
       <figure class="rc mk-f"><figcaption>Where the report covers phone lines</figcaption><a class="rc-img" href="report/page-8.webp" data-lbcrop><img src="report/crop-phone.webp" alt="A report page covering phone lines and card machines" loading="lazy"><span class="zoom">Open full size</span></a></figure>
     </article>
   </div>
@@ -1217,6 +1313,22 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     btn.textContent=open?'See more':'See less';
     if(open)document.getElementById('dlH').scrollIntoView({block:'start',behavior:'smooth'});
   });
+})();
+</script>
+<script>
+/* Look switcher for comparing the three bolder looks. ?look=1|2|3; nothing = current design. */
+(function(){
+  var root=document.documentElement,q=new URLSearchParams(location.search),look=q.get('look')||'';
+  if(/^[123]$/.test(look))root.dataset.look=look;
+  document.querySelectorAll('.dl li').forEach(function(li){var t=(li.querySelector('b')||li).textContent.toLowerCase();
+    li.dataset.cat=/recycl|waste/.test(t)?'waste':/water/.test(t)?'water':/phone/.test(t)?'phone':'energy'});
+  var bar=document.createElement('div');bar.className='looksw';bar.setAttribute('role','group');bar.setAttribute('aria-label','Compare looks');
+  bar.innerHTML='Look <button data-l="">Now</button><button data-l="1">1 Blocks</button><button data-l="2">2 Magazine</button><button data-l="3">3 Colour</button>';
+  function mark(){bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',(root.dataset.look||'')===b.dataset.l)})}
+  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.l)root.dataset.look=b.dataset.l;else delete root.dataset.look;
+    var u=new URL(location.href);if(b.dataset.l)u.searchParams.set('look',b.dataset.l);else u.searchParams.delete('look');history.replaceState(null,'',u);mark()});
+  document.body.appendChild(bar);mark();
 })();
 </script>
 </body>
