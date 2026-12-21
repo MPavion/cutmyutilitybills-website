@@ -32,7 +32,9 @@ const schema = { '@context': 'https://schema.org', '@type': 'Article', headline:
       <Content />
     </div></div>
   </article>
-  <CtaBand />
+  {d.category === 'guides'
+    ? <CtaBand title="Check these points for your own premises" text="Our report checks your premises against the points in these guides: energy, VAT, water, waste and phone lines. It costs £29.99, once. If you don't agree it shows you real ways to cut your costs, tell us within 30 days and we'll refund you in full." href="/#order" label="Order my report" />
+    : <CtaBand />}
   {related.length > 0 && <section class="section soft"><div class="wrap"><h2>More in {d.categoryName}</h2><div class="grid grid-3">{related.map((p) => <PostCard post={p} />)}</div></div></section>}
 </Base>
 <style>
