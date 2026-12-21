@@ -142,5 +142,5 @@ export const retiredBlogRedirects = Object.fromEntries([
     [`/${category}`, destinations[category]],
     ...slugs.map((slug) => [`/${category}/${slug}`, destinations[category]]),
   ]),
-  ['/blog', '/'],
+  ['/blog', '/guides/'],
 ]);

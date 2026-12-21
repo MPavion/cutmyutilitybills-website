@@ -25,7 +25,8 @@ The quote form is not part of this site. It is the "Utility bills" landing page 
 
 ## Content
 
-- **No blog**: the 125 old WordPress articles were removed on 2026-12-01 (thin, unsourced AI articles with almost no search traffic). Their old addresses (`/industry-analysis/...`, `/energy-brokers/...`) permanently redirect to Services and FAQs; the list is in `retired-blog-posts.mjs`.
+- **Guides**: `src/content/blog/*.md` with `category: "guides"`, shown at `/guides/{slug}/` and listed at `/guides/` (`/blog/` redirects there). Every guide is sourced and dated.
+- **Old blog removed**: the 125 old WordPress articles were removed on 2026-12-01 (thin, unsourced AI articles with almost no search traffic). Their old addresses (`/industry-analysis/...`, `/energy-brokers/...`) permanently redirect to Services and FAQs; the list is in `retired-blog-posts.mjs`.
 - **Pages**: `src/pages/*.astro`. The copy shared between pages (services, benefits, FAQs, industries) is in `src/data/content.ts`. Contact details are in `src/data/site.ts`.
 - **Old addresses**: `astro.config.mjs` → `redirects` maps retired WordPress pages (and, via `retired-blog-posts.mjs`, the old articles) to their new homes.
 

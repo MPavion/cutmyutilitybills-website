@@ -4,8 +4,8 @@ import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { services } from '../data/content';
 ---
-<Base title="Services" description="Utility audits, electricity, gas and water procurement, contract management, net zero planning, overpayment rebates, business phones, internet and waste management.">
-  <section class="page-hero"><div class="wrap"><span class="eyebrow" >Services</span><h1>What we help with</h1><p>One independent team for every utility your business pays for, from the first audit to managing your contracts.</p></div></section>
+<Base title="Services" description="Contract checks and price comparisons for business electricity, gas, water, phones, broadband and waste, through brokers we work with.">
+  <section class="page-hero"><div class="wrap"><span class="eyebrow" >Services</span><h1>What we help with</h1><p>We introduce you to a broker who can compare and arrange each utility your business pays for.</p></div></section>
   <section class="section"><div class="wrap grid grid-3">
     {services.map((s) => <article class="card" id={s.id}><div class="icon"><Icon name={s.icon} /></div><h2 class="h3">{s.title}</h2><p>{s.text}</p></article>)}
   </div></section>
