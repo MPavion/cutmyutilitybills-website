@@ -18,8 +18,11 @@ const redirects = {
   '/lp/survey-completed-domestic': '/thank-you/',
   '/upload-your-utility-bills': '/get-a-quote/',
   '/calendar': '/contact/',
-  '/elementor-1979': '/care-homes/',
-  '/print-services': '/case-studies/',
+  '/elementor-1979': '/#examples',
+  '/print-services': '/#examples',
+  // The old Industries and Care homes pages: the six example reports on the home page replace them.
+  '/case-studies': '/#examples',
+  '/care-homes': '/#examples',
   '/privacy-policy-2': '/privacy/',
   '/privacy-tools': '/privacy/',
   '/privacy-policy': '/privacy/',

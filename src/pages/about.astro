@@ -3,16 +3,28 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { benefits } from '../data/content';
+import { legal, site } from '../data/site';
+const ch = `https://find-and-update.company-information.service.gov.uk/company/${legal.companyNumber}`;
 ---
-<Base title="About us" description="We introduce UK businesses to brokers who compare and negotiate their energy, water, phone and waste contracts.">
-  <section class="page-hero"><div class="wrap"><span class="eyebrow" >About us</span><h1>The right broker for your business</h1><p>We introduce businesses to brokers who compare prices and negotiate their utility contracts for them.</p></div></section>
-  <section class="section"><div class="wrap prose">
-    <p>We work with several brokers, each with different staff and experience. We match your business to the one that suits it best, by your type of business and the size of your contracts.</p>
-    <p>The broker compares prices from suppliers, explains your options and handles the paperwork. You make the final decision.</p>
-    <p>If now is not a good time to change, we keep in touch until your contract is due to end.</p>
+<Base title="About us" description="Who makes the Cut My Utility Bills report, how it is made and how we are paid.">
+  <section class="page-hero"><div class="wrap"><span class="eyebrow">About us</span><h1>Who makes your report</h1><p>Cut My Utility Bills makes reports that show UK businesses where they could pay less for energy, water, waste and phone lines.</p></div></section>
+  <section class="section"><div class="wrap who">
+    <img src="/img/martin.jpg" alt="Martin Pavion" width="280" height="280" loading="lazy">
+    <div class="prose">
+      <p><b>Martin Pavion runs Cut My Utility Bills.</b> You can email him any question before you order, at <a href={`mailto:${site.email}`}>{site.email}</a>. He reads and answers every email.</p>
+      <p>We make each report automatically for the premises you give us. It uses public records, such as Companies House and the energy certificate register, guidance from government and regulators, and published averages for businesses of your type and size. Each point says where it comes from.</p>
+      <p>If you would like help to act on your report, we can introduce you to one of the three brokers we work with, or to an industry specialist. We only do this if you ask. If you cannot change a contract now, we can keep in touch until it ends.</p>
+      <p>Cut My Utility Bills is a trading name of {legal.entity}, registered in England and Wales, company number <a href={ch} rel="noopener">{legal.companyNumber}</a>. Registered office: {legal.registeredOffice}.</p>
+    </div>
   </div></section>
   <section class="section soft"><div class="wrap grid grid-3">
-    {benefits.map((b) => <div class="card"><div class="icon"><Icon name={b.icon} /></div><h3>{b.title}</h3><p>{b.text}</p></div>)}
+    {benefits.map((b) => <div class="card"><div class="icon"><Icon name={b.icon} /></div><h2 class="h3">{b.title}</h2><p>{b.text}</p></div>)}
   </div></section>
   <CtaBand />
 </Base>
+<style>
+  .who { display: grid; grid-template-columns: 240px 1fr; gap: 3rem; align-items: start; }
+  .who img { border-radius: 50%; width: 240px; height: 240px; object-fit: cover; }
+  @media (max-width: 760px) { .who { grid-template-columns: 1fr; gap: 1.5rem; } .who img { width: 160px; height: 160px; } }
+  .h3 { font-size: 1.2rem; }
+</style>

@@ -10,11 +10,11 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/services/', label: 'Services' },
-  { href: '/case-studies/', label: 'Industries' },
-  { href: '/about/', label: 'About' },
-  { href: '/faqs/', label: 'FAQs' },
+  { href: '/services/', label: 'The report' },
+  { href: '/how-we-are-paid/', label: "How we're paid" },
+  { href: '/faqs/', label: 'Questions' },
   { href: '/guides/', label: 'Guides' },
+  { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ];
 

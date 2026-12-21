@@ -1,6 +1,5 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/figtree';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { site, nav, legal } from '../data/site';
@@ -39,7 +38,7 @@ const org = {
   <meta property="og:image" content={ogImage}>
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#111411">
+  <meta name="theme-color" content="#f5f0e6">
   <script type="application/ld+json" set:html={JSON.stringify(schema ? [org, schema] : org)} />
 </head>
 <body>
@@ -52,7 +51,7 @@ const org = {
         <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
         <ul>
           {nav.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
-          <li class="cta"><a class="btn btn-dark" href="/get-a-quote/">Get a free quote</a></li>
+          <li class="cta"><a class="btn btn-dark" href="/#order">Order my report</a></li>
         </ul>
       </nav>
     </div>
@@ -62,22 +61,22 @@ const org = {
     <div class="wrap cols">
       <div>
         <Logo light />
-        <p class="tag">We introduce businesses to brokers who compare and negotiate their utility contracts. There is no fee for a quote.</p>
+        <p class="tag">We make reports that show UK businesses where they could pay less for energy, water, waste and phone lines.</p>
       </div>
       <div>
-        <h4>Services</h4>
+        <h4>The report</h4>
         <ul>
-          <li><a href="/services/#energy">Electricity, gas and water</a></li>
-          <li><a href="/services/#telecoms">Phones and internet</a></li>
-          <li><a href="/services/#waste">Waste management</a></li>
-          <li><a href="/services/#audits">Contract checks</a></li>
+          <li><a href="/#checked">What you'll find out</a></li>
+          <li><a href="/#examples">Example reports</a></li>
+          <li><a href="/services/">The report and extras</a></li>
+          <li><a href="/faqs/">Questions</a></li>
         </ul>
       </div>
       <div>
         <h4>Company</h4>
         <ul>
           <li><a href="/about/">About us</a></li>
-          <li><a href="/case-studies/">Industries</a></li>
+          <li><a href="/how-we-are-paid/">How we are paid</a></li>
           <li><a href="/affiliates/">Partner with us</a></li>
           <li><a href="/become-a-broker/">Become a broker</a></li>
           <li><a href="/guides/">Guides</a></li>
@@ -94,7 +93,7 @@ const org = {
       </div>
     </div>
     <div class="wrap legal">
-      <span>© {new Date().getFullYear()} {site.name}{legal.entity && <> is a trading name of {legal.entity}, registered in England and Wales{legal.companyNumber && <>, company number {legal.companyNumber}</>}{legal.registeredOffice && <>. Registered office: {legal.registeredOffice}</>}</>}.</span>
+      <span>© {new Date().getFullYear()} {site.name}{legal.entity && <> is a trading name of {legal.entity}, registered in England and Wales{legal.companyNumber && <>, company number <a href={`https://find-and-update.company-information.service.gov.uk/company/${legal.companyNumber}`}>{legal.companyNumber}</a></>}{legal.registeredOffice && <>. Registered office: {legal.registeredOffice}</>}</>}.</span>
       <span class="links"><a href="/how-we-are-paid/">How we are paid</a> <a href="/complaints/">Complaints</a> <a href="/terms-conditions/">Terms</a> <a href="/privacy/">Privacy and cookies</a></span>
     </div>
   </footer>
@@ -103,13 +102,14 @@ const org = {
 <style>
   .skip { position: absolute; left: -9999px; }
   .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 100; }
-  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(236,238,232,.94); backdrop-filter: blur(8px); border-bottom: 2px solid var(--ink); }
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(245,240,230,.96); border-bottom: 1px solid var(--line); }
   .bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
   .home { text-decoration: none; }
   nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 1.4rem; }
   nav a { color: var(--navy); text-decoration: none; font-weight: 600; font-size: .98rem; }
-  nav a[aria-current='page'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--olive); text-decoration-thickness: 3px; text-underline-offset: 6px; }
-  nav .cta a { color: var(--lime); padding: .65rem 1.15rem; }
+  nav a { font-weight: 500; }
+  nav a[aria-current='page'] { color: var(--green); text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  nav .cta a { color: #2a1d00; font-weight: 700; padding: .65rem 1.15rem; }
   .menu-toggle, .menu-btn { display: none; }
   @media (max-width: 1100px) {
     .menu-btn { display: grid; gap: 5px; cursor: pointer; padding: 10px; }
@@ -121,20 +121,21 @@ const org = {
     nav .cta a { border: 0; text-align: center; }
     .menu-toggle:checked ~ ul { display: flex; }
   }
-  .site-footer { background: var(--ink); color: #b5bbb0; border-top: 1px solid #2e332d; padding: 3.5rem 0 1.5rem; margin-top: 0; font-size: .95rem; }
+  .site-footer { background: var(--green); color: #d6e2d0; border-top: 0; padding: 3.5rem 0 1.5rem; margin-top: 0; font-size: .95rem; }
   .cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 2rem; }
   @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
   .site-footer h4 { color: #fff; font-size: 1rem; margin-bottom: .8rem; }
   .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
-  .site-footer a { color: #e4e8de; text-decoration: none; }
+  .site-footer a { color: #fff; text-decoration: none; }
+  .legal a { text-decoration: underline; }
   .site-footer a:hover { color: #fff; text-decoration: underline; }
   .follow { margin-top: 1.4rem; }
   .site-footer :global(ul.social) { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: 0; }
   .site-footer :global(ul.social li) { display: block; }
-  .site-footer :global(.social a) { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #3a4038; color: #e4e8de; }
-  .site-footer :global(.social a:hover) { color: var(--ink); background: var(--lime); border-color: var(--lime); }
+  .site-footer :global(.social a) { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); color: #fff; }
+  .site-footer :global(.social a:hover) { color: #2a1d00; background: var(--lime); border-color: var(--lime); }
   .tag { margin-top: 1rem; max-width: 36ch; }
   .legal .links { display: inline-flex; flex-wrap: wrap; gap: 1.1rem; }
-  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid #2e332d; margin-top: 2.5rem; padding-top: 1.25rem; font-size: .85rem; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(255,255,255,.2); margin-top: 2.5rem; padding-top: 1.25rem; font-size: .85rem; }
 </style>
