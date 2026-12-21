@@ -936,7 +936,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
       <input type="hidden" name="code" id="hc">
       <label class="dm"><input type="checkbox" name="dm"> I'm responsible for this business's utility bills</label>
       <p class="ferr" role="alert"></p>
-      <div class="go"><button class="btn big">Order my report for £29.99</button><span class="pricenote">£29.99 one-off, including VAT · Full refund within 30 days · No sales calls · No broker unless you ask</span></div>
+      <div class="go"><button class="btn big">Order my report for £29.99</button><span class="pricenote">£29.99 one-off · Full refund within 30 days · No sales calls · No broker unless you ask</span></div>
       <p class="guar-line"><b>Our guarantee:</b> Simple changes often cut a business's energy use by 5 to 10%.<sup>*</sup> We're confident your report will show you real ways to cut your costs. If you don't agree, tell us within 30 days and we'll refund you in full. No questions asked.<small class="guar-src">* Source: <a href="https://netregs.org.uk/environmental-topics/carbon-reduction-and-efficiency/energy-efficiency/simple-ways-to-save-energy" rel="noopener">NetRegs</a>, guidance from the UK environment agencies: "Savings of 5 to 10 per cent are common."</small></p>
       <p class="cv-sub" id="heroEye"><span class="dlv-long">Order before 12 noon on a working day, and you get your report at 3pm.</span> If we cannot find enough about your premises, you do not pay.</p>
     </form>
@@ -1277,7 +1277,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     if(!/^[a-z' &]+$/i.test(w))return '';if(!/ /.test(w)&&(w.length<4||!/[aeiouy]/i.test(w)))return '';
     return w.split(' ').map(x=>/^(and|of|the|on|in|at)$/i.test(x)?x.toLowerCase():x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()).join(' ').replace(/^./,c=>c.toUpperCase())}
   const invName=inviteName(urlCode);
-  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);const bt=f.querySelector('button.btn');if(bt)bt.textContent=c?'Order my report and extras (nothing to pay)':'Order my report for £29.99';if(c){n.innerHTML='Report £29.99 + Contract Check £19.99 + Specialist help £29.99 = <s>£79.97</s> <b>£0</b> with your coupon code · No card details · No sales calls'}else{n.textContent='£29.99 one-off, including VAT · Full refund within 30 days · No sales calls · No broker unless you ask'}})}
+  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);const bt=f.querySelector('button.btn');if(bt)bt.textContent=c?'Order my report and extras (nothing to pay)':'Order my report for £29.99';if(c){n.innerHTML='Report £29.99 + Contract Check £19.99 + Specialist help £29.99 = <s>£79.97</s> <b>£0</b> with your coupon code · No card details · No sales calls'}else{n.textContent='£29.99 one-off · Full refund within 30 days · No sales calls · No broker unless you ask'}})}
   if(urlCode){
     document.querySelectorAll('.checkform').forEach(f=>{f.code.value=urlCode.toUpperCase();if(invName&&!f.business.value)f.business.value=invName});
   }
