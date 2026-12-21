@@ -1,72 +1,164 @@
 ---
+// DRAFT for Martin to review before launch. Anything inside <mark> is a fact only Martin can confirm.
 import Base from '../layouts/Base.astro';
 import { site, legal } from '../data/site';
-const who = legal.entity
-  ? `${site.name} is a trading name of ${legal.entity}${legal.companyNumber ? `, a company registered in England and Wales (company number ${legal.companyNumber})` : ''}${legal.registeredOffice ? `, with its registered office at ${legal.registeredOffice}` : ''}.`
-  : '';
+const mail = `mailto:${site.email}`;
 ---
-<Base title="Terms and privacy" description="The terms for using this website and how we look after the details you give us.">
-  <section class="page-hero"><div class="wrap"><h1>Terms and privacy</h1><p>The terms for using this website, and how we look after the details you give us.</p></div></section>
+<Base title="Terms" description="The terms for our business costs report, the Contract Check, Specialist help and this website: prices, refunds, introductions to brokers and our responsibilities.">
+  <section class="page-hero"><div class="wrap"><h1>Terms</h1><p>The terms for our report, the extras you can add, and this website. Please read them before you order.</p></div></section>
   <section class="section"><div class="wrap prose legal">
     <p class="updated">Last updated {legal.updated}</p>
 
-    <h2 id="about">About us</h2>
-    <p>This website is run by {site.name} ("we", "us"). {who} You can reach us at {site.address}, by email at <a href={`mailto:${site.email}`}>{site.email}</a> or by phone on <a href={site.phoneHref}>{site.phone}</a>.</p>
+    <nav class="toc" aria-label="On this page">
+      <ol>
+        <li><a href="#about">Who we are</a></li>
+        <li><a href="#who">Who can order</a></li>
+        <li><a href="#report">The report</a></li>
+        <li><a href="#extras">Contract Check and Specialist help</a></li>
+        <li><a href="#price">Prices and payment</a></li>
+        <li><a href="#codes">Invitation and coupon codes</a></li>
+        <li><a href="#refund">Our guarantee and refunds</a></li>
+        <li><a href="#bills">Your bills and contracts</a></li>
+        <li><a href="#brokers">Brokers and specialists</a></li>
+        <li><a href="#emails">Emails after your report</a></li>
+        <li><a href="#website">Using this website</a></li>
+        <li><a href="#liability">Our responsibility to you</a></li>
+        <li><a href="#complaints">Complaints and the law</a></li>
+      </ol>
+    </nav>
 
-    <h2 id="terms">Using this website</h2>
+    <h2 id="about">1. Who we are</h2>
+    <p>{site.name} ("we", "us") is a trading name of {legal.entity}, a company registered in England and Wales (company number {legal.companyNumber}). Our registered office is {legal.registeredOffice}. Martin Pavion runs the service.</p>
+    <p>You can email us at <a href={mail}>{site.email}</a> or write to us at our registered office.</p>
+    <p>These terms apply when you use this website and when you order from us. Our <a href="/privacy/">privacy notice</a> explains how we use personal details.</p>
+
+    <h2 id="who">2. Who can order</h2>
     <ul>
-      <li>The information on this website is general guidance about business utilities. It is not financial or legal advice, and prices and rules change. Please check anything important with us before you act on it.</li>
-      <li>We compare prices from suppliers on your behalf. Any contract you sign is between you and the supplier, on that supplier's own terms. We will show you those terms before you agree to anything.</li>
-      <li>Asking for a quote is free and does not commit you to anything.</li>
-      <li>We work hard to keep this website accurate and available, but we cannot promise it will always be error free or online.</li>
-      <li>Links to other websites are there for convenience. We are not responsible for their content.</li>
-      <li>Nothing in these terms limits any rights you have by law that cannot be limited. These terms are governed by the law of England and Wales.</li>
+      <li>Our report and extras are for businesses and organisations in the UK. They aren't for homes.</li>
+      <li>When you order, you confirm that you're the owner, a director or a manager who is responsible for the business's utility bills, or that you have their permission to order.</li>
+      <li>You order for your business, not as a private consumer. This means the cancellation rules for consumers don't apply. Our own guarantee in <a href="#refund">section 7</a> gives you 30 days to ask for a refund.</li>
     </ul>
 
-    <h2 id="privacy">Privacy notice</h2>
-    <p>We are the controller of the personal details you give us through this website, by email or by phone. This notice explains what we collect, why, and the choices you have.</p>
-
-    <h3>What we collect</h3>
+    <h2 id="report">3. The report</h2>
+    <h3>What it is</h3>
+    <p>The report shows where your business could pay less for its energy, water, waste collections and phone lines, and the questions to ask your suppliers. We make it automatically for the premises you give us. It uses:</p>
     <ul>
-      <li><strong>Quote requests:</strong> your name, business name, company number, business and site addresses, email address, phone number, the services you are interested in, and any bills or documents you upload.</li>
-      <li><strong>Broker and partner enquiries:</strong> your name, company, contact details and what you tell us in your message.</li>
-      <li><strong>Emails and calls:</strong> what you send or tell us when you contact us.</li>
-      <li><strong>Technical details:</strong> the page you came from and any campaign details in the web address (for example from an advert), so we know how you found us.</li>
+      <li>public records, such as Companies House, the energy certificate (EPC) register, food hygiene ratings and Ofcom's broadband and phone line data;</li>
+      <li>published guidance and rules from government and regulators;</li>
+      <li>published averages for businesses of your type and size, where we need to estimate.</li>
+    </ul>
+    <p>The report labels each point. It shows if the point comes from a public record or official guidance, if it is an estimate from published averages, or if it is a question that only you or your bill can answer.</p>
+
+    <h3>What it isn't</h3>
+    <ul>
+      <li>The report is general information. It isn't financial, legal or tax advice. Please check important points with your supplier or adviser before you act on them.</li>
+      <li>Without your bills, the report can't confirm your contract, your prices or your exact saving. Estimates can be different from what you really pay.</li>
+      <li>Public records can be out of date or wrong. We aren't responsible for mistakes in records that other organisations publish.</li>
+      <li>We don't promise that your business will save a set amount.</li>
     </ul>
 
-    <h3>Why we use it, and our lawful basis</h3>
+    <h3>When you get it</h3>
+    <p>If you order before 12 noon on a working day, we aim to email your report at 3pm that day. If you order later, we aim to send it by 3pm on the next working day. Working days are Monday to Friday, except bank holidays in England. <mark>Please confirm these times now that the report is automatic.</mark></p>
+    <p>If we can't find public records for your premises, we check by hand. We may email you, or contact you on the mobile number you gave us, to ask a question about your premises. If we still can't make a useful report, we refund you in full.</p>
+
+    <h2 id="extras">4. Contract Check and Specialist help</h2>
+    <p>You can add these extras when you order. Both are optional.</p>
+    <h3>Contract Check (£19.99)</h3>
     <ul>
-      <li>To prepare quotes, compare suppliers and arrange the contract you choose. We do this because you asked us to (steps before entering a contract), and to manage that contract afterwards.</li>
-      <li>To reply to your enquiry and follow up on a quote you asked for. This is in our legitimate interests in running our business.</li>
-      <li>To keep records we must keep by law, such as for tax and accounting.</li>
+      <li>We read up to five of your energy, water, waste or phone contracts or bills.</li>
+      <li>We point out terms worth questioning, such as automatic renewals, price rises you can't leave, exit fees and new charges.</li>
+      <li>The Contract Check isn't legal advice. It doesn't say if a term is legal or not. If you want to challenge a term, we suggest that you speak to a solicitor or to the supplier.</li>
+      <li>We don't contact your suppliers for you as part of the Contract Check.</li>
     </ul>
-    <p>We only send you marketing emails if you have agreed to them or, for a business, where the law allows it. Every marketing email lets you opt out.</p>
-
-    <h3>Who we share it with</h3>
+    <h3>Specialist help (£29.99)</h3>
     <ul>
-      <li><strong>Energy and utility suppliers</strong>, so they can price your quote and set up the contract you choose.</li>
-      <li><strong>Partners or other brokers</strong>, only if you ticked a box on our form agreeing to be introduced to them, and only as that box says.</li>
-      <li><strong>Companies that help us run our business</strong>: our quote forms are hosted on formsandpages.com, which stores what you enter and the files you upload; this website is hosted by Cloudflare; and we use email and IT providers to send and store messages. They only use your details on our instructions.</li>
-      <li>Anyone we must share them with by law.</li>
+      <li>You get at least 30 minutes with a broker or an industry specialist. They read your bills before you speak.</li>
+      <li>For example, they can help you claim back VAT you were overcharged, or help you settle a dispute with a supplier.</li>
+      <li>We tell you who the specialist is before we share your details with them.</li>
+      <li>Specialist help may not lead to a saving or to a new contract. You don't have to agree to anything the specialist suggests.</li>
     </ul>
-    <p>We never sell your details. If any of our suppliers handle details outside the UK, we make sure the safeguards UK law requires are in place.</p>
 
-    <h3>How long we keep it</h3>
-    <p>We keep your details only as long as we need them for the reasons above, including while any contract we arranged is running and for as long as the law requires us to keep records afterwards. Then we delete them.</p>
+    <h2 id="price">5. Prices and payment</h2>
+    <ul>
+      <li>Prices are in pounds sterling: £29.99 for the report, £19.99 for the Contract Check and £29.99 for Specialist help.</li>
+      <li>{legal.entity} isn't registered for VAT, so we don't add VAT to our prices.</li>
+      <li>You pay once. There is no subscription, and we don't take any more money unless you place a new order.</li>
+      <li>You pay by card on our order form. Stripe processes the payment. We never see or store your full card number.</li>
+      <li>Your order is accepted when we email you to confirm it.</li>
+    </ul>
 
-    <h3>Your rights</h3>
-    <p>You can ask us for a copy of your details, to correct them, to delete them, to restrict or object to how we use them, or to move them to another provider. Where we rely on your consent, you can withdraw it at any time. Email <a href={`mailto:${site.email}`}>{site.email}</a> and we will reply within one month.</p>
-    <p>If you are unhappy with how we have handled your details, please tell us first. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a> or on 0303 123 1113.</p>
+    <h2 id="codes">6. Invitation and coupon codes</h2>
+    <ul>
+      <li>We send some businesses a personal invitation code. A code can cover the report and the extras, so you pay nothing for them.</li>
+      <li>A code is for the business we sent it to. It can't be exchanged for money and you may not sell it or share it publicly.</li>
+      <li>A code can have an end date. We can refuse a code that is used by a different business or used more than once.</li>
+      <li>If you used a code and paid nothing, there is no payment to refund. Everything else in these terms still applies.</li>
+    </ul>
 
-    <h2 id="cookies">Cookies</h2>
-    <p>This website does not use advertising or tracking cookies. Our quote form, which is hosted on formsandpages.com, uses cookies that are strictly necessary to keep your progress while you fill it in. These do not need your consent and are removed when they expire.</p>
+    <h2 id="refund">7. Our guarantee and refunds</h2>
+    <p>We're confident your report will show you real ways to cut your costs. If you don't agree, tell us within 30 days of the date we sent your report and we'll refund you in full. You don't have to give a reason, but we are grateful if you tell us how to improve.</p>
+    <ul>
+      <li>To ask for a refund, reply to your report email or email <a href={mail}>{site.email}</a>.</li>
+      <li>We refund the whole order, including any extras you paid for, to the card you paid with. <mark>Please confirm that the refund covers the extras, including Specialist help that has already taken place.</mark></li>
+      <li>Your bank decides how long the money takes to reach your account.</li>
+    </ul>
 
-    <h2 id="changes">Changes to this page</h2>
-    <p>We may update this page from time to time. The date at the top shows when it last changed.</p>
+    <h2 id="bills">8. Your bills and contracts</h2>
+    <ul>
+      <li>You can upload bills and contracts when you order, or later with the private upload link we email you.</li>
+      <li>Only upload documents that belong to your business, or that you have permission to share.</li>
+      <li>We use them for your report and, if you ordered it, your Contract Check. We share them with a broker or specialist only if you agree.</li>
+      <li>We delete uploaded files 30 days after you upload them. Our <a href="/privacy/#keep">privacy notice</a> explains what we keep and for how long.</li>
+    </ul>
+
+    <h2 id="brokers">9. Brokers and specialists</h2>
+    <p>If your report shows a broker or specialist could help, we can introduce you to one. We work with three brokers at the moment, each with different staff and experience. We choose one for your business by your type of business, the size of your contracts, how quickly the broker has answered our clients and what our clients have said about them.</p>
+    <ul>
+      <li><strong>Only with your agreement.</strong> We tell you the name of the broker or specialist before we share anything. We share your details only if you agree, and only with the one you agreed to.</li>
+      <li><strong>They are separate businesses.</strong> A broker or specialist works under its own terms. Any contract you agree is between your business and the supplier, arranged by the broker. You don't agree a contract with us.</li>
+      <li><strong>No obligation.</strong> You don't have to agree a contract or follow any advice.</li>
+      <li><strong>Commission.</strong> If you agree a contract through one of our brokers, the supplier pays the broker a commission. This commission is part of the price you pay the supplier. Our share comes out of the broker's commission. You don't pay a penny more because we introduced you. The broker must tell you their commission before you agree the contract. See <a href="/how-we-are-paid/">How we are paid</a>.</li>
+      <li><strong>If something goes wrong.</strong> We aren't responsible for the advice a broker or specialist gives you, or for a supplier's service. But please tell us. We'll help you get an answer, and we use your feedback when we choose brokers.</li>
+      <li>If you can't change a contract now, we can keep in touch until it ends, if you would like us to.</li>
+    </ul>
+
+    <h2 id="emails">10. Emails after your report</h2>
+    <p>After your report, we send you a few emails that explain its key points for your business. We use your report and the details you gave us to write each email, so they can be different from the emails other businesses get. Every email has a link to stop them. If you stop them, you still get emails about your order, such as receipts and your refund.</p>
+
+    <h2 id="website">11. Using this website</h2>
+    <ul>
+      <li>Our guides and other pages are general information about business utilities. Prices and rules change, so each guide shows the date it was checked and its sources. Please check important points before you act on them.</li>
+      <li>We try to keep the website correct and online, but we can't promise it will always be correct or always be online.</li>
+      <li>Links to other websites are there to help you. We aren't responsible for what those websites say or do.</li>
+      <li>You may share our pages and guides with a link. Please don't copy our reports, text or designs for your own business without asking us.</li>
+      <li>Don't try to harm the website or our order form, or use automated tools to copy large parts of it.</li>
+    </ul>
+
+    <h2 id="liability">12. Our responsibility to you</h2>
+    <ul>
+      <li>We make the report and the Contract Check with reasonable care and skill.</li>
+      <li>We aren't responsible for losses that come from decisions you make using the report, the Contract Check or our website, such as agreeing or ending a contract.</li>
+      <li>We aren't responsible for lost profits, lost savings, lost business or other indirect losses.</li>
+      <li>For any one order, the most we'll pay you is the amount you paid for that order.</li>
+      <li>Nothing in these terms limits our responsibility for death or personal injury caused by our negligence, for fraud, or for anything else the law doesn't allow us to limit.</li>
+    </ul>
+
+    <h2 id="complaints">13. Complaints and the law</h2>
+    <ul>
+      <li>If you're unhappy with anything we have done, please see our <a href="/complaints/">complaints process</a>.</li>
+      <li>We may update these terms. The date at the top shows when they last changed. The terms that apply to your order are the ones on this page on the day you ordered.</li>
+      <li>If a court decides that part of these terms can't be used, the rest still applies.</li>
+      <li>These terms are governed by the law of England and Wales, and the courts of England and Wales can decide any dispute. If your business is in Scotland or Northern Ireland, you can also use your local courts.</li>
+    </ul>
   </div></section>
 </Base>
 <style>
   .legal h2 { font-size: 1.45rem; margin: 2em 0 .4em; }
   .legal h3 { font-size: 1.1rem; margin: 1.4em 0 .3em; }
   .updated { color: var(--muted); font-size: .95rem; }
+  .toc { background: var(--soft); border-radius: 12px; padding: 1em 1.4em; margin: 1.5em 0 2em; }
+  .toc ol { columns: 2; column-gap: 2em; margin: 0; padding-left: 1.2em; }
+  .toc li { margin: 0 0 .4em; break-inside: avoid; }
+  @media (max-width: 640px) { .toc ol { columns: 1; } }
+  mark { background: #fff3c4; padding: 0 .15em; border-radius: 3px; }
 </style>

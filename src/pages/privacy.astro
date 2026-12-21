@@ -1,0 +1,149 @@
+---
+// DRAFT for Martin to review before launch. Anything inside <mark> is a fact only Martin can confirm.
+import Base from '../layouts/Base.astro';
+import { site, legal } from '../data/site';
+const mail = `mailto:${site.email}`;
+---
+<Base title="Privacy and cookies" description="What personal details Cut My Utility Bills collects, why, who we share them with, how long we keep them, and your rights.">
+  <section class="page-hero"><div class="wrap"><h1>Privacy and cookies</h1><p>What details we collect, why we need them, who sees them and how long we keep them.</p></div></section>
+  <section class="section"><div class="wrap prose legal">
+    <p class="updated">Last updated {legal.updated}</p>
+
+    <div class="short">
+      <h2 class="plain">The short version</h2>
+      <ul>
+        <li>We use your details to make your report, deliver what you ordered and send you emails about your report. You can stop the emails at any time.</li>
+        <li>We share your details with a broker or specialist only if you agree, and we tell you their name first.</li>
+        <li>We delete the bills and contracts you upload 30 days after you upload them.</li>
+        <li>We never sell your details.</li>
+        <li>This website doesn't use advertising or tracking cookies.</li>
+      </ul>
+    </div>
+
+    <h2 id="who">Who we are</h2>
+    <p>{site.name} is a trading name of {legal.entity}, a company registered in England and Wales (company number {legal.companyNumber}), registered office {legal.registeredOffice}. We decide how your personal details are used, so under data protection law we are the "controller".</p>
+    <p>For any question about your details, email <a href={mail}>{site.email}</a>. Martin Pavion answers these emails. <mark>ICO registration number: please add it here, or confirm the company is exempt from the data protection fee.</mark></p>
+    <p>Most of our customers are businesses. Details about a business itself, such as its name or its premises, aren't personal details. But details about a person are, for example your name, your email address, your mobile number, and the names of company directors. This notice is about those personal details.</p>
+
+    <h2 id="collect">What we collect</h2>
+    <h3>When you order a report</h3>
+    <ul>
+      <li>Your name, your work email address and your mobile number.</li>
+      <li>Your business name and the postcode and address of your premises.</li>
+      <li>Your confirmation that you're responsible for the business's utility bills.</li>
+      <li>Your choice of extras, and any invitation or coupon code you used.</li>
+      <li>Payment details. Stripe takes your card payment. We receive a confirmation of payment, but we never see or store your full card number.</li>
+    </ul>
+    <h3>Public records about your business</h3>
+    <p>To make your report, we look up your business and premises in public records: Companies House, the energy certificate (EPC) register, the food hygiene ratings published by the Food Standards Agency, and Ofcom's broadband and phone line data. Companies House records can include the names of directors.</p>
+    <h3>Bills, contracts and your answers</h3>
+    <ul>
+      <li>Bills and contracts you upload. These can include names, account numbers, meter numbers and prices.</li>
+      <li>Your answers to the questions in your report, and anything you tell us by email.</li>
+    </ul>
+    <h3>If we contacted you first</h3>
+    <p>We sometimes email companies that we think our report could help. We find the company's details in public business sources, <mark>such as Companies House and the company's own website</mark>. Every email says where we found your details and how to tell us to stop. If you ask us to stop, we keep only your email address on a "don't contact" list, so that we don't contact you again.</p>
+    <h3>When you use this website</h3>
+    <p>Our website host, Cloudflare, records basic technical details, such as your IP address and the pages you ask for, to deliver the pages and protect the website from attacks. Our order form also records the page you came from and any campaign details in the web address (for example from an email we sent), so that we know how you found us.</p>
+
+    <h2 id="why">Why we use your details, and our lawful basis</h2>
+    <p>Data protection law says we must have a lawful reason, called a "lawful basis", for each use.</p>
+    <table>
+      <thead><tr><th>What we do</th><th>Lawful basis</th></tr></thead>
+      <tbody>
+        <tr><td>Make your report, Contract Check and Specialist help, take payment, send receipts and give refunds.</td><td>Contract: we need the details to give you what you ordered.</td></tr>
+        <tr><td>Contact you if we need to check something about your premises or your order.</td><td>Contract.</td></tr>
+        <tr><td>Send you emails that explain the key points of your report, and keep in touch until your contracts end, if you would like us to.</td><td>Legitimate interests: helping you use the report you bought. Every email has a link to stop them.</td></tr>
+        <tr><td>Introduce you to a broker or specialist, and share your details and bills with them.</td><td>Consent: we do this only if you agree, for the broker or specialist you agree to. You can change your mind at any time.</td></tr>
+        <tr><td>Email companies that our report could help.</td><td>Legitimate interests: telling businesses about a service that can lower their costs. We email only companies and other incorporated organisations, never homes, and every email lets you stop.</td></tr>
+        <tr><td>Keep accounts and tax records.</td><td>Legal obligation.</td></tr>
+        <tr><td>Protect our website and order form from fraud and misuse, and handle complaints and legal claims.</td><td>Legitimate interests.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="automatic">Reports and emails made by computer</h3>
+    <p>Our systems make your report automatically from public records and your answers. <mark>We also use AI software to help read the bills and contracts you upload and to write the emails about your report, so that each email fits your business.</mark> You can always ask a person to look at your report. None of this makes a decision about you with legal or similar effects. For example, it doesn't decide if you can get a contract or a price.</p>
+
+    <h2 id="share">Who we share your details with</h2>
+    <ul>
+      <li><strong>Brokers and specialists</strong>, only if you agree, and only the one you agreed to. They then use your details under their own privacy notice.</li>
+      <li><strong>Companies that run our systems for us.</strong> They may use your details only on our instructions:
+        <ul>
+          <li>Cloudflare, which hosts this website;</li>
+          <li>our order form service at formsandpages.com and our customer system, which store your order, your answers and your uploads <mark>on servers in the UK or EU (please confirm where the server is)</mark>;</li>
+          <li>Notifuse, which we use to send emails and to manage unsubscribes;</li>
+          <li><mark>the AI service that helps read documents and write emails (please name it)</mark>;</li>
+          <li>our email and office software providers.</li>
+        </ul>
+      </li>
+      <li><strong>Stripe</strong>, which processes card payments. Stripe also uses payment details to prevent fraud, under its own privacy notice.</li>
+      <li><strong>Our accountants, lawyers and insurers</strong>, when they need the details for their work for us.</li>
+      <li><strong>Others when the law requires it</strong>, for example HMRC or the police.</li>
+    </ul>
+    <p>We never sell your details, and we never give them to other businesses for their own marketing.</p>
+    <p>Some of these companies, such as Stripe and Cloudflare, can handle details outside the UK, including in the United States. When they do, we make sure the protections that UK law requires are in place, for example the UK's approved contract terms or the UK-US "data bridge".</p>
+
+    <h2 id="keep">How long we keep your details</h2>
+    <table>
+      <thead><tr><th>What</th><th>How long</th></tr></thead>
+      <tbody>
+        <tr><td>Bills and contracts you upload</td><td>30 days from the day you upload them, then we delete them.</td></tr>
+        <tr><td>Your order, payment records and invoices</td><td>6 years after the end of the financial year of your order, because company law and tax law require it.</td></tr>
+        <tr><td>Your report and your answers</td><td>While we keep in touch about your report, and for up to 2 years after our last contact with you. <mark>Please confirm this period.</mark></td></tr>
+        <tr><td>Details of companies we emailed that never replied</td><td><mark>Please add the period set in your customer system.</mark></td></tr>
+        <tr><td>"Don't contact" list</td><td>As long as we send emails, so that we never contact you again.</td></tr>
+      </tbody>
+    </table>
+    <p>We may keep details for longer if we need them for a complaint or a legal claim.</p>
+
+    <h2 id="rights">Your rights</h2>
+    <p>You have the right to:</p>
+    <ul>
+      <li>ask for a copy of the personal details we hold about you;</li>
+      <li>ask us to correct details that are wrong;</li>
+      <li>ask us to delete your details;</li>
+      <li>ask us to stop or limit how we use your details;</li>
+      <li>object to how we use your details when our lawful basis is legitimate interests, including for all marketing emails;</li>
+      <li>ask for the details you gave us in a format you can move to another provider;</li>
+      <li>withdraw your consent at any time, when our lawful basis is consent. This doesn't change what we did before you withdrew it.</li>
+    </ul>
+    <p>To use any of these rights, email <a href={mail}>{site.email}</a>. It's free. We may ask you to prove who you're. We reply within one month. If your request is complicated, we may need up to two more months, and we'll tell you why.</p>
+
+    <h2 id="complain">If you're unhappy</h2>
+    <p>Please tell us first, so that we can put it right. Email <a href={mail}>{site.email}</a> or see our <a href="/complaints/">complaints process</a>. You can also complain to the Information Commissioner's Office (ICO), the UK regulator for personal data, at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk/make-a-complaint</a> or on 0303 123 1113.</p>
+
+    <h2 id="security">Keeping your details safe</h2>
+    <p>We use secure connections (HTTPS) on our website and order form. Only the people who need your details to do their work can see them. We limit what we share with brokers and specialists to what they need.</p>
+
+    <h2 id="cookies">Cookies</h2>
+    <p>Cookies are small files that a website saves on your device.</p>
+    <ul>
+      <li><strong>This website</strong> doesn't use advertising or tracking cookies. Cloudflare can set a cookie that is necessary to protect the website from attacks.</li>
+      <li><strong>Our order form</strong>, hosted on formsandpages.com, uses cookies that are necessary to save your progress while you fill it in.</li>
+      <li><strong>Card payment.</strong> Stripe sets cookies that are necessary to take your payment safely and to prevent fraud.</li>
+    </ul>
+    <p>The law doesn't require your consent for cookies that are necessary. If we add cookies that measure how people use the website, such as Google Analytics, we'll ask for your consent first and update this page.</p>
+
+    <h2 id="changes">Changes to this notice</h2>
+    <p>We update this notice when we change how we use personal details. The date at the top shows when it last changed. If a change affects you, we'll tell you by email.</p>
+  </div></section>
+</Base>
+<style>
+  .legal h2 { font-size: 1.45rem; margin: 2em 0 .4em; }
+  .legal h3 { font-size: 1.1rem; margin: 1.4em 0 .3em; }
+  .updated { color: var(--muted); font-size: .95rem; }
+  .short { background: var(--soft); border-radius: 12px; padding: .4em 1.4em 1em; margin: 1.5em 0 2em; }
+  .short h2 { margin-top: .8em; }
+  .legal table { width: 100%; border-collapse: collapse; margin: 1em 0 1.4em; font-size: .97rem; }
+  .legal th, .legal td { text-align: left; vertical-align: top; padding: .6em .8em; border-bottom: 1px solid var(--line); }
+  .legal th { font-weight: 700; }
+  .legal td:first-child { width: 55%; }
+  @media (max-width: 640px) {
+    .legal table, .legal tbody, .legal tr, .legal td { display: block; width: 100% !important; }
+    .legal thead { display: none; }
+    .legal tr { border-bottom: 1px solid var(--line); padding: .4em 0; }
+    .legal td { border: 0; padding: .2em 0; }
+    .legal td:last-child { color: var(--muted); }
+  }
+  mark { background: #fff3c4; padding: 0 .15em; border-radius: 3px; }
+</style>
