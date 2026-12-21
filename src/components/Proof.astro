@@ -3,9 +3,12 @@
 import { caseStudies, reviews } from '../data/proof';
 interface Props { title?: string; intro?: string; showReviews?: boolean; limit?: number }
 const { title = 'Real businesses, real savings', intro = 'A few of the businesses we have helped.', showReviews = true, limit } = Astro.props;
-const studies = limit ? caseStudies.slice(0, limit) : caseStudies;
+// Placeholders (made-up examples) are not shown on the live site. Real case studies and reviews appear once added.
+const real = caseStudies.filter((c) => !c.placeholder);
+const realReviews = reviews.filter((r) => !r.placeholder);
+const studies = limit ? real.slice(0, limit) : real;
 ---
-<section class="section proof">
+{studies.length > 0 && <section class="section proof">
   <div class="wrap">
     <div class="center"><span class="eyebrow">Results</span><h2>{title}</h2><p class="lead">{intro}</p></div>
     <div class="grid grid-3 mt">
@@ -25,9 +28,9 @@ const studies = limit ? caseStudies.slice(0, limit) : caseStudies;
         </article>
       ))}
     </div>
-    {showReviews && (
+    {showReviews && realReviews.length > 0 && (
       <div class="grid grid-3 mt reviews">
-        {reviews.map((r) => (
+        {realReviews.map((r) => (
           <figure class="card review">
             {r.placeholder && <span class="example" title="Placeholder: replace with a real review in src/data/proof.ts">Example</span>}
             <div class="stars" aria-label={`${r.stars} out of 5 stars`}>{'★'.repeat(r.stars)}{'☆'.repeat(5 - r.stars)}</div>
@@ -38,7 +41,7 @@ const studies = limit ? caseStudies.slice(0, limit) : caseStudies;
       </div>
     )}
   </div>
-</section>
+</section>}
 <style>
   .mt { margin-top: 2.25rem; }
   .study, .review { position: relative; }

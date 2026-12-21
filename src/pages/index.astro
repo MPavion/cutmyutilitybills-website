@@ -9,27 +9,27 @@ import { services, steps, faqs } from '../data/content';
 const latest = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 // Short summaries for the numbered service list (full text lives on /services/).
 const short: Record<string, string> = {
-  audits: 'We check whether we can beat or renegotiate your current contracts, with no obligation.',
-  energy: 'Fixed, flexible, pass-through and basket pricing from the whole UK market.',
-  problems: 'We deal with your suppliers as your representative. No more long queues.',
-  contracts: 'We prepare the paperwork, submit it and keep watching your contracts.',
-  'net-zero': 'Greener supply that suits your business, sometimes at no extra cost.',
-  rebates: 'If you have been over-billed, we help you get the money back.',
-  telecoms: 'Cloud or on-site phone systems that cut costs and suit how you work.',
-  internet: 'From fast broadband to dedicated leased lines, matched to your needs.',
-  waste: 'An affordable, reliable collection service for your industry.',
+  audits: 'A broker checks whether a better price or better terms are available, with no obligation.',
+  energy: 'Fixed, flexible and other types of contract from a range of suppliers.',
+  problems: 'With your permission, your broker contacts your supplier for you.',
+  contracts: 'Your broker prepares and submits the paperwork. We keep in touch until your contract ends.',
+  'net-zero': 'Suppliers that offer electricity from renewable sources, and what it costs.',
+  rebates: 'Over-billed or charged the wrong VAT rate? Get help to claim it back.',
+  telecoms: 'Business phone services compared, including moving off the old network before it closes.',
+  internet: 'Business broadband compared for your premises.',
+  waste: 'Waste collections compared, so your bins match the waste you produce.',
 };
 ---
-<Base title="Cut My Utility Bills: business energy, water and telecoms compared" description="An independent consultancy that compares the whole UK market and renegotiates your business electricity, gas, water, phone, internet and waste contracts, free of charge.">
+<Base title="Cut My Utility Bills: business energy, water and telecoms compared" description="We introduce your business to a broker who compares and negotiates your electricity, gas, water, phone, internet and waste contracts. No fee for a quote.">
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">Independent business utility consultants</span>
+        <span class="eyebrow">Business utility brokers, matched to you</span>
         <h1>Your business bills. <span class="hl">Cut&nbsp;down.</span></h1>
-        <p class="lead">We compare the whole UK market and renegotiate your energy, water, telecoms and waste contracts, then deal with the suppliers for you. No fee: suppliers pay us, <a href="/how-we-are-paid/">see how</a>.</p>
+        <p class="lead">We introduce you to a broker who compares prices for your energy, water, phones and waste, and deals with the suppliers for you. No fee for a quote: the supplier pays the broker, <a href="/how-we-are-paid/">see how</a>.</p>
         <dl class="meter">
           <div><dt>Fee you pay us</dt><dd>£0</dd></div>
-          <div><dt>Market searched</dt><dd>All UK</dd></div>
+          <div><dt>Brokers to match you</dt><dd>3</dd></div>
           <div><dt>Your time</dt><dd>2 min</dd></div>
         </dl>
       </div>
@@ -46,8 +46,8 @@ const short: Record<string, string> = {
   <section class="section">
     <div class="wrap">
       <div class="intro">
-        <h2>What we take off your plate</h2>
-        <p class="lead">We work for you, not the suppliers. We research, negotiate, do the paperwork and keep watching your contracts once they are signed. You make the final decision, with no obligation.</p>
+        <h2>What we help with</h2>
+        <p class="lead">We match you with a broker who compares prices, negotiates and does the paperwork. If now is not a good time to change, we keep in touch until your contract is due to end. You make the final decision, with no obligation.</p>
       </div>
       <ol class="svc-list">
         {services.map((s, i) => (
@@ -69,14 +69,9 @@ const short: Record<string, string> = {
         {steps.map((s, i) => <li><span class="big">{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
       </ol>
       <div class="pair">
-        <a class="tile lime" href="/print-services/">
-          <span class="eyebrow">From our work</span>
-          <strong>We helped a printing company cut its electricity costs by 49%.</strong>
-          <span class="more">Read more →</span>
-        </a>
         <a class="tile" href="/how-we-are-paid/">
           <span class="eyebrow">How we are paid</span>
-          <span class="body">We never charge you a fee. The supplier or broker pays us a commission that is included in your contract prices, and we tell you the amount before you sign.</span>
+          <span class="body">There is no fee for a quote. Our share comes out of the broker's commission, which is included in your contract prices. The broker must tell you the amount before you agree.</span>
           <span class="more">Read the full details →</span>
         </a>
       </div>
