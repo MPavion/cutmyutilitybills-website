@@ -22,7 +22,7 @@ const mail = `mailto:${site.email}`;
 
     <h2 id="who">Who we are</h2>
     <p>{site.name} is a trading name of {legal.entity}, a company registered in England and Wales (company number {legal.companyNumber}), registered office {legal.registeredOffice}. We decide how your personal details are used, so under data protection law we are the "controller".</p>
-    <p>For any question about your details, email <a href={mail}>{site.email}</a>. Martin Pavion answers these emails. <mark>ICO registration number: please add it here, or confirm the company is exempt from the data protection fee.</mark></p>
+    <p>For any question about your details, email <a href={mail}>{site.email}</a>. Martin Pavion answers these emails. We have applied to register with the Information Commissioner's Office (ICO), and we'll add our registration number here when we receive it.</p>
     <p>Most of our customers are businesses. Details about a business itself, such as its name or its premises, aren't personal details. But details about a person are, for example your name, your email address, your mobile number, and the names of company directors. This notice is about those personal details.</p>
 
     <h2 id="collect">What we collect</h2>
@@ -42,7 +42,7 @@ const mail = `mailto:${site.email}`;
       <li>Your answers to the questions in your report, and anything you tell us by email.</li>
     </ul>
     <h3>If we contacted you first</h3>
-    <p>We sometimes email companies that we think our report could help. We find the company's details in public business sources, <mark>such as Companies House and the company's own website</mark>. Every email says where we found your details and how to tell us to stop. If you ask us to stop, we keep only your email address on a "don't contact" list, so that we don't contact you again.</p>
+    <p>We sometimes email companies that we think our report could help. We find the company's details in public business sources, <mark>such as Companies House and the company's own website</mark>. Every email says where we found your details and how to tell us to stop. If you ask us to stop, we keep only your email address on a "do not contact" list, so that we don't contact you again.</p>
     <h3>When you use this website</h3>
     <p>Our website host, Cloudflare, records basic technical details, such as your IP address and the pages you ask for, to deliver the pages and protect the website from attacks. Our order form also records the page you came from and any campaign details in the web address (for example from an email we sent), so that we know how you found us.</p>
 
@@ -62,7 +62,7 @@ const mail = `mailto:${site.email}`;
     </table>
 
     <h3 id="automatic">Reports and emails made by computer</h3>
-    <p>Our systems make your report automatically from public records and your answers. <mark>We also use AI software to help read the bills and contracts you upload and to write the emails about your report, so that each email fits your business.</mark> You can always ask a person to look at your report. None of this makes a decision about you with legal or similar effects. For example, it doesn't decide if you can get a contract or a price.</p>
+    <p>Our systems make your report automatically from public records and your answers. We also use AI software from Anthropic and Google to help read the bills and contracts you upload and to write the emails about your report, so that each email fits your business. You can always ask a person to look at your report. None of this makes a decision about you with legal or similar effects. For example, it doesn't decide if you can get a contract or a price.</p>
 
     <h2 id="share">Who we share your details with</h2>
     <ul>
@@ -70,9 +70,9 @@ const mail = `mailto:${site.email}`;
       <li><strong>Companies that run our systems for us.</strong> They may use your details only on our instructions:
         <ul>
           <li>Cloudflare, which hosts this website;</li>
-          <li>our order form service at formsandpages.com and our customer system, which store your order, your answers and your uploads <mark>on servers in the UK or EU (please confirm where the server is)</mark>;</li>
+          <li>our order form service at formsandpages.com and our customer system, which store your order, your answers and your uploads on a server run by Hostinger in the Netherlands;</li>
           <li>Notifuse, which we use to send emails and to manage unsubscribes;</li>
-          <li><mark>the AI service that helps read documents and write emails (please name it)</mark>;</li>
+          <li>Anthropic and Google, whose AI services help us read documents and write emails;</li>
           <li>our email and office software providers.</li>
         </ul>
       </li>
@@ -81,7 +81,7 @@ const mail = `mailto:${site.email}`;
       <li><strong>Others when the law requires it</strong>, for example HMRC or the police.</li>
     </ul>
     <p>We never sell your details, and we never give them to other businesses for their own marketing.</p>
-    <p>Some of these companies, such as Stripe and Cloudflare, can handle details outside the UK, including in the United States. When they do, we make sure the protections that UK law requires are in place, for example the UK's approved contract terms or the UK-US "data bridge".</p>
+    <p>Some of these companies, such as Stripe, Cloudflare, Anthropic and Google, can handle details outside the UK, including in the United States. When they do, we make sure the protections that UK law requires are in place, for example the UK's approved contract terms or the UK-US "data bridge".</p>
 
     <h2 id="keep">How long we keep your details</h2>
     <table>
@@ -89,9 +89,10 @@ const mail = `mailto:${site.email}`;
       <tbody>
         <tr><td>Bills and contracts you upload</td><td>30 days from the day you upload them, then we delete them.</td></tr>
         <tr><td>Your order, payment records and invoices</td><td>6 years after the end of the financial year of your order, because company law and tax law require it.</td></tr>
-        <tr><td>Your report and your answers</td><td>While we keep in touch about your report, and for up to 2 years after our last contact with you. <mark>Please confirm this period.</mark></td></tr>
-        <tr><td>Details of companies we emailed that never replied</td><td><mark>Please add the period set in your customer system.</mark></td></tr>
-        <tr><td>"Don't contact" list</td><td>As long as we send emails, so that we never contact you again.</td></tr>
+        <tr><td>Your report and your answers</td><td>30 days after we send your report, then we delete them.</td></tr>
+        <tr><td>Details of companies we emailed that never replied</td><td>12 months after our last email, then we delete them. We keep only the email address on our "do not contact" list.</td></tr>
+        <tr><td>Your name and email address, so that we can send you emails about your report and keep in touch</td><td>Until you tell us to stop.</td></tr>
+        <tr><td>"Do not contact" list</td><td>As long as we send emails, so that we never contact you again.</td></tr>
       </tbody>
     </table>
     <p>We may keep details for longer if we need them for a complaint or a legal claim.</p>
