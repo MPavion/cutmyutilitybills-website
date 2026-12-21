@@ -4,6 +4,7 @@ import '@fontsource-variable/bricolage-grotesque';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { site, nav, legal } from '../data/site';
+import { social, socialHtml } from '../data/social';
 
 interface Props { title: string; description: string; image?: string; type?: 'website' | 'article'; noindex?: boolean; schema?: object }
 const { title, description, image, type = 'website', noindex = false, schema } = Astro.props;
@@ -15,6 +16,7 @@ const org = {
   '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url,
   logo: `${site.url}/favicon-512.png`, email: site.email, telephone: '+447341320193',
   address: { '@type': 'PostalAddress', streetAddress: '5 Brayford Square', addressLocality: 'London', postalCode: 'E1 0SG', addressCountry: 'GB' },
+  sameAs: social.map((s) => s.href),
 };
 ---
 <!doctype html>
@@ -87,6 +89,8 @@ const org = {
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li>{site.address}</li>
         </ul>
+        <h4 class="follow">Follow us</h4>
+        <Fragment set:html={socialHtml()} />
       </div>
     </div>
     <div class="wrap legal">
@@ -125,6 +129,11 @@ const org = {
   .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
   .site-footer a { color: #e4e8de; text-decoration: none; }
   .site-footer a:hover { color: #fff; text-decoration: underline; }
+  .follow { margin-top: 1.4rem; }
+  .site-footer :global(ul.social) { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: 0; }
+  .site-footer :global(ul.social li) { display: block; }
+  .site-footer :global(.social a) { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #3a4038; color: #e4e8de; }
+  .site-footer :global(.social a:hover) { color: var(--ink); background: var(--lime); border-color: var(--lime); }
   .tag { margin-top: 1rem; max-width: 36ch; }
   .legal .links { display: inline-flex; flex-wrap: wrap; gap: 1.1rem; }
   .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid #2e332d; margin-top: 2.5rem; padding-top: 1.25rem; font-size: .85rem; }
