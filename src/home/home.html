@@ -634,6 +634,9 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 .hero-form .heroform.simple{max-width:none}
 .heroform.simple input:not([type=checkbox]){min-height:50px}
 .heroform.simple input[type=checkbox],.checkform input[type=checkbox]{min-height:0!important;width:20px;height:20px;margin:0;flex:none}
+.orderbox .fap-form{--fap-colour:var(--g);--fap-font:"Figtree",system-ui,sans-serif;--fap-radius:8px;--fap-background:#fff;margin:4px -6px 0}
+.orderbox .guar-line{margin-top:10px}
+.again-go{align-self:center}.again-go .btn{justify-content:center}.again-go .small{margin:10px 0 0}
 .checkform .dm{display:flex!important;align-items:center;gap:10px;margin:4px 0 14px}
 #invNote{margin:0 0 18px}
 .hr-mini{display:flex;align-items:center;gap:18px;background:var(--sage);border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--ink);max-width:520px;cursor:zoom-in}
@@ -927,20 +930,12 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
     </a>
   </div>
   <div class="tool-r hero-form">
-    <form class="checkform heroform simple" id="order" novalidate>
-      <div class="formh"><b>Check my business for all 5</b><span>4 details, about 1 minute. <span class="dlv-short">Report by 3pm.</span></span></div>
-      <div class="hf-row">
-        <div><label for="hb">Business name</label><input id="hb" name="business" autocomplete="organization" placeholder="e.g. The Crown"></div>
-        <div><label for="hp">Postcode of your premises</label><input id="hp" name="postcode" autocomplete="postal-code" placeholder="e.g. WF8 1LQ"></div>
-      </div>
-      <div class="hf-row two"><div><label for="hn">Your name</label><input id="hn" name="fullname" autocomplete="name" placeholder="e.g. Sam Patel"></div><div><label for="he">Work email</label><input id="he" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div></div>
-      <input type="hidden" name="code" id="hc">
-      <label class="dm"><input type="checkbox" name="dm"> I'm responsible for this business's utility bills</label>
-      <p class="ferr" role="alert"></p>
-      <div class="go"><button class="btn big">Order my report for £29.99</button><span class="pricenote">£29.99 one-off · Full refund within 30 days · No sales calls · No broker unless you ask</span></div>
+    <div class="heroform simple orderbox" id="order">
+      <div class="formh"><b>Check my business for all 5</b><span>About 2 minutes. <span class="dlv-short">Report by 3pm.</span></span></div>
+      <script src="https://formsandpages.com/f/cut-my-utility-bills-report/embed.js" async></script>
       <p class="guar-line"><b>Our guarantee:</b> If you don't agree that your report shows you real ways to cut your costs, tell us within 30 days. We refund you in full, including any extras. No questions asked.</p>
       <p class="cv-sub" id="heroEye"><span class="dlv-long">Order before 12 noon on a working day, and you get your report at 3pm.</span> If we can't make a useful report for your premises, you get your money back.</p>
-    </form>
+    </div>
   </div>
 </section>
 
@@ -1064,19 +1059,7 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
       <p id="signP">£29.99 one-off. <span class="guar">Simple changes often cut a business's energy use by 5 to 10%.<sup>*</sup> Your report shows which changes fit your premises. <b>Our guarantee:</b> if you don't agree that your report shows you real ways to cut your costs, tell us within 30 days. We refund you in full, including any extras. No questions asked.<small class="guar-src">* Source: <a href="https://netregs.org.uk/environmental-topics/carbon-reduction-and-efficiency/energy-efficiency/simple-ways-to-save-energy" rel="noopener">NetRegs</a>, guidance from the UK environment agencies: "Savings of 5 to 10 per cent are common."</small></span> <span class="dlv-long">Order before 12 noon on a working day, and you get your report at 3pm.</span></p>
       <p class="small">If you would like help, a broker or specialist can act for you. There is no obligation.</p>
     </div>
-    <form class="checkform" novalidate>
-      <div class="formh"><b>Check your business for £29.99</b><span>4 details, about 1 minute</span></div>
-      <div class="hf-row">
-        <div><label for="bb">Business name</label><input id="bb" name="business" autocomplete="organization"></div>
-        <div><label for="bp">Postcode of your premises</label><input id="bp" name="postcode" autocomplete="postal-code"></div>
-      </div>
-      <div class="hf-row two"><div><label for="bn">Your name</label><input id="bn" name="fullname" autocomplete="name" placeholder="e.g. Sam Patel"></div><div><label for="be">Work email</label><input id="be" name="email" type="text" autocomplete="email" placeholder="you@yourbusiness.co.uk"></div></div>
-      <input type="hidden" name="code" id="bc">
-      <label class="dm"><input type="checkbox" name="dm"> I'm the owner, director or manager responsible for this business's utility bills</label>
-      <p class="ferr" role="alert"></p>
-      <button class="btn">Order my report for £29.99</button> <span class="pricenote"></span>
-      <p class="small" style="margin:10px 0 0">Nothing is sent anywhere yet: this is a test version.</p>
-    </form>
+    <div class="again-go"><a class="btn big" href="#order">Order my report for £29.99</a><p class="small">£29.99 one-off · Full refund within 30 days · No sales calls · No broker unless you ask</p></div>
   </div>
 </section>
 
@@ -1087,60 +1070,6 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 </div>
 
 
-<div class="pay" id="pay" role="dialog" aria-modal="true" aria-labelledby="payT">
-  <div class="paybox">
-    <h3 id="payT">Your order</h3>
-    <p class="for">For <b id="pBiz"></b>, sent to <b id="pEmail"></b></p>
-    <div class="items">
-      <label class="item"><input type="checkbox" checked disabled><span><b>Business costs report</b><small>Written for your premises and trade</small></span><em><s>£29.99</s><span class="free-tag">Free</span><span class="pr">£29.99</span></em></label>
-      <label class="item"><input type="checkbox" id="iCC"><span><b>Contract Check</b><small>Up to five contracts or bills read for automatic renewals, price rises, exit terms and new charges</small></span><em><s>£19.99</s><span class="free-tag">Free</span><span class="pr">£19.99</span></em></label>
-      <label class="item"><input type="checkbox" id="iVIP"><span><b>Specialist help</b><small>At least 30 minutes with a broker or industry specialist, who reads your bills first. For example: helping you claim back VAT you were overcharged, or settling a dispute with a supplier</small></span><em><s>£29.99</s><span class="free-tag">Free</span><span class="pr">£29.99</span></em></label>
-    </div>
-        <div class="codeline" id="pCodeLine"><span>Coupon code applied<b id="pCodeName" hidden></b></span><span id="pDisc"></span></div>
-    <div class="line"><span>Total</span><span id="pTotal">£29.99</span></div>
-    <p class="small" style="margin:0 0 12px"><b>Our guarantee:</b> We're confident your report will show you real ways to cut your costs. If you don't agree, tell us within 30 days and we'll refund you in full. No questions asked.</p>
-    <div class="cardph" id="pCard">Card payment goes here.<br>Test version: no money is taken.</div>
-    <button class="btn" id="payGo" type="button" style="width:100%;justify-content:center">Pay £29.99 and get my report</button>
-    
-    <div class="codes" id="pCodes"><input id="pCode" class="codein" placeholder="Coupon code" autocomplete="off"><button class="btn" id="pApply" type="button">Apply</button></div>
-    <p class="foot"><button class="cancel" id="pCancel" type="button">Go back</button><span id="pAlt"><a href="#" id="pShow">Have a coupon code?</a></span></p>
-  </div>
-</div>
-<div class="build" id="build" role="dialog" aria-modal="true" aria-labelledby="bTitle">
-  <div class="in">
-    <div class="top"><div class="logo">Cut My Utility Bills <span>checked, not guessed</span></div><span class="mono" id="bClock">00:00</span></div>
-    <div class="bgrid">
-      <div>
-        <p class="eyebrow">Your business costs report</p>
-        <h2 id="bTitle">Putting together the report for <span id="bBiz"></span></h2>
-        <p class="sub">We're reading the public records for your premises and writing up what they say. Each line gets its label as it's written.</p>
-        <div class="pbar"><i id="bBar"></i></div>
-        <div class="barlab"><span id="bStep">Starting</span><span id="bPct">0%</span></div>
-        <ol class="steps" id="bSteps"></ol>
-        <div class="finish" id="bFinish">
-          <h3>Your report is ready to send</h3>
-          <p>In the live version, the report for <b id="fBiz"></b> would now go to <b id="fEmail"></b>, with every source listed at the end. Your order includes:</p>
-          <p><b class="dlv-long"></b></p><ul class="finc" id="fInc"></ul><p class="small"><span id="fHow"></span> Test version: nothing has been sent and no records were searched. The steps and timings are a simulation.</p>
-          <div class="upl"><h4>Next: send us a recent bill for each utility</h4><p>Your bills let us replace the estimates with your real figures. A broker also needs them before they can compare prices for you.</p>
-          <label class="drop" id="bDrop"><input type="file" id="bFiles" multiple accept=".pdf,.jpg,.jpeg,.png,.heic"><span id="bDropT">Choose bills to upload, or drop them here<br><small>PDF or a photo. Electricity, gas, water, waste, phone or card machines.</small></span></label>
-          <p class="later" id="bLaterP"><button type="button" class="linkbtn" id="bLater">I'll upload these later</button></p>
-          <div class="laterok" id="bLaterOk" hidden><b>No problem.</b> We'll email <b id="bLaterEmail"></b> a private link to your own upload page, so you can send your bills whenever you have them to hand. <a id="bLaterLink" href="/home/upload.html">See the upload page (test)</a><br><small>Test version: no email has been sent.</small></div></div>
-          <a class="btn" href="#read" id="bSee">See the example report</a>&nbsp; <button class="btn line" id="bAgain" type="button">Try another business</button>
-        </div>
-      </div>
-      <div class="sheetwrap">
-        <div class="sheet" aria-hidden="true">
-          <div class="ghost"><span style="width:30%"></span><span style="width:70%;height:22px"></span><span></span><span style="width:86%"></span><span style="height:40px"></span><span></span><span style="width:60%"></span><span></span><span style="width:92%"></span><span></span><span style="width:75%"></span><span></span><span style="width:88%"></span><span></span><span style="width:66%"></span></div>
-          <img src="/home/report/page-1.webp" alt="" id="bImg">
-          <div class="bname" id="bName"></div>
-        </div>
-        <div class="pennote" id="bNote"></div>
-        <div class="log" id="bLog" aria-live="polite"></div>
-        <p class="testnote">The page shown is from a real report for another business. Yours would be written for your premises.</p>
-      </div>
-    </div>
-  </div>
-</div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbT">
   <div class="lb-box" id="lbBox">
     <div class="lb-top"><div><p class="lb-t" id="lbT"></p><p class="lb-sub" id="lbSub"></p></div><button type="button" class="lb-x" id="lbClose" aria-label="Close">&times;</button></div>
@@ -1152,139 +1081,12 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
 </div>
 <script>
 (function(){
-  const STEPS=[
-    {t:'Finding the business at Companies House',d:'Company status, registered activity and staff numbers from the latest accounts.',l:'c',log:'companies house  searching for "{b}"',note:'Your name goes at the top.'},
-    {t:"Looking up the premises' energy rating",d:"Its rating, size, heating and the improvements suggested for it.",l:'c',log:'energy ratings  looking up the premises',note:'The rating, read for you.'},
-    {t:'Checking the air conditioning register',d:'Systems over 12 kW need an inspection at least every 5 years.',l:'c',log:'ac inspections  checking the register',note:'Every fact says where it came from.'},
-    {t:'Comparing with similar businesses',d:'How much energy premises like yours typically use in a year.',l:'e',log:'typical use  matching building type',note:'Estimates are labelled as estimates.'},
-    {t:"Pricing at the government's latest average rates",d:'The sum is printed underneath, so you can check it.',l:'e',log:'desnz prices  latest quarter, electricity and gas',note:'And the working is shown.'},
-    {t:'Reading the rules that apply to you',d:'Types of deal, VAT and energy tax, meters, and whether now is a good time to fix a price.',l:'c',log:'regulator, hmrc, defra  reading current guidance',note:'Plain English, not jargon.'},
-    {t:'Waste, water and phone lines',d:'Recycling rules, water retailers and the analogue line switch-off.',l:'c',log:'waste, water, lines  three more running costs',note:'Three other costs, kept short.'},
-    {t:'Writing the questions only you can answer',d:'Gathered on one page, so one bill can settle most of them.',l:'q',log:'questions  writing what only your bill can answer',note:'Questions go on one page.'},
-    {t:'Listing every source',d:'Each one with the date we checked it.',l:'c',log:'sources  listing every one, with dates',note:'Then every source, listed.'}
-  ];
-  const LBL={c:'CHECKED',e:'ESTIMATE',q:'QUESTION'};
-  const fast=/[?&]fast/.test(location.search), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $=id=>document.getElementById(id);
-  let timers=[],clockT=null,t0=0;
-  function later(fn,ms){timers.push(setTimeout(fn,fast?ms/8:ms))}
-  function stamp(){const s=Math.floor((Date.now()-t0)/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-  function log(txt){const d=document.createElement('div');const st=document.createElement('b');st.textContent=stamp()+'  ';d.appendChild(st);d.appendChild(document.createTextNode(txt));$('bLog').appendChild(d);while($('bLog').children.length>7)$('bLog').firstChild.remove()}
-  function typeName(name){const el=$('bName');el.textContent='';el.classList.add('on');el.classList.remove('typed');let i=0;(function k(){if(i<=name.length){el.textContent=name.slice(0,i++);later(k,reduce?0:55)}else el.classList.add('typed')})()}
-  function reset(){timers.forEach(clearTimeout);timers=[];clearInterval(clockT);$('bSteps').innerHTML='';$('bLog').innerHTML='';$('bBar').style.width='0';$('bPct').textContent='0%';$('bStep').textContent='Starting';$('bImg').style.clipPath='inset(0 0 100% 0)';$('bName').className='bname';$('bName').textContent='';$('bNote').textContent='';$('bFinish').classList.remove('on');$('bDrop').classList.remove('has');$('bFiles').value='';$('bDrop').hidden=false;$('bLaterP').hidden=false;$('bLaterOk').hidden=true;$('bDropT').innerHTML='Choose bills to upload, or drop them here<br><small>PDF or a photo. Electricity, gas, water, waste, phone or card machines.</small>'}
-  function close(){reset();const b=$('build');b.classList.remove('show');setTimeout(()=>b.classList.remove('on'),300);document.body.style.overflow=''}
-  function start(biz,email,how,inc){
-    reset();biz=biz||'your business';email=email||'your email address';
-    $('bBiz').textContent=biz;$('fBiz').textContent=biz;$('fEmail').textContent=email;
-    STEPS.forEach((s,i)=>{const li=document.createElement('li');li.innerHTML='<span class="ic"></span><span><span class="t"></span><span class="d"></span></span><span class="lb '+s.l+'">'+LBL[s.l]+'</span>';li.querySelector('.t').textContent=s.t;li.querySelector('.d').textContent=s.d;$('bSteps').appendChild(li)});
-    const b=$('build');b.classList.add('on');requestAnimationFrame(()=>b.classList.add('show'));b.scrollTop=0;document.body.style.overflow='hidden';
-    t0=Date.now();$('bClock').textContent='00:00';clockT=setInterval(()=>$('bClock').textContent=stamp(),1000);
-    log('report  started for "'+biz+'"');if(how)log('payment  '+how);$('fHow').textContent=how?('Payment: '+how+'.'):'';$('fInc').innerHTML='';(inc||['Business costs report']).forEach(x=>{const li=document.createElement('li');li.textContent=x;$('fInc').appendChild(li)});
-    let at=900;const lis=[...$('bSteps').children];
-    STEPS.forEach((s,i)=>{
-      const dur=1700+((i*937)%900);
-      later(()=>{lis[i].classList.add('run');$('bStep').textContent='Step '+(i+1)+' of '+STEPS.length;log(s.log.replace('{b}',biz));$('bNote').textContent=s.note;if(i===0)typeName(biz)},at);
-      later(()=>{lis[i].classList.remove('run');lis[i].classList.add('done');const pct=Math.round((i+1)/STEPS.length*100);$('bBar').style.width=pct+'%';$('bPct').textContent=pct+'%';$('bImg').style.clipPath='inset(0 0 '+(100-pct)+'% 0)'},at+dur);
-      at+=dur+250;
-    });
-    later(()=>{$('bStep').textContent='Done';log('report  ready to send to '+email);clearInterval(clockT);$('bFinish').classList.add('on');$('bFinish').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})},at+300);
-  }
-  const TEST=/[?&]test/.test(location.search);
-  if(TEST){const t=document.createElement('div');t.className='testbar';t.textContent='TEST MODE: email and decision-maker checks are off';document.body.appendChild(t)}
-  // Free and personal email providers we don't accept. Edit this list to add more.
-  const FREE=['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','ymail.com','rocketmail.com','hotmail.com','hotmail.co.uk','outlook.com','outlook.co.uk','live.com','live.co.uk','msn.com','icloud.com','me.com','mac.com','aol.com','aol.co.uk','btinternet.com','btopenworld.com','sky.com','virginmedia.com','blueyonder.co.uk','ntlworld.com','talktalk.net','tiscali.co.uk','plus.com','protonmail.com','proton.me','pm.me','gmx.com','gmx.co.uk','mail.com','yandex.com','tutanota.com','zoho.com','hey.com','example.com'];
-  // A free email is allowed when its name part refers to the business, e.g. joesbakery@gmail.com for "Joe's Bakery".
-  const STOP=['the','ltd','limited','plc','llp','and','company','group','services','uk','co','of'];
-  function namesBusiness(local,biz){
-    const l=local.toLowerCase().replace(/[^a-z0-9]/g,'');
-    const words=biz.toLowerCase().replace(/['’]/g,'').split(/[^a-z0-9]+/).filter(w=>w&&!STOP.includes(w));
-    if(!l||!words.length)return false;
-    if(l.includes(words.join('')))return true;
-    return words.some(w=>w.length>=4&&l.includes(w));
-  }
-  const PC=/^[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][A-Z]{2}$/i;
-  // Premises check while they type. Test version: any full postcode is "found". The real one will look up the public records.
-  document.querySelectorAll('.checkform').forEach(f=>{if(!f.postcode)return;
-    const out=document.createElement('p');out.className='pcheck';out.setAttribute('aria-live','polite');f.postcode.closest('.hf-row').after(out);let t;
-    let last='';const run=()=>{const pc=f.postcode.value.trim(),biz=f.business.value.trim();if(pc+'|'+biz===last)return;last=pc+'|'+biz;clearTimeout(t);f.dataset.found='';
-      if(!PC.test(pc)||!biz){out.className='pcheck';out.textContent='';return}
-      out.className='pcheck on wait';out.textContent='Checking the public records for '+biz+' at '+pc.toUpperCase()+'…';
-      t=setTimeout(()=>{const P=pc.toUpperCase(),tc=x=>x.replace(/\b\w/g,c=>c.toUpperCase()),base=tc(biz.replace(/^the\s+/i,'').replace(/\s+(ltd|limited)\.?$/i,''));
-        const cands=[{n:base+' Ltd',a:'12 Market Place, '+P,w:'Company, energy certificate and food hygiene rating at this address'},{n:'The '+base,a:'3 Station Road, '+P,w:'Energy certificate at this address'}];
-        out.className='pcheck on pick';out.innerHTML='<b>Is this your business?</b><span class="pm"></span><span class="pmnote">Test version: these matches are made up from what you typed.</span>';
-        const pm=out.querySelector('.pm');
-        const choose=(txt,ok)=>{f.dataset.found='1';f.dataset.match=txt;out.className='pcheck on ok';out.innerHTML='';const t1=document.createElement('span');t1.textContent=ok?'Found: '+txt+'. We have enough public records for your report.':'No problem. We\'ll find your premises by hand and email you to confirm before anything is charged.';const ch=document.createElement('button');ch.type='button';ch.className='pmch';ch.textContent='Change';ch.onclick=()=>{last='';run()};out.append(t1,' ',ch)};
-        cands.forEach(c=>{const b=document.createElement('button');b.type='button';b.innerHTML='<strong></strong><span></span><em></em>';b.children[0].textContent=c.n;b.children[1].textContent=c.a;b.children[2].textContent=c.w;b.onclick=()=>choose(c.n+', '+c.a,true);pm.appendChild(b)});
-        const no=document.createElement('button');no.type='button';no.className='pmno';no.textContent='None of these';no.onclick=()=>choose('',false);pm.appendChild(no)},TEST?50:900)};
-    f.postcode.addEventListener('input',run);f.business.addEventListener('input',run);f.postcode.addEventListener('blur',run);});
-  function check(f){
-    const errs=[],biz=f.business.value.trim(),email=f.email.value.trim().toLowerCase();
-    f.querySelectorAll('input').forEach(i=>i.classList.remove('bad'));
-    if(!biz){errs.push('Please enter the business name.');f.business.classList.add('bad')}
-    if(f.fullname&&!f.fullname.value.trim()){errs.push('Please enter your name.');f.fullname.classList.add('bad')}
-    const m=email.match(/^[^\s@]+@([a-z0-9-]+(\.[a-z0-9-]+)+)$/);
-    if(!m){errs.push('Please enter your work email address.');f.email.classList.add('bad')}
-    else if((FREE.includes(m[1])||/^(gmail|yahoo|hotmail|outlook|live|aol|icloud)\./.test(m[1]))&&!namesBusiness(email.split('@')[0],biz)){errs.push('Please use your company email address. A Gmail, Hotmail or similar address is only accepted if it includes your business name.');f.email.classList.add('bad')}
-    if(f.postcode&&!PC.test(f.postcode.value.trim())){errs.push('Please enter the full postcode of your premises.');f.postcode.classList.add('bad')}
-    else if(f.postcode&&f.dataset.found!=='1'){errs.push('Please confirm which business is yours, just under the postcode.')}
-    if(!f.dm.checked)errs.push('Please confirm you\'re responsible for the utility bills.');
-    return errs;
-  }
-  document.querySelectorAll('.checkform').forEach(f=>f.addEventListener('submit',e=>{
-    e.preventDefault();const box=f.querySelector('.ferr');
-    const errs=TEST?[]:check(f);
-    if(errs.length){box.textContent=errs.join(' ');box.classList.add('on');(f.querySelector('.bad')||f.dm).focus();return}
-    box.classList.remove('on');
-    const biz=f.business.value.trim(),email=f.email.value.trim(),code=f.code.value.trim().toUpperCase();
-    // Test version: any code is accepted. Real codes will be checked by Martin's Leads.
-    openPay(biz,email,code);
-  }));
-  let pCode='';
-  const gbp=p=>'£'+(p/100).toFixed(2);
-  function recalc(){
-    const sub=2999+($('iCC').checked?1999:0)+($('iVIP').checked?2999:0),disc=pCode?sub:0,total=sub-disc;
-    $('pCodeLine').classList.toggle('on',!!pCode);document.querySelector('#pay .items').classList.toggle('free',!!pCode);$('pCodeName').textContent=pCode;$('pDisc').textContent='−'+gbp(disc);
-    $('pTotal').textContent=gbp(total);$('pCard').classList.toggle('off',total===0);$('pAlt').style.display=pCode?'none':'';
-    $('payGo').textContent=total?('Pay '+gbp(total)+' and get my report'):'Order my report (nothing to pay)';
-    return {sub,total};
-  }
-  function setCode(c){pCode=c;if(c){$('iCC').checked=true;$('iVIP').checked=true}$('pCodes').classList.remove('on');recalc()}
-  function openPay(biz,email,code){
-    $('pBiz').textContent=biz||'your business';$('pEmail').textContent=email||'your email address';
-    $('iCC').checked=false;$('iVIP').checked=false;$('pCode').value='';setCode(code||'');
-    $('pay').classList.add('on');$('payGo').focus();
-    $('payGo').onclick=()=>{
-      const t=recalc(),inc=['Business costs report'];
-      if($('iCC').checked)inc.push('Contract Check: up to five contracts or bills checked');
-      if($('iVIP').checked)inc.push('Specialist help, with your bills sent ahead');
-      $('pay').classList.remove('on');
-      start(biz,email,pCode?'coupon code applied, nothing to pay':(gbp(t.total)+' paid (test, no money taken)'),inc);
-    };
-  }
-  ['iCC','iVIP'].forEach(id=>$(id).addEventListener('change',recalc));
-  $('bLater').addEventListener('click',()=>{const em=$('fEmail').textContent,bz=$('fBiz').textContent;$('bLaterEmail').textContent=em||'you';$('bLaterLink').href='upload.html?biz='+encodeURIComponent(bz)+'&email='+encodeURIComponent(em);$('bDrop').hidden=true;$('bLaterP').hidden=true;$('bLaterOk').hidden=false;log('bills  upload later: link emailed (test, nothing sent)')});
-  $('bFiles').addEventListener('change',e=>{const n=e.target.files.length;if(!n)return;$('bDrop').classList.add('has');$('bDropT').textContent=n+(n>1?' bills':' bill')+' chosen. Test version: nothing is uploaded.';log('bills  '+n+' chosen (test, not uploaded)')});
-  ['dragover','drop'].forEach(ev=>$('bDrop').addEventListener(ev,e=>{e.preventDefault();if(ev==='drop'&&e.dataTransfer.files.length){$('bFiles').files=e.dataTransfer.files;$('bFiles').dispatchEvent(new Event('change'))}}));
-  $('pApply').addEventListener('click',()=>{const c=$('pCode').value.trim().toUpperCase();if(!c){$('pCode').focus();return}setCode(c)});
-  $('pShow').addEventListener('click',e=>{e.preventDefault();$('pCodes').classList.add('on');$('pCode').focus()});
-  $('pCancel').addEventListener('click',()=>$('pay').classList.remove('on'));
-  // Invited version: ?invite=joes-bakery (or the older ?code=ABC123), e.g. from a cold email or LinkedIn.
-  // Test version: any value is accepted. The live version should check invites in Martin's Leads.
-  const qs=new URLSearchParams(location.search),urlCode=(qs.get('invite')||qs.get('code')||'').trim();
+  const qs=new URLSearchParams(location.search);
 
   // Mobile price bar: shows once the top form is off screen.
   {const st=$('sticky'),fm=$('order');const fin=document.getElementById('start');const upd=()=>{st.hidden=fm.getBoundingClientRect().bottom>0||fin.getBoundingClientRect().top<innerHeight};addEventListener('scroll',upd,{passive:true});upd();
    }
-  // If the value reads like a business name (words, no digits), greet them by it.
-  function inviteName(v){if(!v||/\d/.test(v))return '';const w=v.replace(/[-_+.]+/g,' ').replace(/%27|’/g,"'").replace(/\s+/g,' ').trim();
-    if(!/^[a-z' &]+$/i.test(w))return '';if(!/ /.test(w)&&(w.length<4||!/[aeiouy]/i.test(w)))return '';
-    return w.split(' ').map(x=>/^(and|of|the|on|in|at)$/i.test(x)?x.toLowerCase():x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()).join(' ').replace(/^./,c=>c.toUpperCase())}
-  const invName=inviteName(urlCode);
-  function priceNote(){document.querySelectorAll('.checkform').forEach(f=>{const n=f.querySelector('.pricenote');const c=f.code.value.trim();n.classList.toggle('free',!!c);const bt=f.querySelector('button.btn');if(bt)bt.textContent=c?'Order my report and extras (nothing to pay)':'Order my report for £29.99';if(c){n.innerHTML='Report £29.99 + Contract Check £19.99 + Specialist help £29.99 = <s>£79.97</s> <b>£0</b> with your coupon code · No card details · No sales calls'}else{n.textContent='£29.99 one-off · Full refund within 30 days · No sales calls · No broker unless you ask'}})}
-  if(urlCode){
-    document.querySelectorAll('.checkform').forEach(f=>{f.code.value=urlCode.toUpperCase();if(invName&&!f.business.value)f.business.value=invName});
-  }
-  priceNote();
   // Six more example reports (names and addresses removed). ?sector=hotel etc. opens one.
   const EX=[
     {k:'restaurant',slug:'1-restaurant-norwich',kind:'Restaurant',town:'Norwich',pages:7,title:'A fine-dining restaurant that opened in December 2025',rate:'B, better than a typical similar building',est:'About £4,400 a year before VAT',head:'May be paying for waste collections that do not fit its business',point:'The new recycling rules mean food waste must be collected on its own, however little there is. The report asks who collects its waste, how often and when that agreement ends, so its collections can match the waste it produces. It also shows how to check if it is still on a default energy price.'},
@@ -1312,10 +1114,6 @@ h1 s,.pricenote s,.pc-price s,#stickyT s{text-decoration-thickness:2px;opacity:.
   EX.forEach(e=>{const b=document.createElement('button');b.type='button';b.className='excard2';b.innerHTML='<span class="exk"><b>'+e.kind+'</b> '+e.town+'</span><span class="exh">'+e.head+'</span><span class="exf">'+e.point+'</span><span class="exo">Open the report</span>';b.onclick=()=>lbOpen(e.k);$('exCards').appendChild(b)});
   document.querySelectorAll('[data-ex]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();lbOpen(a.dataset.ex)}));
   const sec=(qs.get('sector')||'').toLowerCase();if(sec){const k=EX.find(e=>e.k.startsWith(sec)||e.kind.toLowerCase().includes(sec));if(k)setTimeout(()=>lbOpen(k.k),300)}
-  $('bAgain').addEventListener('click',()=>{close();setTimeout(()=>{const f=document.querySelector('.heroform');window.scrollTo({top:0,behavior:'smooth'});f.business.focus()},350)});
-  $('bSee').addEventListener('click',()=>close());
-  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('pay').classList.contains('on'))$('pay').classList.remove('on');else if($('build').classList.contains('on'))close()});
-  if(/[?&]demo/.test(location.search))start('The Crown Hotel','owner@thecrownhotel.co.uk','coupon code applied, nothing to pay',['Business costs report','Contract Check','Specialist help']);
 })();
 </script>
 <script>{const d=new Date();const el=document.getElementById("cvDate");if(el)el.textContent="Prepared "+d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}</script>
