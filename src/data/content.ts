@@ -1,50 +1,46 @@
-// Copy carried over from the WordPress site (home page, services and FAQs), lightly tidied.
+// Copy shared by the About, report and Questions pages. It must say the same as the home page (src/home/home.html).
 
 export const benefits = [
-  { icon: 'shield', title: 'Matched to your business', text: 'We work with several brokers, each with different staff and experience. We introduce you to the one that best suits your type and size of business.' },
-  { icon: 'users', title: 'No sales calls from us', text: 'We keep in touch by email. A broker only contacts you if you ask us to introduce you.' },
-  { icon: 'chat', title: 'Friendly and accessible', text: 'No industry jargon or dull statistics. We keep things clear, interesting and easy to understand.' },
-  { icon: 'star', title: 'Specialist advice', text: 'We match you with a broker who knows businesses like yours.' },
-  { icon: 'check', title: 'No obligations', text: 'You are never obliged to act on anything we or a broker suggest.' },
-  { icon: 'badge', title: 'Open about payment', text: 'We explain how we are paid. The broker must tell you their commission before you agree a contract.' },
+  { icon: 'file', title: 'Read an example first', text: 'You can read a full example report before you order, so you know exactly what you get for £29.99.' },
+  { icon: 'search', title: 'Every point is labelled', text: 'Each point says if it is checked in a public record, an estimate from published averages, or a question only you or your bill can answer.' },
+  { icon: 'users', title: 'No sales calls from us', text: 'We keep in touch by email. A broker or specialist only contacts you if you ask us to introduce you.' },
+  { icon: 'pound', title: 'Full refund within 30 days', text: "If you don't agree that your report shows you real ways to cut your costs, tell us within 30 days and we refund you in full." },
+  { icon: 'check', title: 'No obligation', text: 'You never have to act on anything in your report, or on anything a broker or specialist suggests.' },
+  { icon: 'badge', title: 'Open about payment', text: "Our share comes out of the broker's commission. The broker must tell you their commission before you agree a contract." },
 ];
 
-export const services = [
-  { id: 'audits', icon: 'search', title: 'Contract checks', text: 'A broker we introduce you to checks your current contracts and tells you whether a better price or better terms are available, with no obligation. If you are already on a good deal, you will know.' },
-  { id: 'energy', icon: 'bolt', title: 'Electricity, gas and water', text: 'Our brokers compare prices from a range of suppliers and can offer fixed, flexible and other types of contract, depending on what suits your business.' },
-  { id: 'problems', icon: 'wrench', title: 'Problem solving', text: 'With your permission, your broker can contact your supplier for you about billing problems and questions.' },
-  { id: 'contracts', icon: 'file', title: 'Contract paperwork', text: 'Your broker prepares the contract paperwork for the supplier you choose, sends it to you to sign and submits it. We keep in touch until your contract is due to end.' },
-  { id: 'net-zero', icon: 'leaf', title: 'Greener energy', text: 'If you would like electricity from renewable sources, your broker can show you which suppliers offer it and what it costs.' },
-  { id: 'rebates', icon: 'pound', title: 'Overpayment and VAT refunds', text: 'If you have been over-billed or charged the wrong VAT rate, a broker or specialist can help you claim the money back.' },
-  { id: 'telecoms', icon: 'phone', title: 'Business phones', text: 'The old phone network closes by 31 January 2027. A broker can compare business phone services for you, including moving your lines to the new network.' },
-  { id: 'internet', icon: 'wifi', title: 'Internet', text: 'A broker can compare business broadband for your premises.' },
-  { id: 'waste', icon: 'bin', title: 'Waste management', text: 'A broker can compare waste collection services for your premises, so your bins and collections match the waste you produce.' },
+/** The five checks, in the same order and words as the home page. */
+export const checks = [
+  { icon: 'pound', title: 'The wrong VAT rate on energy', text: 'Business energy is charged 20% VAT. Some premises qualify for a lower rate, for example where people live, such as a care home. If yours qualifies and you pay 20%, you overpay on every bill.' },
+  { icon: 'file', title: 'A default price you never agreed to', text: 'If you moved in without signing a contract, or a fixed deal ended and nothing new was agreed, you may pay a default price. Ofgem, the energy regulator, says these prices are usually higher.' },
+  { icon: 'water', title: 'Water bills based on estimates', text: 'A water bill based on an estimate can be wrong for months, in either direction. The report asks if your bills use real meter readings.' },
+  { icon: 'bin', title: "Waste collections that don't fit your business", text: 'If your bin sizes and collections no longer match the waste you produce, you pay for collections you do not need. The report also shows the recycling rules that apply to you.' },
+  { icon: 'phone', title: 'A card machine on a closing phone line', text: 'The old phone network closes by 31 January 2027. Card machines, alarms and lift phones still on an old line may stop working. The report asks what is plugged into yours.' },
 ];
 
-export const steps = [
-  { title: 'Tell us what to compare', text: 'Pick the services you want compared: energy, water, phones, broadband or waste.' },
-  { title: 'Find your business', text: 'Search for your company and we fill in the details from Companies House. It takes about two minutes.' },
-  { title: 'A broker compares prices', text: 'We introduce you to a broker who suits your business. They review your current contracts and ask suppliers for prices.' },
-  { title: 'You choose', text: 'The broker explains the options clearly. You decide, with no obligation, and the broker handles the paperwork.' },
+export const reportAlso = [
+  'What the energy rating of your premises means for your bills, and the improvements it recommends.',
+  'How much premises like yours usually spend in a year, with the calculation.',
+  'The rules and deadlines for waste, water and phone lines that apply to your business, and what happens if you do nothing.',
+  'One list of questions to ask your energy, water, waste and phone suppliers.',
 ];
 
+export const extras = [
+  { title: 'Contract Check', price: '£19.99', text: 'We read up to five of your energy, water, waste or phone contracts or bills. We point out terms worth questioning, such as automatic renewals, price rises you cannot leave, exit fees and new charges.' },
+  { title: 'Specialist help', price: '£29.99', text: 'At least 30 minutes with a broker or industry specialist, who reads your bills before you speak. For example, they can help you claim back VAT you were overcharged, or settle a dispute with a supplier.' },
+];
+
+/** The same questions and answers as on the home page. */
 export const faqs = [
-  { q: 'What do you do, and how can you help my business save money?', a: 'We introduce your business to a broker who compares prices from suppliers and negotiates on your behalf. We choose the broker that best suits your type and size of business.' },
-  { q: 'How long does renegotiating a utility contract usually take?', a: 'It depends on how complex your current contracts are and what is available in the market. It typically takes from a few weeks to a few months. We keep the process as quick as possible, with minimal disruption to your business.' },
-  { q: 'How do you charge, and are there any upfront fees?', a: 'There is no fee for a quote. If you agree a contract through one of our brokers, the supplier pays the broker a commission, and our share comes out of that commission. You do not pay more because we introduced you. The commission is included in your contract prices, and the broker must tell you the amount before you agree. See "How we are paid" for the details.' },
-  { q: 'Do you work with businesses of all sizes?', a: 'Yes, we help businesses of all sizes and across all industries. To focus on the businesses that stand to save the most, we especially welcome enquiries where monthly utility bills are consistently over £2,000, but we are always happy to talk about your needs.' },
-  { q: 'What is the process for renegotiating my contracts?', a: 'Your broker reviews your existing contracts, then asks suppliers for better prices or terms. They then explain the options so you can make an informed decision.' },
-  { q: 'How much can I expect to save?', a: 'Savings vary a lot with your industry and the size of your business. Some clients save a great deal and others more modestly. We always aim for the best deal for your circumstances.' },
-  { q: 'Will I have to deal with the suppliers myself?', a: 'With your permission, your broker deals with the suppliers for you, so you save time.' },
-  { q: 'Are there any risks in using a broker?', a: 'There are no guarantees in the energy market. If prices move the wrong way while you are comparing, the savings may be smaller than hoped.' },
-  { q: 'Can you help me switch to renewable or greener energy?', a: 'Yes. If you would like electricity from renewable sources, your broker can show you which suppliers offer it and what it costs.' },
-];
-
-export const industries = [
-  { title: 'Bars and restaurants', text: 'Brokers who know bars and restaurants, so more of your takings stay in the business.' },
-  { title: 'Care homes', text: 'Energy solutions that keep care homes comfortable for residents while keeping costs down.', href: '/care-homes/' },
-  { title: 'Offices', text: 'Smarter office energy that cuts utility bills and creates sustainable, productive workspaces.' },
-  { title: 'Manufacturing', text: 'Energy management tailored to manufacturing, cutting utility costs and protecting your margins.' },
-  { title: 'Retail', text: 'Lower utility costs for shops, helping you price competitively.' },
-  { title: 'Hotels', text: 'Lower energy costs for hotels without compromising the guest experience.' },
+  { q: "What can't the report tell me?", a: "Without your bill it can't confirm your contract, your prices or your exact saving. If you send us a bill later, we will replace the estimates with your real costs." },
+  { q: 'Who is it for?', a: 'Owners and managers of UK businesses that pay their own utility bills, whether they own or rent their premises. It is most useful if nobody in your business checks the utility bills regularly. It is not for homes.' },
+  { q: 'Will a broker or specialist contact me?', a: "Only if you ask for Specialist help. We never pass your details on otherwise, and we don't make sales calls ourselves." },
+  { q: 'Are there any extras?', a: 'When you order you can add a Contract Check (£19.99), where we read up to five of your contracts or bills for automatic renewals, price rises you cannot leave, exit terms and new charges, and Specialist help (£29.99), which gives you at least 30 minutes with a broker or industry specialist, who reads your bills first. Both are optional.' },
+  { q: 'What happens to my bills?', a: "We use them for your report and, if you chose it, the Contract Check. If a broker or adviser could help your business, we'll ask you first and only share them if you agree. We delete them 30 days after you upload them." },
+  { q: 'How long does it take?', a: 'Order before noon on a working day and your report arrives at 3pm that day. Order later and it arrives at 3pm the next working day. We send reports on working days only, not at weekends or on bank holidays.' },
+  { q: "What if I'm not happy with it?", a: "If you don't agree that your report shows you real ways to cut your costs, tell us within 30 days and we'll refund you in full, including any extras. No questions asked. Just reply to your report email." },
+  { q: "What if you can't find my premises?", a: "We check the public records while you enter your details, before you pay. If the records don't cover your premises, we check by hand and may ask you a question. If we still can't make a useful report, we refund you in full." },
+  { q: 'Is this advice?', a: "No. It's general information from public records, not financial, legal or tax advice. Before you act on a point, check it with your supplier or an adviser, or ask us to connect you with a specialist." },
+  { q: "Why don't you name the brokers?", a: "Because we choose the broker for each business. We work with three brokers, each with different staff and experience. We match you by your type of business, the size of your contract, how quickly each broker has answered our clients, and what our other clients have said about them. Before we pass anything on, we tell you the broker's name. We only share your details if you agree." },
+  { q: 'How do you make money?', a: "You pay £29.99 for the report. If you agree a contract through one of our brokers, the supplier pays the broker a commission. Our share comes out of the broker's commission. You do not pay a penny more because we introduced you. The broker must tell you their commission before you agree the contract." },
 ];

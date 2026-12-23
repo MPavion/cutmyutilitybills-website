@@ -2,13 +2,45 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { services } from '../data/content';
+import { checks, reportAlso, extras } from '../data/content';
 ---
-<Base title="Services" description="Contract checks and price comparisons for business electricity, gas, water, phones, broadband and waste, through brokers we work with.">
-  <section class="page-hero"><div class="wrap"><span class="eyebrow" >Services</span><h1>What we help with</h1><p>We introduce you to a broker who can compare and arrange each utility your business pays for.</p></div></section>
-  <section class="section"><div class="wrap grid grid-3">
-    {services.map((s) => <article class="card" id={s.id}><div class="icon"><Icon name={s.icon} /></div><h2 class="h3">{s.title}</h2><p>{s.text}</p></article>)}
+<Base title="The report and extras" description="What the £29.99 report checks for your premises, the optional Contract Check and Specialist help, and how a broker can help you act on it.">
+  <section class="page-hero"><div class="wrap"><span class="eyebrow">The report</span><h1>What you get for £29.99</h1><p>One report on your premises that shows where your business could pay less for energy, water, waste and phone lines. You can <a href="/#read">read an example report</a> before you order.</p></div></section>
+
+  <section class="section"><div class="wrap">
+    <h2>The 5 costly mistakes your report checks</h2>
+    <div class="grid grid-3 checks">
+      {checks.map((c) => <div class="card"><div class="icon"><Icon name={c.icon} /></div><h3>{c.title}</h3><p>{c.text}</p></div>)}
+    </div>
+    <h3 class="also-h">Your report also shows</h3>
+    <ul class="also">{reportAlso.map((r) => <li>{r}</li>)}</ul>
+    <p class="note">Without your bill, the report can't confirm your contract, your prices or your exact saving. If you send us a bill later, we replace the estimates with your real costs.</p>
   </div></section>
+
+  <section class="section soft" id="extras"><div class="wrap">
+    <h2>Optional extras</h2>
+    <p class="lead">You can add these when you order. Our 30-day refund covers them too.</p>
+    <div class="grid grid-2">
+      {extras.map((x) => <div class="card"><p class="price">{x.price}</p><h3>{x.title}</h3><p>{x.text}</p></div>)}
+    </div>
+  </div></section>
+
+  <section class="section" id="help"><div class="wrap"><div class="prose">
+    <h2>Help to act on your report</h2>
+    <p>You can act on the report yourself. If you would like help, we can introduce you to one of the three brokers we work with. The broker compares prices from suppliers, explains your options and deals with the paperwork. You make the final decision.</p>
+    <p>We only share your details if you agree, and we tell you the broker's name first. If you agree a contract through the broker, our share comes out of the broker's commission, so you do not pay more because we introduced you. <a href="/how-we-are-paid/">How we are paid</a></p>
+    <p>If you cannot change a contract now, we can keep in touch until it ends.</p>
+  </div></div></section>
+
   <CtaBand />
 </Base>
-<style>.h3 { font-size: 1.2rem; } article { scroll-margin-top: 90px; }</style>
+<style>
+  .checks { margin-top: 1.5rem; }
+  .checks h3 { font-size: 1.15rem; }
+  .also-h { margin-top: 2.5rem; }
+  .also { padding-left: 1.2em; max-width: 72ch; }
+  .also li { margin-bottom: .4em; }
+  .note { color: var(--muted); max-width: 72ch; margin-top: 1.5rem; }
+  .price { font-weight: 800; font-size: 1.5rem; color: var(--green); margin: 0 0 .2em; }
+  #extras, #help { scroll-margin-top: 90px; }
+</style>

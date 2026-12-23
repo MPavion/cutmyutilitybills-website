@@ -1,46 +1,49 @@
 ---
-// DRAFT wording for Martin to edit. Anything inside <mark> is a fact only Martin can confirm.
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site, legal } from '../data/site';
 ---
-<Base title="How we are paid" description="Our service is free to your business. Here is exactly how we are paid, how commission works on business energy contracts, and how to find out the amount.">
-  <section class="page-hero"><div class="wrap"><span class="eyebrow" >Transparency</span><h1>How we are paid</h1><p>You never pay us a fee. Here is exactly where our money comes from, so you can decide with all the facts.</p></div></section>
+<Base title="How we are paid" description="Exactly how Cut My Utility Bills is paid: the price of the report and extras, and how broker commission works. You don't pay more because we introduced you to a broker.">
+  <section class="page-hero"><div class="wrap"><span class="eyebrow" >Transparency</span><h1>How we are paid</h1><p>Here is exactly where our money comes from, so you can decide with all the facts.</p></div></section>
   <section class="section"><div class="wrap prose legal">
     <p class="updated">Last updated {legal.updated}</p>
 
     <h2>The short answer</h2>
-    <p>We do not charge your business anything. When you sign a new contract that we helped arrange, we are paid a commission by the supplier, or by the specialist broker we introduced you to. That commission is built into the prices in your contract. It is not an extra bill, but it is part of what you pay, and you have a right to know how much it is.</p>
-
-    <h2>How commission works on business energy</h2>
+    <p>We're paid in two ways:</p>
     <ul>
-      <li>On electricity and gas, commission is usually added to the unit rate (a small amount per kilowatt hour) or to the daily standing charge, for the length of the contract.</li>
-      <li>The more energy you use and the longer the contract, the more commission is paid in total.</li>
-      <li>On other services, such as phones, broadband, water and waste, the supplier usually pays a one-off or monthly fee for the introduction.</li>
+      <li><strong>You pay for what you order.</strong> The report costs £29.99. You can add a Contract Check for £19.99 and Specialist help for £29.99. You pay once. There is no subscription. If you have an invitation code, it can cover all three.</li>
+      <li><strong>Brokers share their commission with us.</strong> If you agree a contract through a broker we introduced you to, the supplier pays the broker a commission. Our share comes out of the broker's commission. You don't pay a penny more because we introduced you. The broker must tell you their commission before you agree the contract.</li>
     </ul>
+    <p>{legal.entity} isn't registered for VAT, so we don't add VAT to our prices.</p>
 
-    <h2>What we will always tell you</h2>
+    <h2>How commission works</h2>
     <ul>
-      <li>Before you sign, we, or the broker we introduce you to, will tell you the commission in pounds over the whole contract and, for energy, in pence per unit.</li>
-      <li>Every quote you are shown includes the commission, so the prices you compare are the prices you will pay.</li>
-      <li>You can ask us about commission at any time, before or after you sign, by emailing <a href={`mailto:${site.email}`}>{site.email}</a>.</li>
+      <li>On electricity and gas, the commission is usually part of the price per unit (a small amount for each kilowatt hour) or part of the daily standing charge. It's paid for the length of the contract.</li>
+      <li>The more energy your business uses and the longer the contract, the more commission the broker receives in total.</li>
+      <li>On other services, such as water, waste and phone lines, the supplier usually pays the broker a one-off or monthly fee.</li>
+      <li>The commission is part of the price you pay the supplier. It isn't an extra bill. That is why you have the right to know how much it is.</li>
     </ul>
-    <p>For micro and small businesses, the energy regulator Ofgem requires suppliers to make sure the brokers they work with tell you the commission you are paying. We follow that for every business, whatever its size.</p>
+    <p>Since 1 October 2024, energy contracts that a business agrees through a broker must show the broker's commission in the main terms. This applies to every business customer in Great Britain, whatever its size. <a href="https://www.ofgem.gov.uk/sites/default/files/2024-04/Non-Domestic_Market_Review_Decision_Announcement_-_Factsheet_-_April_2024.pdf" rel="noopener">Source: Ofgem</a>.</p>
 
-    <h2>Who we work with</h2>
-    <p>We are an introducer. We find out what you need, then introduce you to a specialist broker or supplier for each service, only with your agreement. <mark>We work with several brokers and are not tied to any one supplier.</mark> Where both we and the broker are paid, it comes from the same commission; you do not pay twice.</p>
-    <p><mark>We recommend the deal that suits your business best, not the one that pays us most.</mark> If a cheaper option pays us less, we still show it to you.</p>
+    <h2>How we choose a broker for you</h2>
+    <p>We work with three brokers at the moment, each with different staff and experience. We choose one for your business by:</p>
+    <ul>
+      <li>your type of business;</li>
+      <li>the size of your contracts;</li>
+      <li>how quickly the broker has answered our clients;</li>
+      <li>what our other clients have said about the broker.</li>
+    </ul>
+    <p>We tell you the broker's name before we share anything, and we share your details only if you agree. You don't have to agree a contract. We're adding more brokers, so this list will change.</p>
 
     <h2>Questions or concerns</h2>
-    <p>If anything about how we are paid is unclear, just ask. If you are unhappy, see our <a href="/complaints/">complaints process</a>.</p>
+    <p>You can ask us about how we are paid at any time, before or after you agree a contract, by emailing <a href={`mailto:${site.email}`}>{site.email}</a>. If you're unhappy, see our <a href="/complaints/">complaints process</a>. Our <a href="/terms-conditions/">terms</a> explain the report, the extras and our 30-day refund.</p>
 
     <h2>Who we are</h2>
     <p>{site.name} is a trading name of {legal.entity}, a company registered in England and Wales (company number {legal.companyNumber}), with its registered office at {legal.registeredOffice}.</p>
   </div></section>
-  <CtaBand />
+  <CtaBand title="See where your business could pay less" text="Your report covers energy, water, waste and phone lines. £29.99 one-off, with a full refund within 30 days if you don't agree it shows you real ways to cut your costs." href="/#order" label="Order my report" />
 </Base>
 <style>
   .legal h2 { font-size: 1.45rem; margin: 2em 0 .4em; }
   .updated { color: var(--muted); font-size: .95rem; }
-  mark { background: #fff3c4; padding: 0 .15em; border-radius: 3px; }
 </style>

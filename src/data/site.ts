@@ -10,11 +10,11 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/services/', label: 'Services' },
-  { href: '/case-studies/', label: 'Industries' },
-  { href: '/about/', label: 'About' },
-  { href: '/faqs/', label: 'FAQs' },
+  { href: '/services/', label: 'The report' },
+  { href: '/how-we-are-paid/', label: "How we're paid" },
+  { href: '/faqs/', label: 'Questions' },
   { href: '/guides/', label: 'Guides' },
+  { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ];
 
@@ -29,5 +29,5 @@ export const legal = {
   entity: import.meta.env.PUBLIC_LEGAL_ENTITY || "Martin's Little Empire Ltd",
   companyNumber: import.meta.env.PUBLIC_COMPANY_NUMBER || '11474773',
   registeredOffice: import.meta.env.PUBLIC_REGISTERED_OFFICE || '5 Brayford Square, London, E1 0SG',
-  updated: '1 December 2026',
+  updated: '21 December 2026',
 };
