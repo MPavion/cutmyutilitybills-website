@@ -2,6 +2,7 @@
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import KeepLinkTags from '../components/KeepLinkTags.astro';
 import { site, nav, legal } from '../data/site';
 import { social, socialHtml } from '../data/social';
 
@@ -97,6 +98,7 @@ const org = {
       <span class="links"><a href="/how-we-are-paid/">How we are paid</a> <a href="/complaints/">Complaints</a> <a href="/terms-conditions/">Terms</a> <a href="/privacy/">Privacy and cookies</a></span>
     </div>
   </footer>
+  <KeepLinkTags />
 </body>
 </html>
 <style>
