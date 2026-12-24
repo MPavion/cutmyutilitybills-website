@@ -3,9 +3,11 @@
 // It is a self-contained page with its own styles and scripts, so it does not use the Base layout.
 // Images and example reports live in public/home/.
 import html from '../home/home.html?raw';
+import keepLinkTags from '../data/keep-link-tags.js?raw';
 import { socialHtml } from '../data/social';
 
 // The footer's social media links come from src/data/social.ts, like on every other page.
-const page = html.replace('<!--SOCIAL-->', socialHtml());
+const page = html.replace('<!--SOCIAL-->', socialHtml())
+  .replace('</body>', () => `<script>\n${keepLinkTags}</script>\n</body>`);
 ---
 <Fragment set:html={page} />
